@@ -3,39 +3,254 @@
 import { useEffect, useRef } from "react";
 import { useExperience } from "@/components/ExperienceProvider";
 
-interface InkDrop {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  radius: number;
-  targetRadius: number;
-  alpha: number;
-  decay: number;
-  wobblePhase: number;
-  wobbleSpeed: number;
-  ambient: boolean;
-}
-
-interface SparkleMote {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  size: number;
-  phase: number;
-}
-
 interface InkPoolCanvasProps {
   id?: string;
   className?: string;
   ambientCount?: number;
 }
 
+const BASE_VERT = `
+precision highp float;
+attribute vec2 aPosition;
+varying vec2 vUv;
+varying vec2 vL;
+varying vec2 vR;
+varying vec2 vT;
+varying vec2 vB;
+uniform vec2 texelSize;
+void main () {
+  vUv = aPosition * 0.5 + 0.5;
+  vL = vUv - vec2(texelSize.x, 0.0);
+  vR = vUv + vec2(texelSize.x, 0.0);
+  vT = vUv + vec2(0.0, texelSize.y);
+  vB = vUv - vec2(0.0, texelSize.y);
+  gl_Position = vec4(aPosition, 0.0, 1.0);
+}
+`;
+
+const SPLAT_FRAG = `
+precision highp float;
+varying vec2 vUv;
+uniform sampler2D uTarget;
+uniform float aspectRatio;
+uniform vec3 color;
+uniform vec2 point;
+uniform float radius;
+void main () {
+  vec2 p = vUv - point.xy;
+  p.x *= aspectRatio;
+  vec3 splat = exp(-dot(p, p) / radius) * color;
+  vec3 base = texture2D(uTarget, vUv).xyz;
+  gl_FragColor = vec4(base + splat, 1.0);
+}
+`;
+
+const ADVECTION_FRAG = `
+precision highp float;
+varying vec2 vUv;
+uniform sampler2D uVelocity;
+uniform sampler2D uSource;
+uniform vec2 texelSize;
+uniform float dt;
+uniform float dissipation;
+void main () {
+  vec2 coord = vUv - dt * texture2D(uVelocity, vUv).xy * texelSize;
+  vec4 result = dissipation * texture2D(uSource, coord);
+  gl_FragColor = result;
+}
+`;
+
+const DIVERGENCE_FRAG = `
+precision mediump float;
+varying vec2 vUv;
+varying vec2 vL;
+varying vec2 vR;
+varying vec2 vT;
+varying vec2 vB;
+uniform sampler2D uVelocity;
+void main () {
+  float L = texture2D(uVelocity, vL).x;
+  float R = texture2D(uVelocity, vR).x;
+  float T = texture2D(uVelocity, vT).y;
+  float B = texture2D(uVelocity, vB).y;
+  vec2 C = texture2D(uVelocity, vUv).xy;
+  if (vL.x < 0.0) { L = -C.x; }
+  if (vR.x > 1.0) { R = -C.x; }
+  if (vT.y > 1.0) { T = -C.y; }
+  if (vB.y < 0.0) { B = -C.y; }
+  float div = 0.5 * (R - L + T - B);
+  gl_FragColor = vec4(div, 0.0, 0.0, 1.0);
+}
+`;
+
+const CURL_FRAG = `
+precision mediump float;
+varying vec2 vUv;
+varying vec2 vL;
+varying vec2 vR;
+varying vec2 vT;
+varying vec2 vB;
+uniform sampler2D uVelocity;
+void main () {
+  float L = texture2D(uVelocity, vL).y;
+  float R = texture2D(uVelocity, vR).y;
+  float T = texture2D(uVelocity, vT).x;
+  float B = texture2D(uVelocity, vB).x;
+  float vorticity = R - L - T + B;
+  gl_FragColor = vec4(0.5 * vorticity, 0.0, 0.0, 1.0);
+}
+`;
+
+const VORTICITY_FRAG = `
+precision highp float;
+varying vec2 vUv;
+varying vec2 vL;
+varying vec2 vR;
+varying vec2 vT;
+varying vec2 vB;
+uniform sampler2D uVelocity;
+uniform sampler2D uCurl;
+uniform float curl;
+uniform float dt;
+void main () {
+  float L = texture2D(uCurl, vL).x;
+  float R = texture2D(uCurl, vR).x;
+  float T = texture2D(uCurl, vT).x;
+  float B = texture2D(uCurl, vB).x;
+  float C = texture2D(uCurl, vUv).x;
+  vec2 force = 0.5 * vec2(abs(T) - abs(B), abs(R) - abs(L));
+  force /= length(force) + 0.0001;
+  force *= curl * C;
+  force.y *= -1.0;
+  vec2 vel = texture2D(uVelocity, vUv).xy;
+  gl_FragColor = vec4(vel + force * dt, 0.0, 1.0);
+}
+`;
+
+const PRESSURE_FRAG = `
+precision mediump float;
+varying vec2 vUv;
+varying vec2 vL;
+varying vec2 vR;
+varying vec2 vT;
+varying vec2 vB;
+uniform sampler2D uPressure;
+uniform sampler2D uDivergence;
+void main () {
+  float L = texture2D(uPressure, vL).x;
+  float R = texture2D(uPressure, vR).x;
+  float T = texture2D(uPressure, vT).x;
+  float B = texture2D(uPressure, vB).x;
+  float div = texture2D(uDivergence, vUv).x;
+  float pressure = (L + R + B + T - div) * 0.25;
+  gl_FragColor = vec4(pressure, 0.0, 0.0, 1.0);
+}
+`;
+
+const GRADIENT_SUBTRACT_FRAG = `
+precision mediump float;
+varying vec2 vUv;
+varying vec2 vL;
+varying vec2 vR;
+varying vec2 vT;
+varying vec2 vB;
+uniform sampler2D uPressure;
+uniform sampler2D uVelocity;
+void main () {
+  float L = texture2D(uPressure, vL).x;
+  float R = texture2D(uPressure, vR).x;
+  float T = texture2D(uPressure, vT).x;
+  float B = texture2D(uPressure, vB).x;
+  vec2 vel = texture2D(uVelocity, vUv).xy;
+  vel.xy -= vec2(R - L, T - B);
+  gl_FragColor = vec4(vel, 0.0, 1.0);
+}
+`;
+
+const CLEAR_FRAG = `
+precision mediump float;
+varying vec2 vUv;
+uniform sampler2D uTexture;
+uniform float value;
+void main () {
+  gl_FragColor = value * texture2D(uTexture, vUv);
+}
+`;
+
+const DISPLAY_FRAG = `
+precision highp float;
+varying vec2 vUv;
+uniform sampler2D uDye;
+uniform float uDark;
+uniform float uTime;
+
+// Subtle hash for champagne star motes in Dark mode
+float hash21(vec2 p) {
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
+}
+
+void main () {
+  vec3 d = texture2D(uDye, vUv).rgb;
+  float density = clamp(max(d.r, max(d.g, d.b)), 0.0, 1.8);
+
+  // Soft wispy smoke curve with delicate edges + richer core
+  float wisp = smoothstep(0.015, 0.85, density);
+  float core = smoothstep(0.32, 1.35, density);
+
+  if (uDark > 0.5) {
+    // Velvet obsidian canvas with molten champagne gold smoke
+    vec3 bg = vec3(0.047, 0.047, 0.055);
+    vec3 mist = vec3(0.45, 0.36, 0.23);
+    vec3 gold = vec3(0.92, 0.81, 0.58);
+    vec3 col = mix(bg, mist, wisp * 0.62);
+    col = mix(col, gold, core * 0.55);
+
+    // Subtle twinkling stars
+    vec2 grid = floor(vUv * vec2(52.0, 32.0));
+    vec2 gv = fract(vUv * vec2(52.0, 32.0)) - 0.5;
+    float rnd = hash21(grid);
+    if (rnd > 0.965) {
+      float tw = 0.35 + 0.65 * sin(uTime * 1.9 + rnd * 90.0);
+      float star = smoothstep(0.11, 0.0, length(gv));
+      col += vec3(0.96, 0.87, 0.69) * star * tw * 0.72;
+    }
+
+    gl_FragColor = vec4(col, 1.0);
+  } else {
+    // Warm archival paper #E9E9E6 with realistic translucent sumi smoke wisps
+    vec3 paper = vec3(0.9137, 0.9137, 0.9020);
+    vec3 slateMist = vec3(0.72, 0.73, 0.74);
+    vec3 deepInk = vec3(0.075, 0.08, 0.10);
+    vec3 col = mix(paper, slateMist, wisp * 0.85);
+    col = mix(col, deepInk, core * 0.88);
+    gl_FragColor = vec4(col, 1.0);
+  }
+}
+`;
+
+interface FBO {
+  texture: WebGLTexture;
+  fbo: WebGLFramebuffer;
+  width: number;
+  height: number;
+  attach: (id: number) => number;
+}
+
+interface DoubleFBO {
+  width: number;
+  height: number;
+  texelSizeX: number;
+  texelSizeY: number;
+  read: FBO;
+  write: FBO;
+  swap: () => void;
+}
+
 export function InkPoolCanvas({
   id,
   className = "",
-  ambientCount = 5,
 }: InkPoolCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { theme, motionEnabled } = useExperience();
@@ -53,84 +268,323 @@ export function InkPoolCanvas({
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
 
-    let width = 0;
-    let height = 0;
-    let rafId = 0;
-    let isVisible = true;
-    const drops: InkDrop[] = [];
-    const sparkles: SparkleMote[] = [];
-
-    const pointer = {
-      x: -9999,
-      y: -9999,
-      px: -9999,
-      py: -9999,
-      vx: 0,
-      vy: 0,
-      active: false,
+    const params: WebGLContextAttributes = {
+      alpha: false,
+      depth: false,
+      stencil: false,
+      antialias: false,
+      preserveDrawingBuffer: false,
     };
 
-    const seedAmbient = () => {
-      drops.length = 0;
-      const centers = [
-        [0.24, 0.56, 68],
-        [0.44, 0.43, 82],
-        [0.64, 0.52, 74],
-        [0.52, 0.64, 56],
-        [0.74, 0.42, 52],
-      ];
-      for (let i = 0; i < ambientCount; i++) {
-        const [cx, cy, r] = centers[i % centers.length];
-        drops.push({
-          x: width * cx + (Math.random() - 0.5) * 60,
-          y: height * cy + (Math.random() - 0.5) * 50,
-          vx: (Math.random() - 0.5) * 0.45,
-          vy: (Math.random() - 0.5) * 0.45,
-          radius: r * (width < 640 ? 0.65 : 1),
-          targetRadius: r * (width < 640 ? 0.65 : 1),
-          alpha: 0.92,
-          decay: 0,
-          wobblePhase: Math.random() * Math.PI * 2,
-          wobbleSpeed: 0.008 + Math.random() * 0.01,
-          ambient: true,
-        });
-      }
+    const gl2 = canvas.getContext("webgl2", params);
+    const isWebGL2 = Boolean(gl2);
+    const gl = (gl2 || canvas.getContext("webgl", params)) as
+      | WebGL2RenderingContext
+      | WebGLRenderingContext
+      | null;
 
-      sparkles.length = 0;
-      for (let i = 0; i < 36; i++) {
-        sparkles.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.25,
-          vy: -0.1 - Math.random() * 0.2,
-          size: 1.5 + Math.random() * 3,
-          phase: Math.random() * Math.PI * 2,
-        });
+    if (!gl) return;
+
+    let halfFloatTexType: number = gl.UNSIGNED_BYTE;
+    let rgbaInternalFormat: number = gl.RGBA;
+    let rgInternalFormat: number = gl.RGBA;
+    let rgFormat: number = gl.RGBA;
+    let rInternalFormat: number = gl.RGBA;
+    let rFormat: number = gl.RGBA;
+    let linearFiltering = true;
+
+    if (isWebGL2) {
+      const g2 = gl as WebGL2RenderingContext;
+      const extFloat = g2.getExtension("EXT_color_buffer_float");
+      linearFiltering = Boolean(g2.getExtension("OES_texture_float_linear"));
+      if (extFloat) {
+        halfFloatTexType = g2.HALF_FLOAT;
+        rgbaInternalFormat = g2.RGBA16F;
+        rgInternalFormat = g2.RG16F;
+        rgFormat = g2.RG;
+        rInternalFormat = g2.R16F;
+        rFormat = g2.RED;
       }
+    } else {
+      const extHalf = gl.getExtension("OES_texture_half_float");
+      linearFiltering = Boolean(gl.getExtension("OES_texture_half_float_linear"));
+      if (extHalf) {
+        halfFloatTexType = extHalf.HALF_FLOAT_OES;
+      }
+    }
+
+    const filterMode = linearFiltering ? gl.LINEAR : gl.NEAREST;
+
+    const compileShader = (type: number, source: string) => {
+      const shader = gl.createShader(type);
+      if (!shader) return null;
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+        gl.deleteShader(shader);
+        return null;
+      }
+      return shader;
     };
 
-    const resize = () => {
+    const createProgram = (fragSrc: string) => {
+      const vs = compileShader(gl.VERTEX_SHADER, BASE_VERT);
+      const fs = compileShader(gl.FRAGMENT_SHADER, fragSrc);
+      if (!vs || !fs) return null;
+      const program = gl.createProgram();
+      if (!program) return null;
+      gl.attachShader(program, vs);
+      gl.attachShader(program, fs);
+      gl.linkProgram(program);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        gl.deleteProgram(program);
+        return null;
+      }
+      const uniforms: Record<string, WebGLUniformLocation | null> = {};
+      const count = gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS);
+      for (let i = 0; i < count; i++) {
+        const info = gl.getActiveUniform(program, i);
+        if (info) uniforms[info.name] = gl.getUniformLocation(program, info.name);
+      }
+      return { program, uniforms, vs, fs };
+    };
+
+    const splatProg = createProgram(SPLAT_FRAG);
+    const advectProg = createProgram(ADVECTION_FRAG);
+    const divProg = createProgram(DIVERGENCE_FRAG);
+    const curlProg = createProgram(CURL_FRAG);
+    const vortProg = createProgram(VORTICITY_FRAG);
+    const pressProg = createProgram(PRESSURE_FRAG);
+    const gradProg = createProgram(GRADIENT_SUBTRACT_FRAG);
+    const clearProg = createProgram(CLEAR_FRAG);
+    const dispProg = createProgram(DISPLAY_FRAG);
+
+    if (
+      !splatProg ||
+      !advectProg ||
+      !divProg ||
+      !curlProg ||
+      !vortProg ||
+      !pressProg ||
+      !gradProg ||
+      !clearProg ||
+      !dispProg
+    ) {
+      return;
+    }
+
+    const quadBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+    gl.bufferData(
+      gl.ARRAY_BUFFER,
+      new Float32Array([-1, -1, -1, 1, 1, 1, 1, -1]),
+      gl.STATIC_DRAW
+    );
+    const idxBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf);
+    gl.bufferData(
+      gl.ELEMENT_ARRAY_BUFFER,
+      new Uint16Array([0, 1, 2, 0, 2, 3]),
+      gl.STATIC_DRAW
+    );
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    gl.enableVertexAttribArray(0);
+
+    const blit = (target: FBO | null) => {
+      if (target) {
+        gl.viewport(0, 0, target.width, target.height);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, target.fbo);
+      } else {
+        gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      }
+      gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0);
+    };
+
+    const createFBO = (
+      w: number,
+      h: number,
+      internalFormat: number,
+      format: number,
+      type: number,
+      param: number
+    ): FBO => {
+      gl.activeTexture(gl.TEXTURE0);
+      const texture = gl.createTexture()!;
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, param);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, param);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texImage2D(gl.TEXTURE_2D, 0, internalFormat, w, h, 0, format, type, null);
+
+      const fbo = gl.createFramebuffer()!;
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+      gl.framebufferTexture2D(
+        gl.FRAMEBUFFER,
+        gl.COLOR_ATTACHMENT0,
+        gl.TEXTURE_2D,
+        texture,
+        0
+      );
+      gl.viewport(0, 0, w, h);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+
+      return {
+        texture,
+        fbo,
+        width: w,
+        height: h,
+        attach(unit: number) {
+          gl.activeTexture(gl.TEXTURE0 + unit);
+          gl.bindTexture(gl.TEXTURE_2D, texture);
+          return unit;
+        },
+      };
+    };
+
+    const createDoubleFBO = (
+      w: number,
+      h: number,
+      internalFormat: number,
+      format: number,
+      type: number,
+      param: number
+    ): DoubleFBO => {
+      let fbo1 = createFBO(w, h, internalFormat, format, type, param);
+      let fbo2 = createFBO(w, h, internalFormat, format, type, param);
+      return {
+        width: w,
+        height: h,
+        texelSizeX: 1.0 / w,
+        texelSizeY: 1.0 / h,
+        get read() {
+          return fbo1;
+        },
+        get write() {
+          return fbo2;
+        },
+        swap() {
+          const tmp = fbo1;
+          fbo1 = fbo2;
+          fbo2 = tmp;
+        },
+      };
+    };
+
+    const SIM_RES = 128;
+    const DYE_RES = 512;
+
+    const getRes = (base: number) => {
+      const aspect = Math.max(1, canvas.clientWidth) / Math.max(1, canvas.clientHeight);
+      if (aspect > 1) {
+        return { width: Math.round(base * aspect), height: base };
+      }
+      return { width: base, height: Math.round(base / aspect) };
+    };
+
+    const resizeCanvas = () => {
       const parent = canvas.parentElement;
       if (!parent) return;
       const rect = parent.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      width = Math.max(1, Math.round(rect.width));
-      height = Math.max(1, Math.round(rect.height));
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (drops.length === 0) {
-        seedAmbient();
-      }
+      canvas.width = Math.max(2, Math.round(rect.width * dpr));
+      canvas.height = Math.max(2, Math.round(rect.height * dpr));
     };
 
-    resize();
-    const ro = new ResizeObserver(resize);
+    resizeCanvas();
+    const simDim = getRes(SIM_RES);
+    const dyeDim = getRes(DYE_RES);
+
+    const velocity = createDoubleFBO(
+      simDim.width,
+      simDim.height,
+      rgInternalFormat,
+      rgFormat,
+      halfFloatTexType,
+      filterMode
+    );
+    const dye = createDoubleFBO(
+      dyeDim.width,
+      dyeDim.height,
+      rgbaInternalFormat,
+      gl.RGBA,
+      halfFloatTexType,
+      filterMode
+    );
+    const divergence = createFBO(
+      simDim.width,
+      simDim.height,
+      rInternalFormat,
+      rFormat,
+      halfFloatTexType,
+      gl.NEAREST
+    );
+    const curl = createFBO(
+      simDim.width,
+      simDim.height,
+      rInternalFormat,
+      rFormat,
+      halfFloatTexType,
+      gl.NEAREST
+    );
+    const pressure = createDoubleFBO(
+      simDim.width,
+      simDim.height,
+      rInternalFormat,
+      rFormat,
+      halfFloatTexType,
+      gl.NEAREST
+    );
+
+    const splat = (
+      x: number,
+      y: number,
+      dx: number,
+      dy: number,
+      dyeAmount: number,
+      radius = 0.0028
+    ) => {
+      const aspect = canvas.width / Math.max(1, canvas.height);
+
+      // Velocity splat
+      gl.useProgram(splatProg.program);
+      gl.uniform1i(splatProg.uniforms.uTarget, velocity.read.attach(0));
+      gl.uniform1f(splatProg.uniforms.aspectRatio, aspect);
+      gl.uniform2f(splatProg.uniforms.point, x, y);
+      gl.uniform3f(splatProg.uniforms.color, dx, dy, 0.0);
+      gl.uniform1f(splatProg.uniforms.radius, radius);
+      blit(velocity.write);
+      velocity.swap();
+
+      // Dye splat
+      gl.uniform1i(splatProg.uniforms.uTarget, dye.read.attach(0));
+      gl.uniform3f(splatProg.uniforms.color, dyeAmount, dyeAmount, dyeAmount);
+      gl.uniform1f(splatProg.uniforms.radius, radius * 1.45);
+      blit(dye.write);
+      dye.swap();
+    };
+
+    // Seed initial graceful ink-in-water ribbons immediately on mount
+    const seedInitialSwirls = () => {
+      const seeds = [
+        [0.24, 0.78, 340, -240, 0.38, 0.0024],
+        [0.48, 0.62, -390, 210, 0.44, 0.0026],
+        [0.74, 0.46, -280, -320, 0.42, 0.0024],
+        [0.36, 0.34, 310, 260, 0.36, 0.0022],
+        [0.64, 0.74, 240, -340, 0.34, 0.0022],
+      ] as const;
+      for (const [sx, sy, sdx, sdy, amt, rad] of seeds) {
+        splat(sx, sy, sdx, sdy, amt, rad);
+      }
+    };
+    seedInitialSwirls();
+
+    const ro = new ResizeObserver(resizeCanvas);
     if (canvas.parentElement) ro.observe(canvas.parentElement);
 
+    let isVisible = true;
     const io = new IntersectionObserver(
       (entries) => {
         isVisible = entries[0]?.isIntersecting ?? true;
@@ -139,61 +593,36 @@ export function InkPoolCanvas({
     );
     io.observe(canvas);
 
-    const spawnDrop = (
-      x: number,
-      y: number,
-      vx: number,
-      vy: number,
-      targetRadius: number
-    ) => {
-      if (drops.length > 56) {
-        const idx = drops.findIndex((d) => !d.ambient);
-        if (idx !== -1) drops.splice(idx, 1);
-      }
-      drops.push({
-        x,
-        y,
-        vx,
-        vy,
-        radius: targetRadius * 0.25,
-        targetRadius,
-        alpha: 0.9,
-        decay: 0.0042 + Math.random() * 0.0025,
-        wobblePhase: Math.random() * Math.PI * 2,
-        wobbleSpeed: 0.02 + Math.random() * 0.02,
-        ambient: false,
-      });
-    };
-
     const parentEl = canvas.parentElement;
+    const pointer = { x: 0.5, y: 0.5, active: false };
 
     const handlePointerMove = (e: PointerEvent) => {
       if (!motionRef.current || !parentEl) return;
       const rect = parentEl.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      if (x < 0 || y < 0 || x > rect.width || y > rect.height) {
+      const nx = (e.clientX - rect.left) / Math.max(1, rect.width);
+      const ny = 1.0 - (e.clientY - rect.top) / Math.max(1, rect.height);
+      if (nx < 0 || nx > 1 || ny < 0 || ny > 1) {
         pointer.active = false;
         return;
       }
-      pointer.vx = pointer.active ? x - pointer.x : 0;
-      pointer.vy = pointer.active ? y - pointer.y : 0;
-      pointer.px = pointer.x;
-      pointer.py = pointer.y;
-      pointer.x = x;
-      pointer.y = y;
-      pointer.active = true;
-
-      const speed = Math.hypot(pointer.vx, pointer.vy);
-      if (speed > 4) {
-        spawnDrop(
-          x + (Math.random() - 0.5) * 10,
-          y + (Math.random() - 0.5) * 10,
-          pointer.vx * 0.14,
-          pointer.vy * 0.14,
-          Math.min(54, 18 + speed * 0.7)
-        );
+      if (pointer.active) {
+        const dx = (nx - pointer.x) * 4200;
+        const dy = (ny - pointer.y) * 4200;
+        const speed = Math.hypot(dx, dy);
+        if (speed > 2) {
+          splat(
+            nx,
+            ny,
+            Math.max(-900, Math.min(900, dx)),
+            Math.max(-900, Math.min(900, dy)),
+            Math.min(0.62, 0.14 + speed * 0.0005),
+            0.0022
+          );
+        }
       }
+      pointer.x = nx;
+      pointer.y = ny;
+      pointer.active = true;
     };
 
     const handlePointerDown = (e: PointerEvent) => {
@@ -201,20 +630,20 @@ export function InkPoolCanvas({
       const target = e.target as HTMLElement | null;
       if (target && target.closest("a, button, input, textarea")) return;
       const rect = parentEl.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      if (x < 0 || y < 0 || x > rect.width || y > rect.height) return;
+      const nx = (e.clientX - rect.left) / Math.max(1, rect.width);
+      const ny = 1.0 - (e.clientY - rect.top) / Math.max(1, rect.height);
+      if (nx < 0 || nx > 1 || ny < 0 || ny > 1) return;
 
-      // Drop a cluster of 3 organic ink droplets on click
-      spawnDrop(x, y, 0, 0, 58 + Math.random() * 28);
+      // Swirling ink burst on click (3 tangential jets)
       for (let i = 0; i < 3; i++) {
-        const a = (Math.PI * 2 * i) / 3 + Math.random();
-        spawnDrop(
-          x + Math.cos(a) * 18,
-          y + Math.sin(a) * 18,
-          Math.cos(a) * 1.4,
-          Math.sin(a) * 1.4,
-          26 + Math.random() * 18
+        const a = (Math.PI * 2 * i) / 3 + Math.random() * 0.8;
+        splat(
+          nx + Math.cos(a) * 0.015,
+          ny + Math.sin(a) * 0.015,
+          Math.cos(a + 0.9) * 380,
+          Math.sin(a + 0.9) * 380,
+          0.62,
+          0.0038
         );
       }
     };
@@ -222,162 +651,117 @@ export function InkPoolCanvas({
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
     parentEl?.addEventListener("pointerdown", handlePointerDown, { passive: true });
 
-    let time = 0;
+    let rafId = 0;
+    let lastTime = performance.now();
+    let ambientTimer = 0;
+    let swirlIdx = 0;
 
-    const drawStaticFrame = () => {
-      const dark = themeRef.current === "dark";
-      ctx.clearRect(0, 0, width, height);
+    const stepFluid = (dt: number) => {
+      // 1. Curl
+      gl.useProgram(curlProg.program);
+      gl.uniform2f(curlProg.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
+      gl.uniform1i(curlProg.uniforms.uVelocity, velocity.read.attach(0));
+      blit(curl);
 
-      for (const d of drops) {
-        if (!d.ambient) continue;
-        const grad = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.radius * 1.75);
-        if (dark) {
-          grad.addColorStop(0, "rgba(230, 201, 148, 0.24)");
-          grad.addColorStop(0.55, "rgba(207, 168, 118, 0.10)");
-          grad.addColorStop(1, "rgba(207, 168, 118, 0)");
-        } else {
-          grad.addColorStop(0, "rgba(14, 14, 16, 0.78)");
-          grad.addColorStop(0.52, "rgba(28, 30, 38, 0.34)");
-          grad.addColorStop(1, "rgba(28, 30, 38, 0)");
-        }
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(d.x, d.y, d.radius * 1.75, 0, Math.PI * 2);
-        ctx.fill();
+      // 2. Vorticity confinement (creates those gorgeous smoke curls & eddies!)
+      gl.useProgram(vortProg.program);
+      gl.uniform2f(vortProg.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
+      gl.uniform1i(vortProg.uniforms.uVelocity, velocity.read.attach(0));
+      gl.uniform1i(vortProg.uniforms.uCurl, curl.attach(1));
+      gl.uniform1f(vortProg.uniforms.curl, 40.0);
+      gl.uniform1f(vortProg.uniforms.dt, dt);
+      blit(velocity.write);
+      velocity.swap();
+
+      // 3. Divergence
+      gl.useProgram(divProg.program);
+      gl.uniform2f(divProg.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
+      gl.uniform1i(divProg.uniforms.uVelocity, velocity.read.attach(0));
+      blit(divergence);
+
+      // 4. Clear pressure
+      gl.useProgram(clearProg.program);
+      gl.uniform1i(clearProg.uniforms.uTexture, pressure.read.attach(0));
+      gl.uniform1f(clearProg.uniforms.value, 0.8);
+      blit(pressure.write);
+      pressure.swap();
+
+      // 5. Pressure Jacobi iterations
+      gl.useProgram(pressProg.program);
+      gl.uniform2f(pressProg.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
+      gl.uniform1i(pressProg.uniforms.uDivergence, divergence.attach(0));
+      for (let i = 0; i < 16; i++) {
+        gl.uniform1i(pressProg.uniforms.uPressure, pressure.read.attach(1));
+        blit(pressure.write);
+        pressure.swap();
       }
+
+      // 6. Gradient subtract
+      gl.useProgram(gradProg.program);
+      gl.uniform2f(gradProg.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
+      gl.uniform1i(gradProg.uniforms.uPressure, pressure.read.attach(0));
+      gl.uniform1i(gradProg.uniforms.uVelocity, velocity.read.attach(1));
+      blit(velocity.write);
+      velocity.swap();
+
+      // 7. Advect velocity
+      gl.useProgram(advectProg.program);
+      gl.uniform2f(advectProg.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
+      gl.uniform1i(advectProg.uniforms.uVelocity, velocity.read.attach(0));
+      gl.uniform1i(advectProg.uniforms.uSource, velocity.read.attach(0));
+      gl.uniform1f(advectProg.uniforms.dt, dt);
+      gl.uniform1f(advectProg.uniforms.dissipation, 0.991);
+      blit(velocity.write);
+      velocity.swap();
+
+      // 8. Advect dye (silky fading ink-in-water tendrils)
+      gl.uniform2f(advectProg.uniforms.texelSize, dye.texelSizeX, dye.texelSizeY);
+      gl.uniform1i(advectProg.uniforms.uVelocity, velocity.read.attach(0));
+      gl.uniform1i(advectProg.uniforms.uSource, dye.read.attach(1));
+      gl.uniform1f(advectProg.uniforms.dissipation, 0.992);
+      blit(dye.write);
+      dye.swap();
     };
 
-    const render = () => {
+    // Pre-warm 42 frames so the initial frame displays silky, stretched ink-in-water tendrils!
+    for (let i = 0; i < 42; i++) {
+      stepFluid(0.016);
+    }
+
+    const render = (now: number) => {
       rafId = requestAnimationFrame(render);
       if (!isVisible) return;
 
-      if (!motionRef.current) {
-        drawStaticFrame();
-        return;
+      const dt = Math.min((now - lastTime) / 1000, 0.0166);
+      lastTime = now;
+
+      if (motionRef.current) {
+        // Gentle autonomous ambient smoke wisps every ~2.2 seconds
+        ambientTimer += dt;
+        if (ambientTimer > 2.2) {
+          ambientTimer = 0;
+          swirlIdx++;
+          const ax = 0.22 + ((swirlIdx * 0.29) % 0.56);
+          const ay = 0.26 + ((swirlIdx * 0.37) % 0.52);
+          const angle = swirlIdx * 2.1;
+          splat(
+            ax,
+            ay,
+            Math.cos(angle) * 260,
+            Math.sin(angle) * 260,
+            0.34,
+            0.004
+          );
+        }
+        stepFluid(dt);
       }
 
-      time += 0.016;
-      const dark = themeRef.current === "dark";
-      ctx.clearRect(0, 0, width, height);
-
-      // Update & draw ink drops with soft watercolor edge + dense core
-      for (let i = drops.length - 1; i >= 0; i--) {
-        const d = drops[i];
-        d.wobblePhase += d.wobbleSpeed;
-
-        // Subtle organic drift for ambient blobs
-        if (d.ambient) {
-          d.vx += Math.cos(time * 0.65 + i * 1.9) * 0.015;
-          d.vy += Math.sin(time * 0.55 + i * 2.3) * 0.015;
-
-          // Keep ambient blobs gently inside central composition
-          const cx = width * 0.5;
-          const cy = height * 0.52;
-          d.vx += (cx - d.x) * 0.00018;
-          d.vy += (cy - d.y) * 0.00024;
-        } else {
-          d.radius += (d.targetRadius - d.radius) * 0.08;
-          d.alpha -= d.decay;
-          if (d.alpha <= 0.01) {
-            drops.splice(i, 1);
-            continue;
-          }
-        }
-
-        // Pointer stir physics
-        if (pointer.active) {
-          const dx = d.x - pointer.x;
-          const dy = d.y - pointer.y;
-          const dist = Math.hypot(dx, dy);
-          const influence = d.radius * 2.4 + 90;
-          if (dist < influence && dist > 1) {
-            const force = (1 - dist / influence) * 0.45;
-            d.vx += pointer.vx * force * 0.18 + (dx / dist) * force * 0.55;
-            d.vy += pointer.vy * force * 0.18 + (dy / dist) * force * 0.55;
-          }
-        }
-
-        d.x += d.vx;
-        d.y += d.vy;
-        d.vx *= 0.945;
-        d.vy *= 0.945;
-
-        // Draw organic calligraphic curved ink wisp (not a plain sphere)
-        const speed = Math.hypot(d.vx, d.vy);
-        const angle = d.ambient
-          ? Math.atan2(d.vy, d.vx) + Math.sin(d.wobblePhase) * 0.45
-          : Math.atan2(d.vy, d.vx);
-        const stretch = d.ambient
-          ? 1.65 + Math.sin(d.wobblePhase * 0.8) * 0.35
-          : 1.35 + Math.min(1.1, speed * 0.14);
-        const squash = 1 / Math.sqrt(stretch) * 0.72;
-        const rOuter = d.radius * (1.45 + Math.sin(d.wobblePhase) * 0.14);
-
-        ctx.save();
-        ctx.translate(d.x, d.y);
-        ctx.rotate(angle);
-        ctx.scale(stretch, squash);
-
-        // Soft diffused sumi watercolor edge + dense obsidian/gold heart
-        const halo = ctx.createRadialGradient(
-          rOuter * 0.14,
-          -rOuter * 0.08,
-          d.radius * 0.08,
-          0,
-          0,
-          rOuter
-        );
-        if (dark) {
-          halo.addColorStop(0, `rgba(246, 224, 178, ${0.42 * d.alpha})`);
-          halo.addColorStop(0.38, `rgba(207, 168, 118, ${0.19 * d.alpha})`);
-          halo.addColorStop(0.72, `rgba(166, 128, 78, ${0.06 * d.alpha})`);
-          halo.addColorStop(1, "rgba(166, 128, 78, 0)");
-        } else {
-          halo.addColorStop(0, `rgba(10, 10, 14, ${0.95 * d.alpha})`);
-          halo.addColorStop(0.36, `rgba(22, 26, 38, ${0.58 * d.alpha})`);
-          halo.addColorStop(0.68, `rgba(48, 56, 74, ${0.16 * d.alpha})`);
-          halo.addColorStop(1, "rgba(48, 56, 74, 0)");
-        }
-
-        ctx.fillStyle = halo;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, rOuter, rOuter * 0.78, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-
-      // Champagne gold sparkles in Dark mode
-      if (dark) {
-        for (const s of sparkles) {
-          s.phase += 0.03;
-          s.x += s.vx;
-          s.y += s.vy;
-          if (s.y < -10) {
-            s.y = height + 10;
-            s.x = Math.random() * width;
-          }
-          if (s.x < -10) s.x = width + 10;
-          if (s.x > width + 10) s.x = -10;
-
-          const twinkle = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(s.phase));
-          ctx.save();
-          ctx.translate(s.x, s.y);
-          ctx.fillStyle = `rgba(245, 223, 178, ${twinkle * 0.75})`;
-          ctx.beginPath();
-          // 4-point sparkle diamond
-          const r = s.size;
-          ctx.moveTo(0, -r * 1.4);
-          ctx.quadraticCurveTo(0, 0, r * 1.4, 0);
-          ctx.quadraticCurveTo(0, 0, 0, r * 1.4);
-          ctx.quadraticCurveTo(0, 0, -r * 1.4, 0);
-          ctx.quadraticCurveTo(0, 0, 0, -r * 1.4);
-          ctx.fill();
-          ctx.restore();
-        }
-      }
-
-      pointer.vx *= 0.8;
-      pointer.vy *= 0.8;
+      // Final display pass
+      gl.useProgram(dispProg.program);
+      gl.uniform1i(dispProg.uniforms.uDye, dye.read.attach(0));
+      gl.uniform1f(dispProg.uniforms.uDark, themeRef.current === "dark" ? 1.0 : 0.0);
+      gl.uniform1f(dispProg.uniforms.uTime, now * 0.001);
+      blit(null);
     };
 
     rafId = requestAnimationFrame(render);
@@ -389,7 +773,7 @@ export function InkPoolCanvas({
       window.removeEventListener("pointermove", handlePointerMove);
       parentEl?.removeEventListener("pointerdown", handlePointerDown);
     };
-  }, [ambientCount]);
+  }, []);
 
   return (
     <canvas
