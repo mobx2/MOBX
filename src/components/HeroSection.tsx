@@ -128,7 +128,7 @@ function KineticLine({
   return (
     <div
       ref={containerRef}
-      className={`flex flex-nowrap items-baseline ${alignCls} text-[clamp(3rem,11.2vw,10.2rem)] leading-[0.9] font-light tracking-[-0.035em] uppercase`}
+      className={`flex flex-nowrap items-baseline ${alignCls} text-[clamp(3rem,11.2vw,10.2rem)] leading-[0.9] font-normal tracking-[-0.025em] uppercase`}
     >
       {chars.map((char, idx) => {
         const displayChar = char === " " ? "\u00A0" : char;

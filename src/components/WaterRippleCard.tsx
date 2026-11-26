@@ -35,12 +35,17 @@ void main() {
   vec2 uv = v_uv;
   vec2 disp = vec2(0.0);
 
-  // Subtle ambient water breathing when hovered
+  // Continuous, always-alive subtle water current waves (even before hover)
+  float flowA = sin(uv.x * 11.0 + u_time * 1.45 + cos(uv.y * 7.0 - u_time * 0.9));
+  float flowB = cos(uv.y * 10.0 - u_time * 1.25 + sin(uv.x * 8.0 + u_time * 0.8));
+  disp += vec2(flowA, flowB) * 0.0026;
+
+  // Mouse steers and redirects the live water waves
   if (u_hover > 0.001) {
     vec2 dMouse = uv - u_mouse;
     float distM = length(dMouse);
-    float ring = sin(distM * 36.0 - u_time * 6.5) * exp(-distM * 5.2);
-    disp += normalize(dMouse + 0.0001) * ring * 0.011 * u_hover;
+    float ring = sin(distM * 36.0 - u_time * 6.5) * exp(-distM * 4.8);
+    disp += normalize(dMouse + 0.0001) * ring * 0.012 * u_hover;
   }
 
   // Interactive cursor trail ripples

@@ -1,14 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
+import { Geist_Mono, Instrument_Serif } from "next/font/google";
+import "@fontsource/uncut-sans/400.css";
+import "@fontsource/uncut-sans/500.css";
+import "@fontsource/uncut-sans/600.css";
 import { cn } from "cn";
 import { ExperienceProvider } from "@/components/ExperienceProvider";
 import "./globals.css";
-
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-jakarta",
-  display: "swap",
-});
 
 const instrumentSerif = Instrument_Serif({
   weight: "400",
@@ -79,7 +76,6 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       className={cn(
-        plusJakarta.variable,
         instrumentSerif.variable,
         geistMono.variable
       )}

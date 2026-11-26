@@ -653,8 +653,9 @@ export function InkPoolCanvas({
 
     let rafId = 0;
     let lastTime = performance.now();
-    let ambientTimer = 0;
-    let swirlIdx = 0;
+    let elapsedTotal = 0;
+    let prevA = { x: 0.5, y: 0.5 };
+    let prevB = { x: 0.5, y: 0.5 };
 
     const stepFluid = (dt: number) => {
       // 1. Curl
@@ -736,23 +737,23 @@ export function InkPoolCanvas({
       lastTime = now;
 
       if (motionRef.current) {
-        // Gentle autonomous ambient smoke wisps every ~2.2 seconds
-        ambientTimer += dt;
-        if (ambientTimer > 2.2) {
-          ambientTimer = 0;
-          swirlIdx++;
-          const ax = 0.22 + ((swirlIdx * 0.29) % 0.56);
-          const ay = 0.26 + ((swirlIdx * 0.37) % 0.52);
-          const angle = swirlIdx * 2.1;
-          splat(
-            ax,
-            ay,
-            Math.cos(angle) * 260,
-            Math.sin(angle) * 260,
-            0.34,
-            0.004
-          );
-        }
+        elapsedTotal += dt;
+        // 2 continuous, always-flowing underwater ink currents (Lissajous paths)
+        // Mouse movement bends and redirects these live currents organically
+        const ax = 0.5 + 0.34 * Math.sin(elapsedTotal * 0.42 + 0.4);
+        const ay = 0.52 + 0.24 * Math.cos(elapsedTotal * 0.58);
+        const adx = (ax - prevA.x) * 1850;
+        const ady = (ay - prevA.y) * 1850;
+        prevA = { x: ax, y: ay };
+        splat(ax, ay, adx, ady, 0.036, 0.0022);
+
+        const bx = 0.5 + 0.30 * Math.cos(elapsedTotal * 0.31 + 2.1);
+        const by = 0.48 + 0.28 * Math.sin(elapsedTotal * 0.47 + 1.2);
+        const bdx = (bx - prevB.x) * 1650;
+        const bdy = (by - prevB.y) * 1650;
+        prevB = { x: bx, y: by };
+        splat(bx, by, bdx, bdy, 0.030, 0.0020);
+
         stepFluid(dt);
       }
 
