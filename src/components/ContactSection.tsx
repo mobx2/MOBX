@@ -3,17 +3,26 @@
 import { useRef, useState } from "react";
 import {
   AlertCircleIcon,
+  ArrowUpIcon,
+  ArrowUpRightIcon,
   CheckCircle2Icon,
-  MailIcon,
-  MapPinIcon,
-  PhoneIcon,
+  CheckIcon,
 } from "lucide-react";
 
+import { InkPoolCanvas } from "@/components/InkPoolCanvas";
+import { RollText } from "@/components/Navbar";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
   Field,
-  FieldError,
+  FieldDescription,
   FieldGroup,
   FieldLabel,
 } from "@/components/ui/field";
@@ -21,43 +30,6 @@ import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { SITE_IDENTITY } from "@/data/portfolio";
-
-function GitHubMark() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.75}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="size-4 shrink-0 text-primary"
-      aria-hidden="true"
-    >
-      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-      <path d="M9 18c-4.51 2-5-2-7-2" />
-    </svg>
-  );
-}
-
-function LinkedInMark() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.75}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="size-4 shrink-0 text-primary"
-      aria-hidden="true"
-    >
-      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-      <rect width="4" height="12" x="2" y="9" />
-      <circle cx="4" cy="4" r="2" />
-    </svg>
-  );
-}
 
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 const WEB3FORMS_ACCESS_KEY = "8fa94102-2cea-460a-b92a-bdd6d673631f";
@@ -78,38 +50,20 @@ type SubmitStatus =
 
 function validateField(field: keyof FormValues, value: string): string | undefined {
   const trimmed = value.trim();
-  if (field === "name") {
-    if (!trimmed) return "Please enter your name.";
-    return undefined;
-  }
+  if (field === "name" && !trimmed) return "Please enter your name.";
   if (field === "email") {
     if (!trimmed) return "Please enter your email address.";
-    if (!EMAIL_PATTERN.test(trimmed)) {
-      return "Please enter a valid email address.";
-    }
-    return undefined;
+    if (!EMAIL_PATTERN.test(trimmed)) return "Please enter a valid email address.";
   }
-  if (field === "message") {
-    if (trimmed.length < 10) {
-      return "Please enter a message of at least 10 characters.";
-    }
-    return undefined;
+  if (field === "message" && trimmed.length < 10) {
+    return "Please enter a message of at least 10 characters.";
   }
   return undefined;
 }
 
-function validateAll(values: FormValues): FormErrors {
-  const errors: FormErrors = {};
-  const nameErr = validateField("name", values.name);
-  const emailErr = validateField("email", values.email);
-  const messageErr = validateField("message", values.message);
-  if (nameErr) errors.name = nameErr;
-  if (emailErr) errors.email = emailErr;
-  if (messageErr) errors.message = messageErr;
-  return errors;
-}
-
 export function ContactSection() {
+  const [copied, setCopied] = useState(false);
+  const [dialogOpen, setDialogOpen] = useState(false);
   const [values, setValues] = useState<FormValues>({
     name: "",
     email: "",
@@ -119,52 +73,50 @@ export function ContactSection() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<SubmitStatus>({ type: "idle" });
 
-  const nameInputRef = useRef<HTMLInputElement>(null);
-  const emailInputRef = useRef<HTMLInputElement>(null);
-  const messageInputRef = useRef<HTMLTextAreaElement>(null);
+  const nameRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
 
-  function handleChange(field: keyof FormValues, nextValue: string) {
-    setValues((prev) => ({ ...prev, [field]: nextValue }));
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(SITE_IDENTITY.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      window.location.href = `mailto:${SITE_IDENTITY.email}`;
+    }
+  };
+
+  const handleChange = (field: keyof FormValues, val: string) => {
+    setValues((prev) => ({ ...prev, [field]: val }));
     if (errors[field]) {
-      const nextErr = validateField(field, nextValue);
-      setErrors((prev) => ({ ...prev, [field]: nextErr }));
+      setErrors((prev) => ({ ...prev, [field]: validateField(field, val) }));
     }
-    if (status.type !== "idle") {
-      setStatus({ type: "idle" });
-    }
-  }
+    if (status.type !== "idle") setStatus({ type: "idle" });
+  };
 
-  function handleBlur(field: keyof FormValues) {
-    const err = validateField(field, values[field]);
-    setErrors((prev) => ({ ...prev, [field]: err }));
-  }
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const nextErrors: FormErrors = {};
+    const nameErr = validateField("name", values.name);
+    const emailErr = validateField("email", values.email);
+    const msgErr = validateField("message", values.message);
+    if (nameErr) nextErrors.name = nameErr;
+    if (emailErr) nextErrors.email = emailErr;
+    if (msgErr) nextErrors.message = msgErr;
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (isSubmitting) return;
-    const nextErrors = validateAll(values);
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
-      if (nextErrors.name) {
-        nameInputRef.current?.focus();
-      } else if (nextErrors.email) {
-        emailInputRef.current?.focus();
-      } else if (nextErrors.message) {
-        messageInputRef.current?.focus();
-      }
+      if (nextErrors.name) nameRef.current?.focus();
+      else if (nextErrors.email) emailRef.current?.focus();
+      else if (nextErrors.message) messageRef.current?.focus();
       return;
     }
 
     setErrors({});
-    setStatus({ type: "idle" });
     setIsSubmitting(true);
-
-    const trimmedName = values.name.trim();
-    const trimmedEmail = values.email.trim();
-    const trimmedMessage = values.message.trim();
-
     try {
-      const response = await fetch(WEB3FORMS_ENDPOINT, {
+      const res = await fetch(WEB3FORMS_ENDPOINT, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -172,22 +124,20 @@ export function ContactSection() {
         },
         body: JSON.stringify({
           access_key: WEB3FORMS_ACCESS_KEY,
-          subject: `New portfolio inquiry from ${trimmedName} — ${SITE_IDENTITY.domain}`,
-          from_name: trimmedName,
-          email: trimmedEmail,
-          message: trimmedMessage,
+          subject: `New portfolio inquiry from ${values.name.trim()} — ${SITE_IDENTITY.domain}`,
+          from_name: values.name.trim(),
+          email: values.email.trim(),
+          message: values.message.trim(),
         }),
       });
-
-      const data = (await response.json().catch(() => null)) as {
+      const data = (await res.json().catch(() => null)) as {
         success?: boolean;
-        message?: string;
       } | null;
 
-      if (!response.ok || data?.success !== true) {
+      if (!res.ok || data?.success !== true) {
         setStatus({
           type: "error",
-          text: `Could not send your message. Please try again or email ${SITE_IDENTITY.email} directly.`,
+          text: `Could not send your message. Email ${SITE_IDENTITY.email} directly.`,
         });
         return;
       }
@@ -200,101 +150,192 @@ export function ContactSection() {
     } catch {
       setStatus({
         type: "error",
-        text: `Network error while sending your message. Check your connection or email ${SITE_IDENTITY.email} directly.`,
+        text: `Network error. Please try again or email ${SITE_IDENTITY.email} directly.`,
       });
     } finally {
       setIsSubmitting(false);
     }
-  }
+  };
 
   return (
-    <section
+    <footer
       id="contact"
-      className="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24"
+      className="relative flex min-h-svh w-full flex-col justify-between overflow-hidden border-t border-border bg-background px-5 py-8 sm:px-10 sm:py-10"
     >
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-        <div className="flex min-w-0 flex-col gap-6 lg:col-span-5">
-          <h2 className="font-serif text-[clamp(2rem,3.5vw,3rem)] font-normal leading-[1.08] tracking-[-0.02em] text-foreground">
-            Contact
-          </h2>
+      {/* Closing interactive ink pool */}
+      <InkPoolCanvas id="inkFoot" ambientCount={4} />
 
-          <p className="max-w-[65ch] text-base leading-[1.65] text-secondary-foreground">
-            Available for front-end engineering roles, production web platforms,
-            and technical collaborations.
-          </p>
+      {/* Top row */}
+      <div className="ink-blend relative z-20 flex items-start justify-between">
+        <a
+          href="#top"
+          className="flex flex-col text-[15px] leading-[1.08] font-medium tracking-[0.06em] uppercase"
+        >
+          <span>IBRAHEEM</span>
+          <span>SHAHEEN</span>
+        </a>
 
-          <div className="flex flex-col gap-1 pt-2">
-            <a
-              href={`mailto:${SITE_IDENTITY.email}`}
-              className="inline-flex min-h-11 items-center gap-3 rounded-md px-2 py-2 text-sm text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <MailIcon
-                className="size-4 shrink-0 text-primary"
-                aria-hidden="true"
-              />
-              <span className="min-w-0 [overflow-wrap:anywhere]">
-                {SITE_IDENTITY.email}
+        <a
+          href="#top"
+          className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.14em] uppercase"
+        >
+          <RollText text="BACK TO TOP" />
+          <ArrowUpIcon className="size-3.5" aria-hidden="true" />
+        </a>
+      </div>
+
+      {/* Giant LET'S CONNECT! + Right-Aligned Contact Rows */}
+      <div className="mx-auto my-auto flex w-full max-w-[1440px] flex-col gap-12 py-12 pb-20 sm:pb-16">
+        <h2 className="ink-blend pointer-events-none relative z-10 flex flex-col gap-1">
+          <span className="block text-left text-[clamp(3.2rem,11.6vw,10.5rem)] leading-[0.88] font-light tracking-[-0.035em] uppercase">
+            LET&apos;S
+          </span>
+          <span className="block text-right text-[clamp(3.2rem,11.6vw,10.5rem)] leading-[0.88] font-light tracking-[-0.035em] uppercase">
+            CONNECT!
+          </span>
+        </h2>
+
+        <div className="relative z-20 ml-auto flex w-full max-w-xl flex-col border-t border-border bg-background/70 backdrop-blur-[3px] lg:mr-24">
+          {/* Email Row */}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border py-4">
+            <div className="flex min-w-0 items-baseline gap-5">
+              <span className="w-20 shrink-0 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
+                Email
               </span>
-            </a>
-
-            <a
-              href={SITE_IDENTITY.phoneHref}
-              className="inline-flex min-h-11 items-center gap-3 rounded-md px-2 py-2 text-sm text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              <a
+                href={`mailto:${SITE_IDENTITY.email}`}
+                className="truncate text-sm font-medium text-foreground hover:opacity-75 sm:text-base"
+              >
+                {SITE_IDENTITY.email}
+              </a>
+            </div>
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              aria-label="Copy email address"
+              className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-foreground/40 px-4 font-mono text-[11px] tracking-[0.14em] text-foreground uppercase transition-colors hover:bg-foreground hover:text-background"
             >
-              <PhoneIcon
-                className="size-4 shrink-0 text-primary"
-                aria-hidden="true"
-              />
-              <span className="font-mono tabular-nums">
+              {copied ? (
+                <>
+                  <CheckIcon className="size-3.5" aria-hidden="true" />
+                  <span>Copied</span>
+                </>
+              ) : (
+                <RollText text="Copy" />
+              )}
+            </button>
+          </div>
+
+          {/* Phone Row */}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border py-4">
+            <div className="flex min-w-0 items-baseline gap-5">
+              <span className="w-20 shrink-0 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
+                Phone
+              </span>
+              <span className="font-mono text-sm text-foreground tabular-nums sm:text-base">
                 {SITE_IDENTITY.phoneDisplay}
               </span>
-            </a>
-
-            <div className="inline-flex min-h-11 items-center gap-3 px-2 py-2 text-sm text-secondary-foreground">
-              <MapPinIcon
-                className="size-4 shrink-0 text-primary"
-                aria-hidden="true"
-              />
-              <span>{SITE_IDENTITY.location}</span>
             </div>
+            <a
+              href={SITE_IDENTITY.phoneHref}
+              className="inline-flex h-9 items-center gap-1 rounded-full border border-foreground/40 px-4 font-mono text-[11px] tracking-[0.14em] text-foreground uppercase transition-colors hover:bg-foreground hover:text-background"
+            >
+              <RollText text="Call" />
+              <ArrowUpRightIcon className="size-3" aria-hidden="true" />
+            </a>
+          </div>
 
+          {/* GitHub Row */}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border py-4">
+            <div className="flex min-w-0 items-baseline gap-5">
+              <span className="w-20 shrink-0 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
+                GitHub
+              </span>
+              <span className="truncate text-sm text-foreground sm:text-base">
+                github.com/{SITE_IDENTITY.githubHandle}
+              </span>
+            </div>
             <a
               href={SITE_IDENTITY.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-3 rounded-md px-2 py-2 text-sm text-secondary-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex h-9 items-center gap-1 rounded-full border border-foreground/40 px-4 font-mono text-[11px] tracking-[0.14em] text-foreground uppercase transition-colors hover:bg-foreground hover:text-background"
             >
-              <GitHubMark />
-              <span className="min-w-0 [overflow-wrap:anywhere]">
-                github.com/{SITE_IDENTITY.githubHandle}
-              </span>
+              <RollText text="Open" />
+              <ArrowUpRightIcon className="size-3" aria-hidden="true" />
             </a>
+          </div>
 
+          {/* LinkedIn Row */}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border py-4">
+            <div className="flex min-w-0 items-baseline gap-5">
+              <span className="w-20 shrink-0 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
+                LinkedIn
+              </span>
+              <span className="truncate text-sm text-foreground sm:text-base">
+                linkedin.com/in/ibraheemshaheen
+              </span>
+            </div>
             <a
               href={SITE_IDENTITY.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-3 rounded-md px-2 py-2 text-sm text-secondary-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex h-9 items-center gap-1 rounded-full border border-foreground/40 px-4 font-mono text-[11px] tracking-[0.14em] text-foreground uppercase transition-colors hover:bg-foreground hover:text-background"
             >
-              <LinkedInMark />
-              <span className="min-w-0 [overflow-wrap:anywhere]">
-                linkedin.com/in/ibraheemshaheen
-              </span>
+              <RollText text="Open" />
+              <ArrowUpRightIcon className="size-3" aria-hidden="true" />
             </a>
           </div>
-        </div>
 
-        <div className="min-w-0 lg:col-span-7">
-          <form
-            onSubmit={handleSubmit}
-            noValidate
-            className="flex flex-col gap-6 rounded-xl border border-border bg-card p-6 sm:p-8"
-          >
+          {/* Direct Message Row (Web3Forms Modal) */}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border py-4">
+            <div className="flex min-w-0 items-baseline gap-5">
+              <span className="w-20 shrink-0 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
+                Inquiry
+              </span>
+              <span className="text-sm text-secondary-foreground sm:text-base">
+                Send a direct message
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setDialogOpen(true)}
+              className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full bg-foreground px-4 font-mono text-[11px] tracking-[0.14em] text-background uppercase transition-opacity hover:opacity-85"
+            >
+              <RollText text="Write →" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Footer Meta */}
+      <div className="ink-blend relative z-20 flex flex-col gap-2 pt-6 text-[11px] tracking-[0.12em] uppercase sm:flex-row sm:items-center sm:justify-between">
+        <span>{SITE_IDENTITY.location}</span>
+        <span className="normal-case tracking-normal opacity-80">
+          One more stir before you go?
+        </span>
+        <span>© 2026 {SITE_IDENTITY.brand}</span>
+      </div>
+
+      {/* Clean Web3Forms Inquiry Dialog */}
+      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+        <DialogContent className="border-border bg-card sm:max-w-lg">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-light tracking-tight text-foreground uppercase">
+              Send a message
+            </DialogTitle>
+            <DialogDescription className="text-sm text-muted-foreground">
+              Available for front-end engineering roles, production web
+              platforms, and technical collaborations.
+            </DialogDescription>
+          </DialogHeader>
+
+          <form onSubmit={handleSubmit} noValidate className="mt-2 flex flex-col gap-5">
             <FieldGroup>
               <Field data-invalid={Boolean(errors.name) || undefined}>
                 <FieldLabel htmlFor="contact-name">Name</FieldLabel>
                 <Input
-                  ref={nameInputRef}
+                  ref={nameRef}
                   id="contact-name"
                   name="from_name"
                   type="text"
@@ -302,22 +343,20 @@ export function ContactSection() {
                   placeholder="Your name"
                   value={values.name}
                   onChange={(e) => handleChange("name", e.target.value)}
-                  onBlur={() => handleBlur("name")}
                   aria-invalid={Boolean(errors.name) || undefined}
-                  aria-describedby={
-                    errors.name ? "contact-name-error" : undefined
-                  }
                   className="h-11"
                 />
                 {errors.name ? (
-                  <FieldError id="contact-name-error">{errors.name}</FieldError>
+                  <FieldDescription className="text-destructive">
+                    {errors.name}
+                  </FieldDescription>
                 ) : null}
               </Field>
 
               <Field data-invalid={Boolean(errors.email) || undefined}>
                 <FieldLabel htmlFor="contact-email">Email</FieldLabel>
                 <Input
-                  ref={emailInputRef}
+                  ref={emailRef}
                   id="contact-email"
                   name="email"
                   type="email"
@@ -325,40 +364,32 @@ export function ContactSection() {
                   placeholder="you@example.com"
                   value={values.email}
                   onChange={(e) => handleChange("email", e.target.value)}
-                  onBlur={() => handleBlur("email")}
                   aria-invalid={Boolean(errors.email) || undefined}
-                  aria-describedby={
-                    errors.email ? "contact-email-error" : undefined
-                  }
                   className="h-11"
                 />
                 {errors.email ? (
-                  <FieldError id="contact-email-error">
+                  <FieldDescription className="text-destructive">
                     {errors.email}
-                  </FieldError>
+                  </FieldDescription>
                 ) : null}
               </Field>
 
               <Field data-invalid={Boolean(errors.message) || undefined}>
                 <FieldLabel htmlFor="contact-message">Message</FieldLabel>
                 <Textarea
-                  ref={messageInputRef}
+                  ref={messageRef}
                   id="contact-message"
                   name="message"
-                  rows={5}
+                  rows={4}
                   placeholder="Tell me about your project, role, or timeline..."
                   value={values.message}
                   onChange={(e) => handleChange("message", e.target.value)}
-                  onBlur={() => handleBlur("message")}
                   aria-invalid={Boolean(errors.message) || undefined}
-                  aria-describedby={
-                    errors.message ? "contact-message-error" : undefined
-                  }
                 />
                 {errors.message ? (
-                  <FieldError id="contact-message-error">
+                  <FieldDescription className="text-destructive">
                     {errors.message}
-                  </FieldError>
+                  </FieldDescription>
                 ) : null}
               </Field>
             </FieldGroup>
@@ -371,7 +402,6 @@ export function ContactSection() {
                   <AlertDescription>{status.text}</AlertDescription>
                 </Alert>
               ) : null}
-
               {status.type === "error" ? (
                 <Alert variant="destructive" className="border-destructive/50 bg-background">
                   <AlertCircleIcon />
@@ -381,16 +411,12 @@ export function ContactSection() {
               ) : null}
             </div>
 
-            <div className="flex items-center justify-end">
-              <Button
-                type="submit"
-                disabled={isSubmitting}
-                className="h-11 w-full px-6 sm:w-auto"
-              >
+            <div className="flex justify-end">
+              <Button type="submit" disabled={isSubmitting} className="h-11 px-6">
                 {isSubmitting ? (
                   <>
                     <Spinner data-icon="inline-start" />
-                    Sending message...
+                    Sending...
                   </>
                 ) : (
                   "Send message"
@@ -398,8 +424,8 @@ export function ContactSection() {
               </Button>
             </div>
           </form>
-        </div>
-      </div>
-    </section>
+        </DialogContent>
+      </Dialog>
+    </footer>
   );
 }

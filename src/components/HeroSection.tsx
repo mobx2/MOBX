@@ -1,132 +1,103 @@
-import Image from "next/image";
-import { MapPinIcon } from "lucide-react";
+"use client";
 
-import { Button } from "@/components/ui/button";
+import { useEffect, useState } from "react";
+import { ArrowDownIcon } from "lucide-react";
+import { useExperience } from "@/components/ExperienceProvider";
+import { InkPoolCanvas } from "@/components/InkPoolCanvas";
+import { Navbar, RollText } from "@/components/Navbar";
 import { SITE_IDENTITY } from "@/data/portfolio";
 
-function GitHubMark() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.75}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="size-4 shrink-0"
-      aria-hidden="true"
-    >
-      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-      <path d="M9 18c-4.51 2-5-2-7-2" />
-    </svg>
-  );
-}
-
-function LinkedInMark() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.75}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="size-4 shrink-0"
-      aria-hidden="true"
-    >
-      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-      <rect width="4" height="12" x="2" y="9" />
-      <circle cx="4" cy="4" r="2" />
-    </svg>
-  );
-}
+const HERO_ROLES = [
+  { top: "FRONT-END", bottom: "DEVELOPER" },
+  { top: "NEXT.JS", bottom: "ENGINEER" },
+  { top: "REACT &", bottom: "TYPESCRIPT" },
+] as const;
 
 export function HeroSection() {
+  const { motionEnabled, theme } = useExperience();
+  const [roleIndex, setRoleIndex] = useState(0);
+
+  useEffect(() => {
+    if (!motionEnabled) return;
+    const id = window.setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % HERO_ROLES.length);
+    }, 3800);
+    return () => window.clearInterval(id);
+  }, [motionEnabled]);
+
+  const activeIndex = motionEnabled ? roleIndex : 0;
+
   return (
     <section
-      id="about"
-      className="mx-auto max-w-6xl px-5 pt-10 pb-16 sm:px-8 md:pt-16 md:pb-24"
+      id="top"
+      className="relative flex min-h-svh w-full flex-col justify-between overflow-hidden bg-background select-none"
     >
-      <div className="editorial-enter grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-        <div className="flex min-w-0 flex-col gap-6 lg:col-span-7">
-          <p className="inline-flex items-center gap-2 text-sm text-muted-foreground">
-            <MapPinIcon
-              className="size-4 shrink-0 text-primary"
-              aria-hidden="true"
-            />
-            <span>
-              {SITE_IDENTITY.role} · {SITE_IDENTITY.location}
-            </span>
-          </p>
+      {/* Interactive liquid ink simulation */}
+      <InkPoolCanvas id="inkTop" ambientCount={5} />
 
-          <h1 className="font-serif text-[clamp(2.75rem,6vw,5.25rem)] font-normal leading-[0.98] tracking-[-0.025em] text-foreground text-balance">
-            {SITE_IDENTITY.name}
-          </h1>
+      {/* Top Hero Header */}
+      <Navbar />
 
-          <p className="max-w-[65ch] text-base leading-[1.65] text-secondary-foreground md:text-[17px]">
-            {SITE_IDENTITY.summary}
-          </p>
+      {/* Accessible semantic h1 for screen readers & SEO */}
+      <h1 className="sr-only">
+        {SITE_IDENTITY.name} ({SITE_IDENTITY.brand}) — {SITE_IDENTITY.role} in{" "}
+        {SITE_IDENTITY.location}
+      </h1>
 
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <Button asChild className="h-11 px-5">
-              <a href="#work">View selected work</a>
-            </Button>
-            <Button asChild variant="outline" className="h-11 px-5">
-              <a href="#contact">Contact me</a>
-            </Button>
-
-            <div className="flex items-center gap-1 sm:ml-1">
-              <a
-                href={SITE_IDENTITY.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`GitHub profile (${SITE_IDENTITY.githubHandle})`}
-                className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm text-secondary-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              >
-                <GitHubMark />
-                <span>{SITE_IDENTITY.githubHandle}</span>
-              </a>
-              <a
-                href={SITE_IDENTITY.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn profile"
-                className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm text-secondary-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              >
-                <LinkedInMark />
-                <span>LinkedIn</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div className="lg:col-span-5">
-          <figure className="overflow-hidden rounded-xl border border-border bg-card">
+      {/* Center Giant Staggered Typography with Difference Blend (crossfaded, never blank) */}
+      <div
+        aria-hidden="true"
+        className="ink-blend pointer-events-none relative z-10 my-auto grid w-full place-items-center px-5 py-24 sm:px-10"
+      >
+        {HERO_ROLES.map((item, idx) => {
+          const isCurrent = idx === activeIndex;
+          return (
             <div
-              className="relative flex items-end justify-center px-6 pt-6"
+              key={item.top}
+              className="col-start-1 row-start-1 mx-auto flex w-full max-w-[1440px] flex-col gap-1 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] sm:gap-2"
               style={{
-                background:
-                  "radial-gradient(ellipse at 50% 35%, #232126 0%, #141417 75%)",
+                opacity: isCurrent ? 1 : 0,
+                filter: isCurrent ? "blur(0px)" : "blur(14px)",
+                transform: isCurrent
+                  ? "translateY(0px) scale(1)"
+                  : "translateY(10px) scale(0.985)",
               }}
             >
-              <Image
-                src="/ibraheem.png"
-                alt="Illustrated portrait of Ibraheem Shaheen (MOBX)"
-                width={1152}
-                height={928}
-                preload={true}
-                sizes="(max-width: 1024px) 100vw, 440px"
-                className="h-auto w-full max-w-[440px] object-contain object-bottom select-none"
-              />
-            </div>
-            <figcaption className="flex items-center justify-between gap-4 border-t border-border/80 px-4 py-3 text-xs text-muted-foreground">
-              <span className="font-medium text-foreground">
-                {SITE_IDENTITY.brand} · {SITE_IDENTITY.domain}
+              <span className="block text-left text-[clamp(3.1rem,11.6vw,10.5rem)] leading-[0.88] font-light tracking-[-0.035em] uppercase">
+                {item.top}
               </span>
-              <span className="font-mono tabular-nums">Aga, Egypt</span>
-            </figcaption>
-          </figure>
+              <span className="block text-right text-[clamp(3.1rem,11.6vw,10.5rem)] leading-[0.88] font-light tracking-[-0.035em] uppercase">
+                {item.bottom}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Bottom Architectural Metadata Bar */}
+      <div className="ink-blend pointer-events-none relative z-20 flex flex-col gap-3 px-5 pb-6 sm:flex-row sm:items-end sm:justify-between sm:px-10 sm:pb-8">
+        <div className="flex flex-col text-[11px] leading-[1.45] font-medium tracking-[0.12em] uppercase sm:text-xs">
+          <span>FULL-STACK DEVELOPER AT START AGENCY</span>
+          <span className="opacity-75">
+            {SITE_IDENTITY.location.toUpperCase()} · {SITE_IDENTITY.domain.toUpperCase()}
+          </span>
         </div>
+
+        <p className="text-left text-xs tracking-[0.02em] opacity-80 sm:text-center sm:text-[13px]">
+          {motionEnabled
+            ? theme === "dark"
+              ? "Move to stir the gold ink. Click to drop more."
+              : "Move to stir the ink. Click to drop more."
+            : "Motion paused — toggle Motion in the header to stir the ink."}
+        </p>
+
+        <a
+          href="#intro"
+          className="pointer-events-auto inline-flex items-center gap-2 self-start text-[11px] font-medium tracking-[0.16em] uppercase sm:self-end sm:text-xs"
+        >
+          <RollText text="SCROLL" />
+          <ArrowDownIcon className="size-3.5" aria-hidden="true" />
+        </a>
       </div>
     </section>
   );

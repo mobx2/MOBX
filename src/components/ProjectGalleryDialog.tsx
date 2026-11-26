@@ -25,7 +25,7 @@ interface ProjectGalleryDialogProps {
   project: ProjectItem | null;
   open: boolean;
   activeIndex: number;
-  returnFocusRef?: RefObject<HTMLButtonElement | null>;
+  returnFocusRef?: RefObject<HTMLElement | null>;
   onOpenChange: (open: boolean) => void;
   onSelectIndex: (index: number) => void;
   onPrev: () => void;
