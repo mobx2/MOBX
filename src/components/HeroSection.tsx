@@ -8,10 +8,10 @@ import { Navbar, RollText } from "@/components/Navbar";
 import { SITE_IDENTITY } from "@/data/portfolio";
 
 const HERO_ROLES = [
-  { top: "FRONT-END", bottom: "DEVELOPER" },
-  { top: "NEXT.JS", bottom: "ENGINEER" },
-  { top: "REACT &", bottom: "TYPESCRIPT" },
-  { top: "CREATIVE", bottom: "DEVELOPER" },
+  { top: "FRONTEND", bottom: "DEVELOPER" },
+  { top: "DESIGN", bottom: "ENGINEER" },
+  { top: "UI", bottom: "ARCHITECT" },
+  { top: "SAAS", bottom: "BUILDER" },
 ] as const;
 
 type TransitionStyle = "matrix" | "slot-up" | "side-sweep" | "tilt-wave";
@@ -128,7 +128,7 @@ function KineticLine({
   return (
     <div
       ref={containerRef}
-      className={`flex flex-nowrap items-baseline ${alignCls} text-[clamp(3rem,11.2vw,10.2rem)] leading-[0.9] font-normal tracking-[-0.025em] uppercase`}
+      className={`flex flex-nowrap items-baseline ${alignCls} text-[clamp(3.2rem,12vw,11.5rem)] leading-[0.88] font-normal tracking-[-0.025em] uppercase`}
     >
       {chars.map((char, idx) => {
         const displayChar = char === " " ? "\u00A0" : char;
@@ -278,7 +278,7 @@ export function HeroSection() {
         aria-hidden="true"
         className="ink-blend pointer-events-none relative z-10 my-auto flex w-full flex-col justify-center px-5 py-24 sm:px-10"
       >
-        <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-1 sm:gap-2">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-2 sm:gap-4">
           <KineticLine
             text={role.top}
             prevText={prevRole.top}
