@@ -4,7 +4,7 @@ import { useState } from "react";
 import { ArrowUpIcon, ArrowUpRightIcon, CheckIcon } from "lucide-react";
 
 import { InkPoolCanvas } from "@/components/InkPoolCanvas";
-import { RollText } from "@/components/Navbar";
+import { BrandMark, RollText } from "@/components/Navbar";
 import { SITE_IDENTITY } from "@/data/portfolio";
 
 export function ContactSection() {
@@ -30,13 +30,7 @@ export function ContactSection() {
 
       {/* Top row */}
       <div className="ink-blend relative z-20 flex items-start justify-between">
-        <a
-          href="#top"
-          className="flex flex-col text-[clamp(22px,2.3vw,32px)] leading-[1.1] font-normal tracking-[0.005em] uppercase"
-        >
-          <span>IBRAHEEM</span>
-          <span>SHAHEEN</span>
-        </a>
+        <BrandMark />
 
         <a
           href="#top"

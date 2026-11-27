@@ -22,6 +22,72 @@ export function RollText({ text }: { text: string }) {
   );
 }
 
+export function BrandMark() {
+  const { motionEnabled } = useExperience();
+  const [showMobx, setShowMobx] = useState(false);
+
+  useEffect(() => {
+    if (!motionEnabled) return;
+
+    let timer = 0;
+    let active = false;
+
+    const schedule = () => {
+      // Hold "IBRAHEEM SHAHEEN" for 4.2s, then morph to "MOBX" for 2.8s, and repeat
+      const delay = active ? 2800 : 4200;
+      timer = window.setTimeout(() => {
+        active = !active;
+        setShowMobx(active);
+        schedule();
+      }, delay);
+    };
+
+    schedule();
+    return () => window.clearTimeout(timer);
+  }, [motionEnabled]);
+
+  const isMobx = motionEnabled && showMobx;
+
+  return (
+    <a
+      href="#top"
+      aria-label="Ibraheem Shaheen (MOBX)"
+      className="pointer-events-auto relative grid grid-cols-1 grid-rows-1 items-center text-[clamp(22px,2.3vw,32px)] leading-[1.1] font-normal tracking-[0.005em] uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current focus-visible:ring-offset-4"
+    >
+      {/* State 1: IBRAHEEM / SHAHEEN */}
+      <span
+        aria-hidden={isMobx}
+        className="col-start-1 row-start-1 flex flex-col transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[transform,opacity,filter]"
+        style={{
+          opacity: isMobx ? 0 : 1,
+          transform: isMobx
+            ? "translateY(-10px) scale(0.95)"
+            : "translateY(0) scale(1)",
+          filter: isMobx ? "blur(10px)" : "blur(0px)",
+        }}
+      >
+        <RollText text="IBRAHEEM" />
+        <RollText text="SHAHEEN" />
+      </span>
+
+      {/* State 2: MOBX */}
+      <span
+        aria-hidden={!isMobx}
+        className="col-start-1 row-start-1 flex items-center text-[1.42em] leading-none font-medium tracking-[0.06em] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[transform,opacity,filter]"
+        style={{
+          opacity: isMobx ? 1 : 0,
+          transform: isMobx
+            ? "translateY(0) scale(1)"
+            : "translateY(10px) scale(0.95)",
+          filter: isMobx ? "blur(0px)" : "blur(10px)",
+        }}
+      >
+        <RollText text="MOBX" />
+      </span>
+    </a>
+  );
+}
+
 export function Navbar() {
   const { motionEnabled, toggleMotion, theme, toggleTheme } = useExperience();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -58,13 +124,7 @@ export function Navbar() {
     <>
       {/* 1. Hero Top Header (blends with liquid ink in Paper mode) */}
       <header className="ink-blend pointer-events-none absolute top-0 right-0 left-0 z-30 flex items-start justify-between px-5 pt-5 sm:px-10 sm:pt-8">
-        <a
-          href="#top"
-          className="pointer-events-auto flex flex-col text-[clamp(22px,2.3vw,32px)] leading-[1.1] font-normal tracking-[0.005em] uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current focus-visible:ring-offset-4"
-        >
-          <RollText text="IBRAHEEM" />
-          <RollText text="SHAHEEN" />
-        </a>
+        <BrandMark />
 
         <nav
           aria-label="Primary navigation"
