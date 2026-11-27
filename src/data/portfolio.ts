@@ -40,6 +40,12 @@ export interface ProjectItem {
   id: string;
   title: string;
   subtitle: string;
+  roleLabel?: string;
+  blurb?: {
+    before: string;
+    highlight: string;
+    after?: string;
+  };
   category: "Production & Client Platforms" | "Agency & Concept Archive";
   badge?: string;
   stack: readonly string[];
@@ -157,6 +163,13 @@ export const PROJECTS: readonly ProjectItem[] = [
     id: "menumasry",
     title: "MenuMasry",
     subtitle: "Multi-Tenant Restaurant SaaS",
+    roleLabel: "FOUNDING FULL-STACK ARCHITECT",
+    blurb: {
+      before:
+        "Restaurants launch branded digital menus, ordering storefronts, and analytics ",
+      highlight: "from one multi-tenant SaaS",
+      after: ".",
+    },
     category: "Production & Client Platforms",
     badge: "Multi-Tenant SaaS",
     stack: [
@@ -184,6 +197,13 @@ export const PROJECTS: readonly ProjectItem[] = [
     id: "el-fakharany-pastry",
     title: "El Fakharany Pastry",
     subtitle: "E-Commerce Suite",
+    roleLabel: "LEAD FULL-STACK & MOBILE",
+    blurb: {
+      before:
+        "Web ordering, smart digital menu, Expo mobile app, and live admin suite powering ",
+      highlight: "thousands of monthly orders",
+      after: ".",
+    },
     category: "Production & Client Platforms",
     badge: "Web, Admin & Mobile",
     stack: [
@@ -226,6 +246,13 @@ export const PROJECTS: readonly ProjectItem[] = [
     id: "king-tal",
     title: "King Tal",
     subtitle: "Monorepo Web & Admin",
+    roleLabel: "FULL-STACK & MONOREPO",
+    blurb: {
+      before:
+        "Shared TypeScript monorepo uniting B2B wholesale pricing, Expo mobile app, and ",
+      highlight: "real-time inventory analytics",
+      after: ".",
+    },
     category: "Production & Client Platforms",
     badge: "Freelance",
     stack: [
@@ -257,6 +284,13 @@ export const PROJECTS: readonly ProjectItem[] = [
     id: "alorouba-foods",
     title: "Alorouba Foods",
     subtitle: "E-Commerce & Admin",
+    roleLabel: "FULL-STACK COMMERCE",
+    blurb: {
+      before:
+        "Arabic RTL wholesale and retail storefront with Cloudflare R2 media and ",
+      highlight: "a custom operations dashboard",
+      after: ".",
+    },
     category: "Production & Client Platforms",
     badge: "Arabic RTL",
     stack: ["Next.js", "React", "Vite", "Tailwind CSS", "Cloudflare R2"],
@@ -275,6 +309,13 @@ export const PROJECTS: readonly ProjectItem[] = [
     id: "wael-elgendy",
     title: "Wael Elgendy",
     subtitle: "Official MP Portal & CMS",
+    roleLabel: "FULL-STACK & CMS",
+    blurb: {
+      before:
+        "Official parliamentary portal and private CMS streamlining citizen requests, live news, and ",
+      highlight: "instant PDF exports",
+      after: ".",
+    },
     category: "Production & Client Platforms",
     badge: "Public Portal & CMS",
     stack: ["React", "TypeScript", "Vite", "Supabase", "shadcn/ui"],
@@ -297,6 +338,13 @@ export const PROJECTS: readonly ProjectItem[] = [
     id: "riaza-egypt",
     title: "Riaza Egypt",
     subtitle: "Agricultural E-Commerce & Admin",
+    roleLabel: "FULL-STACK, ERP & MOBILE",
+    blurb: {
+      before:
+        "Agricultural e-commerce platform, companion Expo mobile app, and ",
+      highlight: "full-scale ERP dashboard",
+      after: ".",
+    },
     category: "Production & Client Platforms",
     badge: "E-Commerce & ERP",
     stack: ["Next.js", "React", "Tailwind CSS", "Cloudflare R2"],
@@ -321,24 +369,6 @@ export const PROJECTS: readonly ProjectItem[] = [
       "Screenshot from 2026-06-12 07-52-13.png",
       "Screenshot from 2026-06-12 07-52-19.png",
       "Screenshot from 2026-06-12 07-52-21.png",
-    ],
-  },
-  {
-    id: "remontada-store",
-    title: "Remontada Store",
-    subtitle: "E-Commerce Storefront",
-    category: "Production & Client Platforms",
-    stack: ["React", "Tailwind CSS", "REST APIs"],
-    description:
-      "Shipped a responsive e-commerce storefront optimized for fast catalog browsing and mobile-first checkout flows.",
-    coverImage: "/covers/remontada-store.webp",
-    screenshotFolder: "موقع ريمونتادات ستور للتجارة الالكترونيه",
-    screenshots: [
-      "Screenshot from 2026-06-12 07-49-37.png",
-      "Screenshot from 2026-06-12 07-49-43.png",
-      "Screenshot from 2026-06-12 07-49-46.png",
-      "Screenshot from 2026-06-12 07-50-18.png",
-      "Screenshot from 2026-06-12 07-49-19.png",
     ],
   },
   {

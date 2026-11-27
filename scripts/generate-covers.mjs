@@ -153,12 +153,50 @@ const COVERS = [
       chromeTheme: "dark",
       urlLabel: "admin.elfakharanypastry.com/retention",
       objectPosition: "top center",
+      blurMasks: [
+        // 523 (peak orders)
+        { l: 74.0, t: 19.0, w: 7.8, h: 5.8, r: 7 },
+        // 290 (peak avg/hr)
+        { l: 61.2, t: 22.0, w: 10.5, h: 5.0, r: 5.5 },
+        // 523 badge (top-left)
+        { l: 4.2, t: 16.0, w: 5.0, h: 4.2, r: 5.5 },
+        // 26.4% (RPR retention)
+        { l: 70.0, t: 68.0, w: 12.4, h: 7.8, r: 7.5 },
+        // 26.4% returning sub-label
+        { l: 74.8, t: 81.0, w: 7.0, h: 3.4, r: 5 },
+        // 1.5 / 6.6 retention footer stats
+        { l: 61.0, t: 88.6, w: 20.6, h: 5.0, r: 5.5 },
+        // 3,180 total customers
+        { l: 40.2, t: 69.0, w: 9.0, h: 7.6, r: 7 },
+      ],
     },
     frontDesktop: {
       src: "public/صور الفخراني/screenshot-2026-11-27-193722.png",
       chromeTheme: "dark",
       urlLabel: "admin.elfakharanypastry.com/dashboard",
       objectPosition: "top center",
+      blurMasks: [
+        // 1,942,012 ج.م (total revenue)
+        { l: 67.6, t: 30.8, w: 14.5, h: 6.4, r: 7.5 },
+        // 4,928 (total orders)
+        { l: 54.0, t: 30.8, w: 8.6, h: 6.0, r: 7 },
+        // 401 ج.م (AOV)
+        { l: 35.0, t: 30.8, w: 7.6, h: 6.0, r: 7 },
+        // 84 (2%) cancelled + 98% completion
+        { l: 2.8, t: 30.5, w: 6.0, h: 10.2, r: 6 },
+        // 1,942,012 big dotted chart total
+        { l: 64.4, t: 58.0, w: 18.2, h: 8.8, r: 8 },
+        // المتوسط: 64,734 ج.م
+        { l: 57.6, t: 62.0, w: 9.2, h: 4.0, r: 5.5 },
+        // الأعلى (06/11): 105,399 ج.م
+        { l: 30.0, t: 61.6, w: 11.4, h: 4.2, r: 5.5 },
+        // 4,928 طلب pill
+        { l: 3.4, t: 53.5, w: 6.2, h: 4.2, r: 5.5 },
+        // 97% gauge
+        { l: 12.6, t: 68.6, w: 6.6, h: 7.6, r: 7 },
+        // 4,799 / 45 / 84 breakdown counts
+        { l: 2.8, t: 81.8, w: 8.2, h: 13.4, r: 6.5 },
+      ],
     },
   },
   {
@@ -175,6 +213,16 @@ const COVERS = [
     desktop: {
       src: "public/صور كينج تال/screenshot-2026-11-27-194159.png",
       objectPosition: "top right",
+      blurMasks: [
+        // 178.2K ج.م (total sales)
+        { l: 38.0, t: 22.2, w: 10.6, h: 6.4, r: 7 },
+        // 24 (total orders)
+        { l: 56.2, t: 22.2, w: 5.0, h: 6.0, r: 6.5 },
+        // 70 (total clients)
+        { l: 71.5, t: 22.2, w: 5.0, h: 6.0, r: 6.5 },
+        // 20 ألف (monthly target)
+        { l: 21.8, t: 49.8, w: 6.6, h: 5.2, r: 6 },
+      ],
     },
     phoneFront: {
       src: "public/صور كينج تال/WhatsApp Image 2026-11-27 at 7.44.23 PM (1).jpeg",
@@ -374,6 +422,15 @@ const COVERS = [
   },
 ];
 
+function renderBlurMasks(masks) {
+  if (!masks || !masks.length) return "";
+  return masks
+    .map(
+      (m) => `<span class="num-blur" style="left:${m.l}%;top:${m.t}%;width:${m.w}%;height:${m.h}%;backdrop-filter:blur(${m.r ?? 6}px);-webkit-backdrop-filter:blur(${m.r ?? 6}px);"></span>`,
+    )
+    .join("");
+}
+
 function renderSofiyaTripleHtml(cfg) {
   const desktopUri = toDataUri(cfg.desktop.src);
   const frontUri = toDataUri(cfg.phoneFront.src);
@@ -511,6 +568,15 @@ function renderSofiyaTripleHtml(cfg) {
     object-fit: cover;
     object-position: ${cfg.desktop.objectPosition || "top center"};
     display: block;
+  }
+
+  .num-blur {
+    position: absolute;
+    border-radius: 12px;
+    mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 72%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 72%, transparent 100%);
+    pointer-events: none;
+    z-index: 6;
   }
 
   /* =========================================================
@@ -689,6 +755,7 @@ function renderSofiyaTripleHtml(cfg) {
       </div>
       <div class="win-screen">
         <img src="${desktopUri}" alt="" />
+        ${renderBlurMasks(cfg.desktop.blurMasks)}
       </div>
     </div>
 
@@ -1136,6 +1203,15 @@ function renderSofiyaDualHtml(cfg) {
     display: block;
   }
 
+  .num-blur {
+    position: absolute;
+    border-radius: 12px;
+    mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 72%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 72%, transparent 100%);
+    pointer-events: none;
+    z-index: 6;
+  }
+
   .phone {
     position: absolute;
     right: 110px;
@@ -1236,6 +1312,7 @@ function renderSofiyaDualHtml(cfg) {
       </div>
       <div class="win-screen">
         <img src="${desktopUri}" alt="" />
+        ${renderBlurMasks(cfg.desktop.blurMasks)}
       </div>
     </div>
 
@@ -1297,6 +1374,7 @@ function renderDesktopLayeredHtml(cfg) {
                 : ""
             }"
           />
+          ${renderBlurMasks(winCfg.blurMasks)}
         </div>
       </div>
     `;
@@ -1438,6 +1516,15 @@ function renderDesktopLayeredHtml(cfg) {
     height: 100%;
     object-fit: cover;
     display: block;
+  }
+
+  .num-blur {
+    position: absolute;
+    border-radius: 12px;
+    mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 72%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 72%, transparent 100%);
+    pointer-events: none;
+    z-index: 6;
   }
 </style>
 </head>

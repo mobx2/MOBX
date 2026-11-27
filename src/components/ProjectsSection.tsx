@@ -245,7 +245,6 @@ export function ProjectsSection() {
   const titleElRef = useRef<HTMLHeadingElement>(null);
   const metaElRef = useRef<HTMLParagraphElement>(null);
   const descElRef = useRef<HTMLParagraphElement>(null);
-  const stackElRef = useRef<HTMLDivElement>(null);
   const ctaElRef = useRef<HTMLDivElement>(null);
 
   const shownIdxRef = useRef(-1);
@@ -327,7 +326,6 @@ export function ProjectsSection() {
     const restEls: HTMLElement[] = [
       metaElRef.current,
       descElRef.current,
-      stackElRef.current,
       ctaElRef.current,
     ].filter((el): el is HTMLParagraphElement | HTMLDivElement => el !== null);
 
@@ -437,7 +435,6 @@ export function ProjectsSection() {
     const restEls: HTMLElement[] = [
       metaElRef.current,
       descElRef.current,
-      stackElRef.current,
       ctaElRef.current,
     ].filter((el): el is HTMLParagraphElement | HTMLDivElement => el !== null);
 
@@ -534,72 +531,64 @@ export function ProjectsSection() {
 
             {/* Center Split Stage */}
             <div className="relative z-20 mx-auto grid w-full max-w-[1760px] grid-cols-[minmax(300px,0.34fr)_minmax(0,1fr)] items-center gap-8 xl:gap-12">
-              {/* Left Editorial Column (fades in after ink entry develops) */}
+              {/* Left Editorial Column (POMU minimal layout: Title, Role, 2-line blurb, CTA) */}
               <div
                 ref={copyRef}
-                className="flex min-w-0 flex-col gap-5"
+                className="flex min-w-0 flex-col gap-6"
                 style={{ opacity: 0, pointerEvents: "none" }}
               >
-                <div className="flex flex-col gap-3">
-                  <h3
-                    ref={titleElRef}
-                    key={`title-${displayedProject.id}-${animInKey}`}
-                    aria-label={displayedProject.title}
-                    className="text-[clamp(3.2rem,5.4vw,6.2rem)] leading-[0.94] font-light tracking-[-0.035em] text-foreground uppercase"
-                  >
-                    {titleWords.map((word, wi) => (
-                      <span
-                        key={`${word}-${wi}`}
-                        aria-hidden="true"
-                        className="w-wd inline-block whitespace-nowrap"
-                      >
-                        {word.split("").map((ch, ci) => (
-                          <span
-                            key={ci}
-                            className="w-ch inline-block will-change-[transform,opacity,filter]"
-                          >
-                            {ch}
-                          </span>
-                        ))}
-                        {wi < titleWords.length - 1 ? (
-                          <span>&nbsp;</span>
-                        ) : null}
-                      </span>
-                    ))}
-                  </h3>
+                <h3
+                  ref={titleElRef}
+                  key={`title-${displayedProject.id}-${animInKey}`}
+                  aria-label={displayedProject.title}
+                  className="text-[clamp(3.2rem,5.4vw,6.2rem)] leading-[0.94] font-light tracking-[-0.035em] text-foreground uppercase"
+                >
+                  {titleWords.map((word, wi) => (
+                    <span
+                      key={`${word}-${wi}`}
+                      aria-hidden="true"
+                      className="w-wd inline-block whitespace-nowrap"
+                    >
+                      {word.split("").map((ch, ci) => (
+                        <span
+                          key={ci}
+                          className="w-ch inline-block will-change-[transform,opacity,filter]"
+                        >
+                          {ch}
+                        </span>
+                      ))}
+                      {wi < titleWords.length - 1 ? <span>&nbsp;</span> : null}
+                    </span>
+                  ))}
+                </h3>
 
-                  <p
-                    ref={metaElRef}
-                    className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase"
-                  >
-                    {displayedProject.subtitle}
-                    {displayedProject.badge
-                      ? ` · ${displayedProject.badge}`
-                      : ""}
-                  </p>
-                </div>
+                <p
+                  ref={metaElRef}
+                  className="font-mono text-[11px] tracking-[0.2em] text-muted-foreground uppercase"
+                >
+                  {displayedProject.roleLabel ?? displayedProject.subtitle}
+                </p>
 
                 <p
                   ref={descElRef}
-                  className="max-w-[38ch] text-[16px] leading-[1.65] text-secondary-foreground"
+                  className="max-w-[36ch] text-[17px] leading-[1.6] font-normal text-secondary-foreground"
                 >
-                  {displayedProject.description}
+                  {displayedProject.blurb ? (
+                    <>
+                      {displayedProject.blurb.before}
+                      <strong className="font-medium text-foreground">
+                        {displayedProject.blurb.highlight}
+                      </strong>
+                      {displayedProject.blurb.after ?? ""}
+                    </>
+                  ) : (
+                    displayedProject.description
+                  )}
                 </p>
-
-                <div ref={stackElRef} className="flex flex-wrap gap-1.5">
-                  {displayedProject.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-full border border-border px-2.5 py-1 font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
 
                 <div
                   ref={ctaElRef}
-                  className="flex flex-wrap items-center gap-6 pt-2"
+                  className="flex flex-wrap items-center gap-7 pt-3"
                 >
                   {displayedHasShots ? (
                     <button
@@ -607,7 +596,7 @@ export function ProjectsSection() {
                       onClick={(e) =>
                         handleOpenGallery(displayedProject, e.currentTarget)
                       }
-                      className="inline-flex cursor-pointer items-center gap-2 border-b border-foreground pb-1.5 font-mono text-xs font-medium tracking-[0.14em] text-foreground uppercase transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
+                      className="inline-flex cursor-pointer items-center gap-3 border-b border-border pb-2 font-mono text-[11px] font-medium tracking-[0.18em] text-foreground uppercase transition-colors hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
                     >
                       <RollText text="VIEW GALLERY" />
                       <ArrowRightIcon className="size-3.5" aria-hidden="true" />
@@ -619,7 +608,7 @@ export function ProjectsSection() {
                       href={displayedProject.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 border-b border-border pb-1.5 font-mono text-xs font-medium tracking-[0.14em] text-secondary-foreground uppercase transition-colors hover:border-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
+                      className="inline-flex items-center gap-2 border-b border-border pb-2 font-mono text-[11px] font-medium tracking-[0.18em] text-muted-foreground uppercase transition-colors hover:border-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
                     >
                       <RollText text="VISIT LIVE" />
                       <ArrowUpRightIcon
@@ -685,13 +674,16 @@ export function ProjectsSection() {
               </div>
             </div>
 
-            {/* Bottom 7-Segment Clickable Progress Rail (fill driven at 60fps via --f) */}
+            {/* Bottom Clickable Progress Rail (fill driven at 60fps via --f) */}
             <div
               ref={railRef}
               role="tablist"
               aria-label="Selected projects progress rail"
-              className="relative z-20 grid w-full grid-cols-7 gap-4"
-              style={{ opacity: 0 }}
+              className="relative z-20 grid w-full gap-4"
+              style={{
+                opacity: 0,
+                gridTemplateColumns: `repeat(${primaryProjects.length}, minmax(0, 1fr))`,
+              }}
             >
               {primaryProjects.map((proj, idx) => {
                 const isActive = idx === activeIdx;
@@ -767,24 +759,23 @@ export function ProjectsSection() {
                     <h3 className="text-3xl font-light tracking-[-0.025em] text-foreground uppercase">
                       {project.title}
                     </h3>
-                    <p className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
-                      {project.subtitle}
-                      {project.badge ? ` · ${project.badge}` : ""}
+                    <p className="font-mono text-[11px] tracking-[0.18em] text-muted-foreground uppercase">
+                      {project.roleLabel ?? project.subtitle}
                     </p>
-                    <p className="text-sm leading-[1.7] text-secondary-foreground">
-                      {project.description}
+                    <p className="text-[15px] leading-[1.65] text-secondary-foreground">
+                      {project.blurb ? (
+                        <>
+                          {project.blurb.before}
+                          <strong className="font-medium text-foreground">
+                            {project.blurb.highlight}
+                          </strong>
+                          {project.blurb.after ?? ""}
+                        </>
+                      ) : (
+                        project.description
+                      )}
                     </p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.stack.map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded-full border border-border px-2.5 py-0.5 font-mono text-[10px] text-muted-foreground uppercase"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                    <div className="flex flex-wrap items-center gap-5 pt-1">
+                    <div className="flex flex-wrap items-center gap-6 pt-1">
                       {hasShots ? (
                         <button
                           type="button"
