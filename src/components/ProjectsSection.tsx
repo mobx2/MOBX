@@ -17,6 +17,10 @@ import {
   getScrollYForProject,
   getStageTrackHeight,
   ProjectsStageCanvas,
+  STAGE_IN,
+  STAGE_LEAD,
+  STAGE_OUT,
+  STAGE_PER,
   type ProjectsStageHandle,
 } from "@/components/ProjectsStageCanvas";
 import {
@@ -490,7 +494,7 @@ export function ProjectsSection() {
   const initialTrackHeight =
     typeof window !== "undefined"
       ? `${getStageTrackHeight(window.innerHeight, primaryProjects.length)}px`
-      : `${Math.round((1.9 + (primaryProjects.length - 1) * 2.0 + 1.2 + 0.5) * 100)}vh`;
+      : `${Math.round((STAGE_IN + (primaryProjects.length - 1) * STAGE_PER + STAGE_OUT + (1 - STAGE_LEAD)) * 100)}vh`;
 
   return (
     <section id="work" className="relative w-full">

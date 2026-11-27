@@ -18,10 +18,10 @@ import { renderArchitectureCanvas } from "@/lib/architectureTextures";
  * - PER: pinned screens per project-to-project transition
  * - OUT: final dissolve back into ink/glitter & 3D sink on exit
  */
-export const STAGE_IN = 1.9;
+export const STAGE_IN = 1.65;
 export const STAGE_PER = 2.0;
 export const STAGE_OUT = 1.2;
-export const STAGE_LEAD = 0.5;
+export const STAGE_LEAD = 0.68;
 
 export function getStageScrollLength(vh: number, count: number): number {
   return vh * (STAGE_IN + Math.max(0, count - 1) * STAGE_PER + STAGE_OUT);

@@ -48,7 +48,7 @@ export function IntroStatement() {
     <section
       id="intro"
       ref={sectionRef}
-      className={motionEnabled ? "relative min-h-[165vh] w-full" : "relative w-full py-24"}
+      className={motionEnabled ? "relative min-h-[148vh] w-full" : "relative w-full py-24"}
     >
       <div
         className={
