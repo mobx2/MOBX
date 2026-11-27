@@ -9,7 +9,7 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import { ArrowRightIcon, ArrowUpRightIcon, ImagesIcon } from "lucide-react";
+import { ArrowUpRightIcon } from "lucide-react";
 import { useExperience } from "@/components/ExperienceProvider";
 import { RollText } from "@/components/Navbar";
 import { ProjectGalleryDialog } from "@/components/ProjectGalleryDialog";
@@ -590,25 +590,12 @@ export function ProjectsSection() {
                   ref={ctaElRef}
                   className="flex flex-wrap items-center gap-7 pt-3"
                 >
-                  {displayedHasShots ? (
-                    <button
-                      type="button"
-                      onClick={(e) =>
-                        handleOpenGallery(displayedProject, e.currentTarget)
-                      }
-                      className="inline-flex cursor-pointer items-center gap-3 border-b border-border pb-2 font-mono text-[11px] font-medium tracking-[0.18em] text-foreground uppercase transition-colors hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
-                    >
-                      <RollText text="VIEW GALLERY" />
-                      <ArrowRightIcon className="size-3.5" aria-hidden="true" />
-                    </button>
-                  ) : null}
-
                   {displayedProject.liveUrl ? (
                     <a
                       href={displayedProject.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 border-b border-border pb-2 font-mono text-[11px] font-medium tracking-[0.18em] text-muted-foreground uppercase transition-colors hover:border-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
+                      className="inline-flex items-center gap-3 border-b border-border pb-2 font-mono text-[11px] font-medium tracking-[0.18em] text-foreground uppercase transition-colors hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
                     >
                       <RollText text="VISIT LIVE" />
                       <ArrowUpRightIcon
@@ -775,25 +762,13 @@ export function ProjectsSection() {
                         project.description
                       )}
                     </p>
-                    <div className="flex flex-wrap items-center gap-6 pt-1">
-                      {hasShots ? (
-                        <button
-                          type="button"
-                          onClick={(e) =>
-                            handleOpenGallery(project, e.currentTarget)
-                          }
-                          className="inline-flex cursor-pointer items-center gap-2 border-b border-foreground pb-1 font-mono text-xs tracking-[0.14em] text-foreground uppercase"
-                        >
-                          <ImagesIcon className="size-3.5" aria-hidden="true" />
-                          <span>View gallery</span>
-                        </button>
-                      ) : null}
-                      {project.liveUrl ? (
+                    {project.liveUrl ? (
+                      <div className="flex flex-wrap items-center gap-6 pt-1">
                         <a
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 border-b border-border pb-1 font-mono text-xs tracking-[0.14em] text-secondary-foreground uppercase hover:text-foreground"
+                          className="inline-flex items-center gap-2 border-b border-border pb-1 font-mono text-xs tracking-[0.16em] text-foreground uppercase transition-colors hover:border-foreground"
                         >
                           <span>Visit live</span>
                           <ArrowUpRightIcon
@@ -801,8 +776,8 @@ export function ProjectsSection() {
                             aria-hidden="true"
                           />
                         </a>
-                      ) : null}
-                    </div>
+                      </div>
+                    ) : null}
                   </div>
 
                   <div className="lg:col-span-7">

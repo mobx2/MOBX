@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Ibraheem Shaheen (MOBX) — Front-End Developer";
+export const alt = "Ibraheem Shaheen (MOBX) | Full-Stack & Mobile Developer";
 export const size = {
   width: 1200,
   height: 630,
@@ -80,7 +80,7 @@ export default function Image() {
               maxWidth: "880px",
             }}
           >
-            React, Next.js, and TypeScript — Multi-tenant SaaS platforms,
+            React, Next.js, and TypeScript. Multi-tenant SaaS platforms,
             e-commerce storefronts, and custom admin dashboards.
           </div>
         </div>

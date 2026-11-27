@@ -21,7 +21,7 @@ const TRANSITION_ORDER: readonly TransitionStyle[] = [
   "tilt-wave",
 ];
 
-const MATRIX_GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/—·+";
+const MATRIX_GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/·+";
 
 interface KineticLineProps {
   text: string;
@@ -267,7 +267,7 @@ export function HeroSection() {
 
       {/* Accessible semantic h1 */}
       <h1 className="sr-only">
-        {SITE_IDENTITY.name} ({SITE_IDENTITY.brand}) — {SITE_IDENTITY.role} in{" "}
+        {SITE_IDENTITY.name} ({SITE_IDENTITY.brand}), {SITE_IDENTITY.role} in{" "}
         {SITE_IDENTITY.location}
       </h1>
 
@@ -310,7 +310,7 @@ export function HeroSection() {
             ? theme === "dark"
               ? "Move to stir the gold smoke. Click to swirl more."
               : "Move to stir the ink smoke. Click to drop more."
-            : "Motion paused — toggle Motion in the header to stir the ink."}
+            : "Motion paused. Toggle Motion in the header to stir the ink."}
         </p>
 
         <a

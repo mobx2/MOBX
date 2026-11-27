@@ -200,7 +200,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     roleLabel: "FOOD DELIVERY & BRANCH SUITE",
     blurb: {
       before:
-        "A leading pastry brand takes orders across web, mobile, and call center — running every branch ",
+        "A leading pastry brand takes orders across web, mobile, and call center, running every branch ",
       highlight: "from one live system",
       after: ".",
     },
