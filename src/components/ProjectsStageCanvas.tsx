@@ -23,24 +23,69 @@ export const STAGE_PER = 2.0;
 export const STAGE_OUT = 1.2;
 export const STAGE_LEAD = 0.68;
 
-export function getStageScrollLength(vh: number, count: number): number {
-  return vh * (STAGE_IN + Math.max(0, count - 1) * STAGE_PER + STAGE_OUT);
+export interface StageSlide {
+  projectIndex: number;
+  project: ProjectItem;
+  slideInProject: number;
+  totalInProject: number;
+  src: string | null;
 }
 
-export function getStageTrackHeight(vh: number, count: number): number {
+export function buildStageSlides(
+  projects: readonly ProjectItem[]
+): StageSlide[] {
+  const slides: StageSlide[] = [];
+  projects.forEach((project, projectIndex) => {
+    if (project.coverImages && project.coverImages.length > 0) {
+      project.coverImages.forEach((src, slideInProject) => {
+        slides.push({
+          projectIndex,
+          project,
+          slideInProject,
+          totalInProject: project.coverImages!.length,
+          src,
+        });
+      });
+    } else {
+      const single =
+        project.coverImage ??
+        (project.screenshotFolder && project.screenshots[0]
+          ? getScreenshotUrl(project.screenshotFolder, project.screenshots[0])
+          : null);
+      slides.push({
+        projectIndex,
+        project,
+        slideInProject: 0,
+        totalInProject: 1,
+        src: single,
+      });
+    }
+  });
+  return slides;
+}
+
+export function getStageScrollLength(vh: number, slideCount: number): number {
+  return vh * (STAGE_IN + Math.max(0, slideCount - 1) * STAGE_PER + STAGE_OUT);
+}
+
+export function getStageTrackHeight(vh: number, slideCount: number): number {
   return Math.round(
-    getStageScrollLength(vh, count) + vh - STAGE_LEAD * vh
+    getStageScrollLength(vh, slideCount) + vh - STAGE_LEAD * vh
   );
 }
 
 export function getScrollYForProject(
   trackTopDoc: number,
   vh: number,
-  index: number,
-  count: number
+  projectIndex: number,
+  projects: readonly ProjectItem[]
 ): number {
-  const clamped = Math.max(0, Math.min(count - 1, index));
-  const offset = clamped < count - 1 ? clamped + 0.12 : clamped;
+  const slides = buildStageSlides(projects);
+  const firstIdx = slides.findIndex((s) => s.projectIndex === projectIndex);
+  const targetSlide = firstIdx >= 0 ? firstIdx : 0;
+  const S = slides.length;
+  const clamped = Math.max(0, Math.min(S - 1, targetSlide));
+  const offset = clamped < S - 1 ? clamped + 0.12 : clamped;
   return trackTopDoc + vh * (STAGE_IN - STAGE_LEAD + STAGE_PER * offset);
 }
 
@@ -687,21 +732,26 @@ export const ProjectsStageCanvas = forwardRef<
     };
 
     const blankTex = createBlankTexture(gl);
-    const N = projects.length;
+    const slides = buildStageSlides(projects);
+    const N = slides.length;
+    const projectRanges = projects.map((_, pIdx) => {
+      const start = slides.findIndex((s) => s.projectIndex === pIdx);
+      const count = slides.filter((s) => s.projectIndex === pIdx).length;
+      return { start: start >= 0 ? start : 0, count: Math.max(1, count) };
+    });
+
     const textures: (WebGLTexture | null)[] = new Array(N).fill(null);
-    const aspects: [number, number][] = projects.map(() => [16, 10]);
-    const isProcedural: boolean[] = projects.map(
-      (p) => !p.screenshotFolder || p.screenshots.length === 0
-    );
+    const aspects: [number, number][] = slides.map(() => [16, 10]);
+    const isProcedural: boolean[] = slides.map((s) => !s.src);
 
     let disposed = false;
 
     const buildProceduralTextures = (mode: ThemeMode) => {
       if (disposed) return;
-      projects.forEach((proj, idx) => {
+      slides.forEach((slide, idx) => {
         if (!isProcedural[idx]) return;
-        const indexLabel = `${String(idx + 1).padStart(2, "0")} / ${String(N).padStart(2, "0")}`;
-        const off = renderArchitectureCanvas(proj, mode, indexLabel);
+        const indexLabel = `${String(slide.projectIndex + 1).padStart(2, "0")} / ${String(projects.length).padStart(2, "0")}`;
+        const off = renderArchitectureCanvas(slide.project, mode, indexLabel);
         const nextTex = uploadSourceTexture(
           gl,
           off,
@@ -720,10 +770,10 @@ export const ProjectsStageCanvas = forwardRef<
     archRebuildRef.current = buildProceduralTextures;
     buildProceduralTextures(themeRef.current);
 
-    // Load screenshot textures asynchronously
+    // Load cover or screenshot textures asynchronously for every slide
     const imgs: HTMLImageElement[] = [];
-    projects.forEach((proj, idx) => {
-      if (isProcedural[idx] || !proj.screenshotFolder) return;
+    slides.forEach((slide, idx) => {
+      if (!slide.src) return;
       const img = new Image();
       img.decoding = "async";
       img.onload = () => {
@@ -738,7 +788,7 @@ export const ProjectsStageCanvas = forwardRef<
           ];
         }
       };
-      img.src = getScreenshotUrl(proj.screenshotFolder, proj.screenshots[0]);
+      img.src = slide.src;
       imgs.push(img);
     });
 
@@ -858,9 +908,10 @@ export const ProjectsStageCanvas = forwardRef<
       }
 
       // Notify editorial copy only when active project index actually changes
-      if (act !== lastReportedAct) {
-        lastReportedAct = act;
-        onActiveChangeRef.current(act);
+      const activeProjectIdx = slides[act]?.projectIndex ?? 0;
+      if (activeProjectIdx !== lastReportedAct) {
+        lastReportedAct = activeProjectIdx;
+        onActiveChangeRef.current(activeProjectIdx);
       }
 
       // Direct 60fps DOM updates for chrome & copy fade + segmented progress fill
@@ -880,7 +931,10 @@ export const ProjectsStageCanvas = forwardRef<
           "[data-seg-index]"
         );
         buttons.forEach((btn, idx) => {
-          const segFill = clamp(posS - idx + 0.5, 0, 1);
+          const range = projectRanges[idx];
+          const segFill = range
+            ? clamp((posS - (range.start - 0.5)) / range.count, 0, 1)
+            : clamp(posS - idx + 0.5, 0, 1);
           btn.style.setProperty("--f", segFill.toFixed(3));
         });
       }

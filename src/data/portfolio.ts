@@ -45,6 +45,8 @@ export interface ProjectItem {
   stack: readonly string[];
   description: string;
   liveUrl?: string;
+  coverImage?: string;
+  coverImages?: readonly string[];
   screenshotFolder?: string;
   screenshots: readonly string[];
 }
@@ -168,7 +170,15 @@ export const PROJECTS: readonly ProjectItem[] = [
     ],
     description:
       "Architected a multi-tenant restaurant menu and ordering SaaS with isolated route groups for marketing/SEO, customer storefronts, restaurant owner dashboards, and a super-admin portal. Implemented Server Actions, Recharts analytics dashboards, guided onboarding flows, and schema-validated forms using React Hook Form and Zod.",
-    screenshots: [],
+    coverImage: "/covers/menumasry.webp",
+    screenshotFolder: "صور منيو مصري",
+    screenshots: [
+      "screenshot-2026-11-27-192526.png",
+      "Screenshot from 2026-11-27 19-28-54.png",
+      "screenshot-2026-11-27-192731.png",
+      "screenshot-2026-11-27-192638.png",
+      "screenshot-2026-11-27-192820.png",
+    ],
   },
   {
     id: "el-fakharany-pastry",
@@ -188,6 +198,11 @@ export const PROJECTS: readonly ProjectItem[] = [
     description:
       "Engineered the production web ecosystem comprising an online ordering storefront, interactive digital menu, brand landing page, and Next.js admin dashboard with Radix UI and TanStack Query. Delivered the companion Expo mobile app (Arabic RTL) and Supabase Edge Functions for WhatsApp/SMS OTP authentication and live order-status notifications.",
     liveUrl: "http://elfakharanypastry.com/",
+    coverImage: "/covers/el-fakharany-pastry.webp",
+    coverImages: [
+      "/covers/el-fakharany-pastry.webp",
+      "/covers/el-fakharany-mobile.webp",
+    ],
     screenshotFolder:
       "Elfakharany Pastry - laning page - smart menu - Food deleviry web app - profisinal dashboard",
     screenshots: [

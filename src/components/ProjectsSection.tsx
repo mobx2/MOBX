@@ -14,6 +14,7 @@ import { useExperience } from "@/components/ExperienceProvider";
 import { RollText } from "@/components/Navbar";
 import { ProjectGalleryDialog } from "@/components/ProjectGalleryDialog";
 import {
+  buildStageSlides,
   getScrollYForProject,
   getStageTrackHeight,
   ProjectsStageCanvas,
@@ -23,11 +24,7 @@ import {
   STAGE_PER,
   type ProjectsStageHandle,
 } from "@/components/ProjectsStageCanvas";
-import {
-  getScreenshotUrl,
-  PROJECTS,
-  type ProjectItem,
-} from "@/data/portfolio";
+import { getScreenshotUrl, PROJECTS, type ProjectItem } from "@/data/portfolio";
 
 const ARCHITECTURE_HIGHLIGHTS: Record<
   string,
@@ -220,12 +217,12 @@ export function ProjectsSection() {
   const isDesktopStageViewport = useSyncExternalStore(
     subscribeViewport,
     getDesktopStageViewportSnapshot,
-    () => false
+    () => false,
   );
   const prefersReducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
     getReducedMotionSnapshot,
-    () => false
+    () => false,
   );
   const [webglFailed, setWebglFailed] = useState(false);
 
@@ -236,8 +233,9 @@ export function ProjectsSection() {
     !webglFailed;
 
   const primaryProjects = useMemo(
-    () => PROJECTS.filter((p) => p.category === "Production & Client Platforms"),
-    []
+    () =>
+      PROJECTS.filter((p) => p.category === "Production & Client Platforms"),
+    [],
   );
 
   // Stage DOM refs driven directly by the 60fps WebGL RAF loop (zero React scroll jank)
@@ -281,20 +279,20 @@ export function ProjectsSection() {
       setActiveIndex(0);
       setDialogOpen(true);
     },
-    []
+    [],
   );
 
   const handlePrev = useCallback(() => {
     if (!activeProject || activeProject.screenshots.length === 0) return;
     setActiveIndex((c) =>
-      c === 0 ? activeProject.screenshots.length - 1 : c - 1
+      c === 0 ? activeProject.screenshots.length - 1 : c - 1,
     );
   }, [activeProject]);
 
   const handleNext = useCallback(() => {
     if (!activeProject || activeProject.screenshots.length === 0) return;
     setActiveIndex((c) =>
-      c === activeProject.screenshots.length - 1 ? 0 : c + 1
+      c === activeProject.screenshots.length - 1 ? 0 : c + 1,
     );
   }, [activeProject]);
 
@@ -355,7 +353,7 @@ export function ProjectsSection() {
             delay: rnd(0, 160),
             easing: "cubic-bezier(.4,0,.2,1)",
             fill: "forwards",
-          }
+          },
         );
       });
     }
@@ -372,7 +370,7 @@ export function ProjectsSection() {
           delay: i * 40,
           easing: "cubic-bezier(.4,0,.2,1)",
           fill: "forwards",
-        }
+        },
       );
     });
 
@@ -383,15 +381,14 @@ export function ProjectsSection() {
     }, 560);
   }, []);
 
-  const displayedProject =
-    primaryProjects[displayedIdx] ?? primaryProjects[0];
+  const displayedProject = primaryProjects[displayedIdx] ?? primaryProjects[0];
   const displayedHasShots =
     Boolean(displayedProject.screenshotFolder) &&
     displayedProject.screenshots.length > 0;
 
   const titleWords = useMemo(
     () => displayedProject.title.split(" "),
-    [displayedProject.title]
+    [displayedProject.title],
   );
 
   // Auto-fit giant display title so long words scale down cleanly to fill column width
@@ -405,10 +402,7 @@ export function ProjectsSection() {
       const cw = copyEl.clientWidth;
       if (cw <= 0) return;
       const words = Array.from(titleEl.querySelectorAll<HTMLElement>(".w-wd"));
-      const widest = words.reduce(
-        (max, w) => Math.max(max, w.offsetWidth),
-        0
-      );
+      const widest = words.reduce((max, w) => Math.max(max, w.offsetWidth), 0);
       if (widest > cw) {
         const basePx = parseFloat(getComputedStyle(titleEl).fontSize);
         if (basePx > 0) {
@@ -440,7 +434,7 @@ export function ProjectsSection() {
             delay: rnd(0, 320),
             easing: "cubic-bezier(.2,.7,.2,1)",
             fill: "backwards",
-          }
+          },
         );
       });
     }
@@ -464,7 +458,7 @@ export function ProjectsSection() {
           delay: 260 + i * 110,
           easing: "cubic-bezier(.2,.7,.2,1)",
           fill: "both",
-        }
+        },
       );
     });
   }, [animInKey]);
@@ -485,16 +479,21 @@ export function ProjectsSection() {
       trackTopDoc,
       window.innerHeight,
       index,
-      primaryProjects.length
+      primaryProjects,
     );
     window.scrollTo({ top: targetY, behavior: "smooth" });
   };
 
+  const totalSlides = useMemo(
+    () => buildStageSlides(primaryProjects).length,
+    [primaryProjects],
+  );
+
   // Initial SSR/client height estimate before resize() refines exact pixels
   const initialTrackHeight =
     typeof window !== "undefined"
-      ? `${getStageTrackHeight(window.innerHeight, primaryProjects.length)}px`
-      : `${Math.round((STAGE_IN + (primaryProjects.length - 1) * STAGE_PER + STAGE_OUT + (1 - STAGE_LEAD)) * 100)}vh`;
+      ? `${getStageTrackHeight(window.innerHeight, totalSlides)}px`
+      : `${Math.round((STAGE_IN + (totalSlides - 1) * STAGE_PER + STAGE_OUT + (1 - STAGE_LEAD)) * 100)}vh`;
 
   return (
     <section id="work" className="relative w-full">
@@ -567,7 +566,9 @@ export function ProjectsSection() {
                             {ch}
                           </span>
                         ))}
-                        {wi < titleWords.length - 1 ? <span>&nbsp;</span> : null}
+                        {wi < titleWords.length - 1 ? (
+                          <span>&nbsp;</span>
+                        ) : null}
                       </span>
                     ))}
                   </h3>
@@ -658,7 +659,7 @@ export function ProjectsSection() {
                       onPointerMove={(e) =>
                         stageRef.current?.handlePointerMove(
                           e.clientX,
-                          e.clientY
+                          e.clientY,
                         )
                       }
                       onPointerLeave={() =>
@@ -682,7 +683,7 @@ export function ProjectsSection() {
                       onPointerMove={(e) =>
                         stageRef.current?.handlePointerMove(
                           e.clientX,
-                          e.clientY
+                          e.clientY,
                         )
                       }
                       onPointerLeave={() =>
@@ -755,12 +756,14 @@ export function ProjectsSection() {
                 Boolean(project.screenshotFolder) &&
                 project.screenshots.length > 0;
               const cover =
-                hasShots && project.screenshotFolder
+                project.coverImages?.[0] ??
+                project.coverImage ??
+                (hasShots && project.screenshotFolder
                   ? getScreenshotUrl(
                       project.screenshotFolder,
-                      project.screenshots[0]
+                      project.screenshots[0],
                     )
-                  : null;
+                  : null);
 
               return (
                 <article
@@ -802,7 +805,9 @@ export function ProjectsSection() {
                           className="inline-flex cursor-pointer items-center gap-2 border-b border-foreground pb-1 font-mono text-xs tracking-[0.14em] text-foreground uppercase"
                         >
                           <ImagesIcon className="size-3.5" aria-hidden="true" />
-                          <span>View gallery ({project.screenshots.length})</span>
+                          <span>
+                            View gallery ({project.screenshots.length})
+                          </span>
                         </button>
                       ) : null}
                       {project.liveUrl ? (
@@ -830,7 +835,7 @@ export function ProjectsSection() {
                         onClick={(e) =>
                           handleOpenGallery(project, e.currentTarget)
                         }
-                        ariaLabel={`Open ${project.title} screenshot gallery (${project.screenshots.length} screenshots)`}
+                        ariaLabel={`Open ${project.title} screenshot gallery (${project.screenshots.length})`}
                         badgeText={`${project.screenshots.length} Screens`}
                       />
                     ) : (
