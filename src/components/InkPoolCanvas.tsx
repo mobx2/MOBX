@@ -647,12 +647,12 @@ export function InkPoolCanvas({ id, className = "" }: InkPoolCanvasProps) {
       blit(velocity.write);
       velocity.swap();
 
-      // 8. Advect dye — drifts gently and fades out cleanly over ~6-8 seconds
+      // 8. Advect dye — drifts in slow motion and fades out gracefully
       gl.uniform2f(advectProg.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
       gl.uniform1i(advectProg.uniforms.uVelocity, velocity.read.attach(0));
       gl.uniform1i(advectProg.uniforms.uSource, dye.read.attach(1));
       gl.uniform1f(advectProg.uniforms.dt, dt);
-      gl.uniform1f(advectProg.uniforms.dissipation, 0.9942);
+      gl.uniform1f(advectProg.uniforms.dissipation, 0.9968);
       blit(dye.write);
       dye.swap();
     };
@@ -795,13 +795,13 @@ export function InkPoolCanvas({ id, className = "" }: InkPoolCanvasProps) {
         angle = -Math.PI * 0.5 + (Math.random() - 0.5) * 0.9;
       }
 
-      const duration = 7.5 + Math.random() * 4.0;
+      const duration = 13.0 + Math.random() * 5.0;
       return {
         x,
         y,
         angle,
-        turnRate: (Math.random() - 0.5) * 0.28,
-        speed: 0.042 + Math.random() * 0.022,
+        turnRate: (Math.random() - 0.5) * 0.14,
+        speed: 0.015 + Math.random() * 0.008,
         age: initialProgress * duration,
         duration,
         strength: 0.85 + Math.random() * 0.35,
@@ -844,21 +844,21 @@ export function InkPoolCanvas({ id, className = "" }: InkPoolCanvasProps) {
           w.y += vyNorm * stepDt;
 
           if (w.x > 0.02 && w.x < 0.98 && w.y > 0.02 && w.y < 0.98 && env > 0.005) {
-            const velForce = 28 * w.strength * (0.4 + 0.6 * env);
+            const velForce = 9.5 * w.strength * (0.4 + 0.6 * env);
             splatVelocity(
               w.x,
               w.y,
               Math.cos(w.angle) * velForce,
               Math.sin(w.angle) * velForce,
-              0.016
+              0.018
             );
-            // Smooth, gradual dye fade-in & fade-out along the drifting ribbon
-            splatDye(w.x, w.y, 0.032 * env * w.strength, 0.0038);
+            // Smooth, gradual dye fade-in & fade-out along the slow drifting ribbon
+            splatDye(w.x, w.y, 0.016 * env * w.strength, 0.0042);
           }
         }
 
-        // Fixed silky step per frame — zero stutter or jump
-        stepFluid(0.0115);
+        // Ultra-calm slow-motion fluid step per frame
+        stepFluid(0.0055);
       }
 
       // Final marbled ink display pass
