@@ -60,7 +60,7 @@ export function Navbar() {
       <header className="ink-blend pointer-events-none absolute top-0 right-0 left-0 z-30 flex items-start justify-between px-5 pt-5 sm:px-10 sm:pt-8">
         <a
           href="#top"
-          className="pointer-events-auto flex flex-col text-[15px] leading-[1.08] font-medium tracking-[0.06em] uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current focus-visible:ring-offset-4"
+          className="pointer-events-auto flex flex-col text-[clamp(22px,2.3vw,32px)] leading-[1.1] font-normal tracking-[0.005em] uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current focus-visible:ring-offset-4"
         >
           <RollText text="IBRAHEEM" />
           <RollText text="SHAHEEN" />
@@ -175,7 +175,7 @@ export function Navbar() {
           <a
             href="#top"
             onClick={() => setMenuOpen(false)}
-            className="flex flex-col text-sm leading-[1.1] font-medium tracking-[0.08em] text-foreground uppercase"
+            className="flex flex-col text-[clamp(22px,2.3vw,32px)] leading-[1.1] font-normal tracking-[0.005em] text-foreground uppercase"
           >
             <span>IBRAHEEM</span>
             <span>SHAHEEN</span>

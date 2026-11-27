@@ -169,7 +169,7 @@ export function ContactSection() {
       <div className="ink-blend relative z-20 flex items-start justify-between">
         <a
           href="#top"
-          className="flex flex-col text-[15px] leading-[1.08] font-medium tracking-[0.06em] uppercase"
+          className="flex flex-col text-[clamp(22px,2.3vw,32px)] leading-[1.1] font-normal tracking-[0.005em] uppercase"
         >
           <span>IBRAHEEM</span>
           <span>SHAHEEN</span>
