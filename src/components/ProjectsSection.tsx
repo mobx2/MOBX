@@ -383,6 +383,45 @@ export function ProjectsSection() {
     }, 560);
   }, []);
 
+  const displayedProject =
+    primaryProjects[displayedIdx] ?? primaryProjects[0];
+  const displayedHasShots =
+    Boolean(displayedProject.screenshotFolder) &&
+    displayedProject.screenshots.length > 0;
+
+  const titleWords = useMemo(
+    () => displayedProject.title.split(" "),
+    [displayedProject.title]
+  );
+
+  // Auto-fit giant display title so long words scale down cleanly to fill column width
+  useLayoutEffect(() => {
+    const titleEl = titleElRef.current;
+    const copyEl = copyRef.current;
+    if (!titleEl || !copyEl) return;
+
+    const fitTitle = () => {
+      titleEl.style.fontSize = "";
+      const cw = copyEl.clientWidth;
+      if (cw <= 0) return;
+      const words = Array.from(titleEl.querySelectorAll<HTMLElement>(".w-wd"));
+      const widest = words.reduce(
+        (max, w) => Math.max(max, w.offsetWidth),
+        0
+      );
+      if (widest > cw) {
+        const basePx = parseFloat(getComputedStyle(titleEl).fontSize);
+        if (basePx > 0) {
+          titleEl.style.fontSize = `${(basePx * (cw / widest) * 0.96).toFixed(1)}px`;
+        }
+      }
+    };
+
+    fitTitle();
+    window.addEventListener("resize", fitTitle, { passive: true });
+    return () => window.removeEventListener("resize", fitTitle);
+  }, [displayedProject.title, animInKey, useInteractiveStage]);
+
   // Animate newly mounted title letters & supporting copy coalescing out of the ink
   useLayoutEffect(() => {
     if (animInKey === 0) return;
@@ -451,17 +490,6 @@ export function ProjectsSection() {
     window.scrollTo({ top: targetY, behavior: "smooth" });
   };
 
-  const displayedProject =
-    primaryProjects[displayedIdx] ?? primaryProjects[0];
-  const displayedHasShots =
-    Boolean(displayedProject.screenshotFolder) &&
-    displayedProject.screenshots.length > 0;
-
-  const titleWords = useMemo(
-    () => displayedProject.title.split(" "),
-    [displayedProject.title]
-  );
-
   // Initial SSR/client height estimate before resize() refines exact pixels
   const initialTrackHeight =
     typeof window !== "undefined"
@@ -476,7 +504,7 @@ export function ProjectsSection() {
           className="relative"
           style={{ height: initialTrackHeight }}
         >
-          <div className="sticky top-0 flex h-svh w-full flex-col justify-between overflow-hidden px-10 py-9">
+          <div className="sticky top-0 flex h-svh w-full flex-col justify-between overflow-hidden px-6 py-6 xl:px-10">
             {/* Full-viewport WebGL 3D stage so organic ink & champagne glitter spill past card edges */}
             <ProjectsStageCanvas
               ref={stageRef}
@@ -511,25 +539,25 @@ export function ProjectsSection() {
             </div>
 
             {/* Center Split Stage */}
-            <div className="relative z-20 mx-auto grid w-full max-w-[1380px] grid-cols-12 items-center gap-12">
+            <div className="relative z-20 mx-auto grid w-full max-w-[1760px] grid-cols-[minmax(300px,0.34fr)_minmax(0,1fr)] items-center gap-8 xl:gap-12">
               {/* Left Editorial Column (fades in after ink entry develops) */}
               <div
                 ref={copyRef}
-                className="col-span-5 flex min-w-0 flex-col gap-5"
+                className="flex min-w-0 flex-col gap-5"
                 style={{ opacity: 0, pointerEvents: "none" }}
               >
-                <div className="flex flex-col gap-2.5">
+                <div className="flex flex-col gap-3">
                   <h3
                     ref={titleElRef}
                     key={`title-${displayedProject.id}-${animInKey}`}
                     aria-label={displayedProject.title}
-                    className="text-[clamp(2rem,3.65vw,3.65rem)] leading-[0.98] font-light tracking-[-0.03em] text-foreground uppercase"
+                    className="text-[clamp(3.2rem,5.4vw,6.2rem)] leading-[0.94] font-light tracking-[-0.035em] text-foreground uppercase"
                   >
                     {titleWords.map((word, wi) => (
                       <span
                         key={`${word}-${wi}`}
                         aria-hidden="true"
-                        className="inline-block whitespace-nowrap"
+                        className="w-wd inline-block whitespace-nowrap"
                       >
                         {word.split("").map((ch, ci) => (
                           <span
@@ -546,7 +574,7 @@ export function ProjectsSection() {
 
                   <p
                     ref={metaElRef}
-                    className="font-mono text-xs tracking-[0.16em] text-muted-foreground uppercase"
+                    className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase"
                   >
                     {displayedProject.subtitle}
                     {displayedProject.badge
@@ -557,7 +585,7 @@ export function ProjectsSection() {
 
                 <p
                   ref={descElRef}
-                  className="max-w-[46ch] text-[15px] leading-[1.68] text-secondary-foreground"
+                  className="max-w-[38ch] text-[16px] leading-[1.65] text-secondary-foreground"
                 >
                   {displayedProject.description}
                 </p>
@@ -610,10 +638,11 @@ export function ProjectsSection() {
               </div>
 
               {/* Right 3D Card Interactive Slot (WebGL renders 3D plane + spill aligned here) */}
-              <div className="col-span-7">
+              <div className="flex min-w-0 w-full items-center justify-end">
                 <div
                   ref={frameRef}
-                  className="relative aspect-[16/10] w-full"
+                  className="relative aspect-[16/10]"
+                  style={{ width: "min(100%, calc(75svh * 1.6))" }}
                 >
                   {displayedHasShots ? (
                     <button
