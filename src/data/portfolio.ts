@@ -53,7 +53,7 @@ export const SITE_IDENTITY: SiteIdentity = {
   name: "Ibraheem Shaheen",
   brand: "MOBX",
   domain: "mobx.site",
-  role: "Front-End Developer",
+  role: "Full-Stack & Mobile Developer",
   location: "Aga, Dakahlia, Egypt",
   email: "ibraheemshaheen54@gmail.com",
   phoneDisplay: "+20 102 965 4794",
@@ -62,17 +62,18 @@ export const SITE_IDENTITY: SiteIdentity = {
   githubHandle: "mobx2",
   linkedinUrl: "https://www.linkedin.com/in/ibraheemshaheen/",
   summary:
-    "Front-End Developer specializing in React, Next.js, and TypeScript to build fast, scalable web applications, multi-tenant SaaS platforms, ecommerce storefronts, and custom admin dashboards. Focused on turning complex product requirements into clean, intuitive user experiences, integrating APIs and Supabase backends, and using AI tools to ship supporting mobile and backend features end to end.",
+    "Full-Stack & Mobile Developer specializing in React, Next.js, React Native, and TypeScript to build fast, scalable web applications, mobile apps, multi-tenant SaaS platforms, ecommerce storefronts, and custom admin dashboards.",
 };
 
 export const SKILL_GROUPS: readonly SkillGroup[] = [
   {
-    title: "Front-End & UI",
+    title: "Front-End & Mobile",
     items: [
       "JavaScript (ES6+)",
       "TypeScript",
       "React",
       "Next.js (App Router, SSR, Server Actions)",
+      "React Native (Expo)",
       "Tailwind CSS",
       "shadcn/ui",
       "Radix UI",
@@ -110,12 +111,12 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
 
 export const EXPERIENCES: readonly ExperienceItem[] = [
   {
-    role: "Full-Stack Developer",
-    company: "Start Agency",
+    role: "Full-Stack & Mobile Developer",
+    company: "Production Client & SaaS Platforms",
     period: "Aug 2025 – Present",
     highlights: [
-      "Developed and shipped production client platforms including multi-tenant SaaS, e-commerce storefronts, and custom CMS/admin dashboards using React, Next.js (App Router, SSR), TypeScript, Tailwind CSS, shadcn/ui, TanStack Query, Zustand, Supabase, and Cloudflare R2.",
-      "Owned end-to-end delivery from responsive RTL/LTR UI implementation and API/database integration to deployment, performance optimization, and AI-assisted mobile/backend integration.",
+      "Developed and shipped production web and mobile platforms including multi-tenant SaaS, e-commerce storefronts, React Native (Expo) apps, and custom CMS/admin dashboards using React, Next.js (App Router, SSR), TypeScript, Tailwind CSS, shadcn/ui, TanStack Query, Zustand, Supabase, and Cloudflare R2.",
+      "Owned end-to-end delivery from responsive RTL/LTR UI implementation and API/database integration to deployment, performance optimization, and AI-assisted mobile/backend workflows.",
     ],
   },
 ];
@@ -298,25 +299,6 @@ export const PROJECTS: readonly ProjectItem[] = [
     ],
   },
   {
-    id: "start-agency-main",
-    title: "Start Agency (Main)",
-    subtitle: "Agency Digital Footprint",
-    category: "Agency & Concept Archive",
-    stack: ["React", "Next.js", "Tailwind CSS"],
-    description:
-      "Core digital footprint and introductory landing page for Start Digital Marketing Agency.",
-    liveUrl: "https://www.startagency.net/",
-    screenshotFolder:
-      "النسخه الاساسيه من موقع ستارت لاندينج بيج تعريفي لشركة تسويق الكتروني",
-    screenshots: [
-      "Screenshot from 2026-06-12 07-50-46.png",
-      "Screenshot from 2026-06-12 07-50-48.png",
-      "Screenshot from 2026-06-12 07-50-50.png",
-      "Screenshot from 2026-06-12 07-50-54.png",
-      "Screenshot from 2026-06-12 07-50-56.png",
-    ],
-  },
-  {
     id: "educational-platform-mvp",
     title: "Educational Platform MVP",
     subtitle: "Student & Teacher Portal",
@@ -334,24 +316,6 @@ export const PROJECTS: readonly ProjectItem[] = [
       "Screenshot from 2026-06-12 07-51-08.png",
       "Screenshot from 2026-06-12 07-51-11.png",
       "Screenshot from 2026-06-12 07-51-16.png",
-    ],
-  },
-  {
-    id: "start-agency-experimental",
-    title: "Start Agency (Experimental)",
-    subtitle: "Motion Concept Landing",
-    category: "Agency & Concept Archive",
-    badge: "Experimental",
-    stack: ["React", "Next.js", "Motion", "Tailwind CSS"],
-    description:
-      "Experimental heavily animated concept landing page for Start Agency.",
-    liveUrl: "https://start-agency-v1-1at1.vercel.app/",
-    screenshotFolder: "انيميتد لاندينج بيج لشركة ستارت",
-    screenshots: [
-      "Screenshot from 2026-06-12 07-50-26.png",
-      "Screenshot from 2026-06-12 07-50-29.png",
-      "Screenshot from 2026-06-12 07-50-33.png",
-      "Screenshot from 2026-06-12 07-50-37.png",
     ],
   },
   {

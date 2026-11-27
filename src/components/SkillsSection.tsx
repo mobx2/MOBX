@@ -3,6 +3,7 @@ import { SKILL_GROUPS } from "@/data/portfolio";
 const MARQUEE_ITEMS = [
   "React",
   "Next.js App Router",
+  "React Native",
   "TypeScript",
   "Multi-Tenant SaaS",
   "Supabase",
@@ -10,7 +11,7 @@ const MARQUEE_ITEMS = [
   "shadcn/ui",
   "Cloudflare R2",
   "TanStack Query",
-  "RTL & Design Systems",
+  "Expo Mobile",
 ] as const;
 
 export function SkillsSection() {

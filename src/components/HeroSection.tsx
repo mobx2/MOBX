@@ -299,7 +299,7 @@ export function HeroSection() {
       {/* Bottom Architectural Metadata Bar */}
       <div className="ink-blend pointer-events-none relative z-20 flex flex-col gap-3 px-5 pb-6 sm:flex-row sm:items-end sm:justify-between sm:px-10 sm:pb-8">
         <div className="flex flex-col text-[11px] leading-[1.45] font-medium tracking-[0.12em] uppercase sm:text-xs">
-          <span>FULL-STACK DEVELOPER AT START AGENCY</span>
+          <span>FULL-STACK &amp; REACT NATIVE DEVELOPER</span>
           <span className="opacity-75">
             {SITE_IDENTITY.location.toUpperCase()} · {SITE_IDENTITY.domain.toUpperCase()}
           </span>

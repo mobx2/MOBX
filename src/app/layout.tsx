@@ -22,14 +22,14 @@ const geistMono = Geist_Mono({
 });
 
 const siteDescription =
-  "Ibraheem Shaheen (MOBX) — Front-End Developer specializing in React, Next.js, and TypeScript to build fast, scalable web applications, multi-tenant SaaS platforms, ecommerce storefronts, and custom admin dashboards.";
+  "Ibraheem Shaheen (MOBX) — Full-Stack & Mobile Developer specializing in React, Next.js, React Native, and TypeScript to build fast, scalable web applications, mobile apps, multi-tenant SaaS platforms, ecommerce storefronts, and custom admin dashboards.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://mobx.site"),
-  title: "Ibraheem Shaheen (MOBX) — Front-End Developer",
+  title: "Ibraheem Shaheen (MOBX) — Full-Stack & Mobile Developer",
   description: siteDescription,
   openGraph: {
-    title: "Ibraheem Shaheen (MOBX) — Front-End Developer",
+    title: "Ibraheem Shaheen (MOBX) — Full-Stack & Mobile Developer",
     description: siteDescription,
     url: "https://mobx.site",
     siteName: "MOBX",
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ibraheem Shaheen (MOBX) — Front-End Developer",
+    title: "Ibraheem Shaheen (MOBX) — Full-Stack & Mobile Developer",
     description: siteDescription,
   },
 };

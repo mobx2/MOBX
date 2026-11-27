@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useExperience } from "@/components/ExperienceProvider";
 
 const INTRO_STATEMENT =
-  "I build fast web and mobile products with React, Next.js, and TypeScript, and I use AI tools to ship faster without letting the quality slip. Right now I’m building production platforms at Start Agency.";
+  "I build fast web and mobile products with React, Next.js, React Native, and TypeScript, and I use AI tools to ship faster without letting the quality slip. Right now I’m building scalable SaaS, e-commerce, and mobile apps end to end.";
 
 export function IntroStatement() {
   const { motionEnabled } = useExperience();
