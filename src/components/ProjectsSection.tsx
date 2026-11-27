@@ -235,10 +235,6 @@ export function ProjectsSection() {
     () => PROJECTS.filter((p) => p.category === "Production & Client Platforms"),
     []
   );
-  const archiveProjects = useMemo(
-    () => PROJECTS.filter((p) => p.category === "Agency & Concept Archive"),
-    []
-  );
 
   // Stage DOM refs driven directly by the 60fps WebGL RAF loop (zero React scroll jank)
   const trackRef = useRef<HTMLDivElement>(null);
@@ -846,91 +842,6 @@ export function ProjectsSection() {
           </div>
         </div>
       )}
-
-      {/* AGENCY & CONCEPT ARCHIVE INDEX (Remaining Portfolio Projects) */}
-      <div className="mx-auto max-w-[1380px] px-5 pt-12 pb-20 sm:px-10">
-        <div className="mb-8 flex items-center justify-between gap-4 border-b border-border pb-4">
-          <div className="flex items-center gap-4">
-            <span className="h-px w-6 bg-foreground/50" aria-hidden="true" />
-            <h3 className="font-mono text-xs font-medium tracking-[0.18em] text-muted-foreground uppercase">
-              Agency &amp; Concept Archive
-            </h3>
-          </div>
-          <span className="font-mono text-xs text-muted-foreground tabular-nums">
-            0{archiveProjects.length} BUILDS
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 divide-y divide-border md:grid-cols-2 md:gap-x-12 md:divide-y-0">
-          {archiveProjects.map((project) => {
-            const hasShots =
-              Boolean(project.screenshotFolder) &&
-              project.screenshots.length > 0;
-            return (
-              <article
-                key={project.id}
-                className="flex flex-col justify-between gap-4 border-b border-border py-6"
-              >
-                <div className="flex flex-col gap-2">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h4 className="text-lg font-medium tracking-tight text-foreground">
-                      {project.title}
-                    </h4>
-                    <span className="font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
-                      {project.subtitle}
-                    </span>
-                  </div>
-                  <p className="text-sm leading-relaxed text-secondary-foreground">
-                    {project.description}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-full border border-border px-2 py-0.5 font-mono text-[10px] text-muted-foreground uppercase"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="flex items-center gap-4">
-                    {hasShots ? (
-                      <button
-                        type="button"
-                        onClick={(e) =>
-                          handleOpenGallery(project, e.currentTarget)
-                        }
-                        className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-[11px] tracking-[0.12em] text-foreground uppercase hover:opacity-70"
-                      >
-                        <ImagesIcon className="size-3.5" aria-hidden="true" />
-                        <span>Screens ({project.screenshots.length})</span>
-                      </button>
-                    ) : null}
-                    {project.liveUrl ? (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-mono text-[11px] tracking-[0.12em] text-muted-foreground uppercase hover:text-foreground"
-                      >
-                        <span>Live</span>
-                        <ArrowUpRightIcon
-                          className="size-3.5"
-                          aria-hidden="true"
-                        />
-                      </a>
-                    ) : null}
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </div>
 
       <ProjectGalleryDialog
         project={activeProject}
