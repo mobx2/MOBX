@@ -9,10 +9,10 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import { ArrowUpRightIcon } from "lucide-react";
+import Link from "next/link";
+import { ArrowRightIcon } from "lucide-react";
 import { useExperience } from "@/components/ExperienceProvider";
 import { RollText } from "@/components/Navbar";
-import { ProjectGalleryDialog } from "@/components/ProjectGalleryDialog";
 import {
   buildStageSlides,
   getScrollYForProject,
@@ -175,35 +175,28 @@ function ArchitectureCard({
 function StaticScreenshotCard({
   src,
   alt,
-  onClick,
+  href,
   ariaLabel,
 }: {
   src: string;
   alt: string;
-  onClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
+  href: string;
   ariaLabel: string;
 }) {
   return (
-    <div className="flex w-full flex-col gap-3">
-      <button
-        type="button"
-        onClick={onClick}
-        aria-label={ariaLabel}
-        className="group relative block aspect-[16/10] w-full cursor-pointer overflow-hidden rounded-2xl border border-border bg-card shadow-[0_26px_65px_-28px_rgba(0,0,0,0.28)] transition-transform duration-300 hover:scale-[1.01] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={src}
-          alt={alt}
-          loading="lazy"
-          className="size-full object-cover object-top"
-        />
-      </button>
-
-      <p className="text-right font-mono text-[10px] tracking-[0.16em] text-muted-foreground uppercase">
-        Click picture to open full gallery
-      </p>
-    </div>
+    <Link
+      href={href}
+      aria-label={ariaLabel}
+      className="group relative block aspect-[16/10] w-full cursor-pointer overflow-hidden rounded-2xl border border-border bg-card shadow-[0_26px_65px_-28px_rgba(0,0,0,0.28)] transition-transform duration-300 hover:scale-[1.01] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        className="size-full object-cover object-top"
+      />
+    </Link>
   );
 }
 
@@ -255,40 +248,6 @@ export function ProjectsSection() {
   const [activeIdx, setActiveIdx] = useState(0);
   const [displayedIdx, setDisplayedIdx] = useState(0);
   const [animInKey, setAnimInKey] = useState(0);
-
-  // Gallery dialog state
-  const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const lastTriggerRef = useRef<HTMLElement | null>(null);
-
-  const handleOpenGallery = useCallback(
-    (project: ProjectItem, triggerEl?: HTMLElement | null) => {
-      lastTriggerRef.current =
-        triggerEl ??
-        (document.activeElement instanceof HTMLElement
-          ? document.activeElement
-          : null);
-      setActiveProject(project);
-      setActiveIndex(0);
-      setDialogOpen(true);
-    },
-    [],
-  );
-
-  const handlePrev = useCallback(() => {
-    if (!activeProject || activeProject.screenshots.length === 0) return;
-    setActiveIndex((c) =>
-      c === 0 ? activeProject.screenshots.length - 1 : c - 1,
-    );
-  }, [activeProject]);
-
-  const handleNext = useCallback(() => {
-    if (!activeProject || activeProject.screenshots.length === 0) return;
-    setActiveIndex((c) =>
-      c === activeProject.screenshots.length - 1 ? 0 : c + 1,
-    );
-  }, [activeProject]);
 
   // Clear pending copy-swap timer on unmount
   useEffect(() => {
@@ -375,9 +334,6 @@ export function ProjectsSection() {
   }, []);
 
   const displayedProject = primaryProjects[displayedIdx] ?? primaryProjects[0];
-  const displayedHasShots =
-    Boolean(displayedProject.screenshotFolder) &&
-    displayedProject.screenshots.length > 0;
 
   const titleWords = useMemo(
     () => displayedProject.title.split(" "),
@@ -590,20 +546,13 @@ export function ProjectsSection() {
                   ref={ctaElRef}
                   className="flex flex-wrap items-center gap-7 pt-3"
                 >
-                  {displayedProject.liveUrl ? (
-                    <a
-                      href={displayedProject.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-3 border-b border-border pb-2 font-mono text-[11px] font-medium tracking-[0.18em] text-foreground uppercase transition-colors hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
-                    >
-                      <RollText text="VISIT LIVE" />
-                      <ArrowUpRightIcon
-                        className="size-3.5"
-                        aria-hidden="true"
-                      />
-                    </a>
-                  ) : null}
+                  <Link
+                    href={`/work/${displayedProject.id}`}
+                    className="inline-flex items-center gap-3.5 border-b border-border pb-2 font-mono text-[11px] font-medium tracking-[0.18em] text-foreground uppercase transition-colors hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
+                  >
+                    <RollText text="VIEW CASE STUDY" />
+                    <ArrowRightIcon className="size-3.5" aria-hidden="true" />
+                  </Link>
                 </div>
               </div>
 
@@ -614,49 +563,25 @@ export function ProjectsSection() {
                   className="relative aspect-[16/10]"
                   style={{ width: "min(100%, calc(75svh * 1.6))" }}
                 >
-                  {displayedHasShots ? (
-                    <button
-                      type="button"
-                      onClick={(e) =>
-                        handleOpenGallery(displayedProject, e.currentTarget)
+                  <Link
+                    href={`/work/${displayedProject.id}`}
+                    onPointerEnter={(e) => {
+                      if (e.pointerType !== "touch") {
+                        stageRef.current?.handlePointerEnter();
                       }
-                      onPointerEnter={(e) => {
-                        if (e.pointerType !== "touch") {
-                          stageRef.current?.handlePointerEnter();
-                        }
-                      }}
-                      onPointerMove={(e) =>
-                        stageRef.current?.handlePointerMove(
-                          e.clientX,
-                          e.clientY,
-                        )
-                      }
-                      onPointerLeave={() =>
-                        stageRef.current?.handlePointerLeave()
-                      }
-                      aria-label={`Open ${displayedProject.title} gallery`}
-                      className="group relative block size-full cursor-pointer rounded-[10px] bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
-                    />
-                  ) : (
-                    <div
-                      data-testid="architecture-stage-slot"
-                      onPointerEnter={(e) => {
-                        if (e.pointerType !== "touch") {
-                          stageRef.current?.handlePointerEnter();
-                        }
-                      }}
-                      onPointerMove={(e) =>
-                        stageRef.current?.handlePointerMove(
-                          e.clientX,
-                          e.clientY,
-                        )
-                      }
-                      onPointerLeave={() =>
-                        stageRef.current?.handlePointerLeave()
-                      }
-                      className="size-full rounded-[10px]"
-                    />
-                  )}
+                    }}
+                    onPointerMove={(e) =>
+                      stageRef.current?.handlePointerMove(
+                        e.clientX,
+                        e.clientY,
+                      )
+                    }
+                    onPointerLeave={() =>
+                      stageRef.current?.handlePointerLeave()
+                    }
+                    aria-label={`View ${displayedProject.title} case study`}
+                    className="group relative block size-full cursor-pointer rounded-[10px] bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+                  />
                 </div>
               </div>
             </div>
@@ -762,33 +687,24 @@ export function ProjectsSection() {
                         project.description
                       )}
                     </p>
-                    {project.liveUrl ? (
-                      <div className="flex flex-wrap items-center gap-6 pt-1">
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 border-b border-border pb-1 font-mono text-xs tracking-[0.16em] text-foreground uppercase transition-colors hover:border-foreground"
-                        >
-                          <span>Visit live</span>
-                          <ArrowUpRightIcon
-                            className="size-3.5"
-                            aria-hidden="true"
-                          />
-                        </a>
-                      </div>
-                    ) : null}
+                    <div className="flex flex-wrap items-center gap-6 pt-1">
+                      <Link
+                        href={`/work/${project.id}`}
+                        className="inline-flex items-center gap-3 border-b border-border pb-1.5 font-mono text-[11px] font-medium tracking-[0.18em] text-foreground uppercase transition-colors hover:border-foreground"
+                      >
+                        <span>View Case Study</span>
+                        <ArrowRightIcon className="size-3.5" aria-hidden="true" />
+                      </Link>
+                    </div>
                   </div>
 
                   <div className="lg:col-span-7">
-                    {hasShots && cover ? (
+                    {cover ? (
                       <StaticScreenshotCard
                         src={cover}
                         alt={`${project.title} interface preview`}
-                        onClick={(e) =>
-                          handleOpenGallery(project, e.currentTarget)
-                        }
-                        ariaLabel={`Open ${project.title} gallery`}
+                        href={`/work/${project.id}`}
+                        ariaLabel={`View ${project.title} case study`}
                       />
                     ) : (
                       <ArchitectureCard
@@ -803,17 +719,6 @@ export function ProjectsSection() {
           </div>
         </div>
       )}
-
-      <ProjectGalleryDialog
-        project={activeProject}
-        open={dialogOpen}
-        activeIndex={activeIndex}
-        returnFocusRef={lastTriggerRef}
-        onOpenChange={setDialogOpen}
-        onSelectIndex={setActiveIndex}
-        onPrev={handlePrev}
-        onNext={handleNext}
-      />
     </section>
   );
 }

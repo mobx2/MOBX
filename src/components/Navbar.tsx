@@ -21,7 +21,7 @@ export function RollText({ text }: { text: string }) {
   );
 }
 
-export function BrandMark() {
+export function BrandMark({ href = "#top" }: { href?: string } = {}) {
   const { motionEnabled } = useExperience();
   const [showMobx, setShowMobx] = useState(false);
 
@@ -49,7 +49,7 @@ export function BrandMark() {
 
   return (
     <a
-      href="#top"
+      href={href}
       aria-label="Ibraheem Shaheen (MOBX)"
       className="pointer-events-auto relative grid grid-cols-1 grid-rows-1 items-center text-[clamp(22px,2.3vw,32px)] leading-[1.1] font-normal tracking-[0.005em] uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current focus-visible:ring-offset-4"
     >
