@@ -306,9 +306,9 @@ html.dark .tgl-knob-ink {
 
 @keyframes mobx-side-in-l {
   0% {
-    opacity: 0;
+    opacity: 0.2;
     transform: translate3d(-44px, 0, 0) skewX(-10deg);
-    filter: blur(6px);
+    filter: blur(5px);
   }
   100% {
     opacity: 1;
@@ -319,9 +319,9 @@ html.dark .tgl-knob-ink {
 
 @keyframes mobx-side-in-r {
   0% {
-    opacity: 0;
+    opacity: 0.2;
     transform: translate3d(44px, 0, 0) skewX(10deg);
-    filter: blur(6px);
+    filter: blur(5px);
   }
   100% {
     opacity: 1;
@@ -332,9 +332,9 @@ html.dark .tgl-knob-ink {
 
 @keyframes mobx-tilt-wave {
   0% {
-    opacity: 0;
+    opacity: 0.2;
     transform: translate3d(0, 22px, 0) rotate(-9deg) scale(0.92);
-    filter: blur(8px);
+    filter: blur(6px);
   }
   55% {
     opacity: 1;
