@@ -2,14 +2,16 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useExperience } from "@/components/ExperienceProvider";
-import { SITE_IDENTITY } from "@/data/portfolio";
+
+const INTRO_STATEMENT =
+  "I build fast web and mobile products with React, Next.js, and TypeScript, and I use AI tools to ship faster without letting the quality slip. Right now I’m building production platforms at Start Agency.";
 
 export function IntroStatement() {
   const { motionEnabled } = useExperience();
   const sectionRef = useRef<HTMLElement>(null);
   const [progress, setProgress] = useState(0);
 
-  const words = useMemo(() => SITE_IDENTITY.summary.split(" "), []);
+  const words = useMemo(() => INTRO_STATEMENT.split(" "), []);
 
   useEffect(() => {
     if (!motionEnabled) return;

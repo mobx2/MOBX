@@ -348,6 +348,18 @@ html.dark .tgl-knob-ink {
   }
 }
 
+/* Liquid ink custom cursor on fine-pointer desktop */
+html.ink-cur,
+html.ink-cur * {
+  cursor: none !important;
+}
+
+html.ink-cur input,
+html.ink-cur textarea,
+html.ink-cur [contenteditable="true"] {
+  cursor: text !important;
+}
+
 /* Reduced motion & user Motion toggle */
 html.no-motion,
 html.no-motion * {
