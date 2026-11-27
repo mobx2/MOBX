@@ -260,24 +260,75 @@ const COVERS = [
   },
   {
     id: "riaza-egypt",
-    template: "desktop-layered",
+    template: "sofiya-triple",
+    chromeTheme: "light",
+    bezelStyle: "dark-titanium",
+    urlLabel: "riazaegypt.com",
     bgCss: `
-      radial-gradient(60% 60% at 76% 32%, rgba(28, 128, 92, 0.26) 0%, rgba(22, 48, 96, 0.22) 48%, transparent 76%),
-      radial-gradient(56% 58% at 18% 84%, rgba(30, 64, 130, 0.36) 0%, transparent 68%),
-      linear-gradient(135deg, #081224 0%, #112444 50%, #07121e 100%)
+      radial-gradient(62% 62% at 74% 46%, rgba(28, 128, 92, 0.28) 0%, rgba(22, 48, 96, 0.22) 48%, transparent 76%),
+      radial-gradient(56% 58% at 16% 84%, rgba(30, 64, 130, 0.4) 0%, transparent 68%),
+      linear-gradient(135deg, #081224 0%, #112648 50%, #07131e 100%)
     `,
-    backDesktop: {
-      src: "public/شركة رياذا لأسمدة النباتات - موقع تجارة الكترونيه - داش بورد احترافيه جداً لإدارة الطلبات والمخزون والمنادي (يعني نقدر نقول erp)/Screenshot from 2026-06-12 07-52-00.png",
-      chromeTheme: "dark",
-      urlLabel: "erp.riazaegypt.com/catalog",
-      objectPosition: "top right",
-    },
-    frontDesktop: {
+    desktop: {
       src: "public/صور رياذا/screenshot-2026-11-27-194850.png",
-      chromeTheme: "light",
-      urlLabel: "riazaegypt.com",
       objectPosition: "top center",
     },
+    phoneFront: {
+      src: "public/صور رياذا/WhatsApp Image 2026-11-27 at 7.50.04 PM (2).jpeg",
+      cropTop: 4.5,
+      statusBar: true,
+      statusBarDark: false,
+      bg: "#ffffff",
+    },
+    phoneBack: {
+      src: "public/صور رياذا/WhatsApp Image 2026-11-27 at 7.50.03 PM.jpeg",
+      cropTop: 4.5,
+      statusBar: true,
+      statusBarDark: false,
+      bg: "#ffffff",
+    },
+  },
+  {
+    id: "riaza-egypt-mobile",
+    template: "pomu-mobile",
+    bezelStyle: "dark-titanium",
+    bgCss: `
+      radial-gradient(54% 60% at 50% 50%, rgba(28, 132, 94, 0.34) 0%, rgba(20, 48, 98, 0.28) 46%, transparent 78%),
+      radial-gradient(48% 52% at 16% 18%, rgba(56, 112, 200, 0.22) 0%, transparent 65%),
+      linear-gradient(135deg, #071122 0%, #0f2546 48%, #06121c 100%)
+    `,
+    centerGlow: "rgba(38, 166, 122, 0.42)",
+    phones: [
+      {
+        src: "public/صور رياذا/WhatsApp Image 2026-11-27 at 7.50.03 PM.jpeg",
+        cropTop: 4.5,
+        statusBar: true,
+        statusBarDark: false,
+        bg: "#ffffff",
+      },
+      {
+        src: "public/صور رياذا/WhatsApp Image 2026-11-27 at 7.50.04 PM (2).jpeg",
+        cropTop: 4.5,
+        statusBar: true,
+        statusBarDark: false,
+        bg: "#ffffff",
+        hero: true,
+      },
+      {
+        src: "public/صور رياذا/WhatsApp Image 2026-11-27 at 7.50.04 PM.jpeg",
+        cropTop: 4.5,
+        statusBar: true,
+        statusBarDark: false,
+        bg: "#ffffff",
+      },
+      {
+        src: "public/صور رياذا/WhatsApp Image 2026-11-27 at 7.50.04 PM (1).jpeg",
+        cropTop: 4.5,
+        statusBar: true,
+        statusBarDark: false,
+        bg: "#ffffff",
+      },
+    ],
   },
   {
     id: "remontada-store",

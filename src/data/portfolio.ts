@@ -303,6 +303,10 @@ export const PROJECTS: readonly ProjectItem[] = [
       "Engineered an agricultural e-commerce platform and dynamic storefront (hero/featured sliders, product catalog, and authorized distributors directory) with Next.js App Router and Cloudflare R2 AVIF media delivery, paired with an admin dashboard and companion mobile app (in development).",
     liveUrl: "https://reyaza.startagency.net/",
     coverImage: "/covers/riaza-egypt.webp",
+    coverImages: [
+      "/covers/riaza-egypt.webp",
+      "/covers/riaza-egypt-mobile.webp",
+    ],
     screenshotFolder:
       "شركة رياذا لأسمدة النباتات - موقع تجارة الكترونيه - داش بورد احترافيه جداً لإدارة الطلبات والمخزون والمنادي (يعني نقدر نقول erp)",
     screenshots: [
