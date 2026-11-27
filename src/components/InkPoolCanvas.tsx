@@ -647,12 +647,12 @@ export function InkPoolCanvas({ id, className = "" }: InkPoolCanvasProps) {
       blit(velocity.write);
       velocity.swap();
 
-      // 8. Advect dye — rich, slow-fading ink suspended in water
+      // 8. Advect dye — drifts gently and fades out cleanly over ~6-8 seconds
       gl.uniform2f(advectProg.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
       gl.uniform1i(advectProg.uniforms.uVelocity, velocity.read.attach(0));
       gl.uniform1i(advectProg.uniforms.uSource, dye.read.attach(1));
       gl.uniform1f(advectProg.uniforms.dt, dt);
-      gl.uniform1f(advectProg.uniforms.dissipation, 0.9985);
+      gl.uniform1f(advectProg.uniforms.dissipation, 0.9942);
       blit(dye.write);
       dye.swap();
     };
@@ -755,52 +755,109 @@ export function InkPoolCanvas({ id, className = "" }: InkPoolCanvasProps) {
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
     parentEl?.addEventListener("pointerdown", handlePointerDown, { passive: true });
 
-    let rafId = 0;
-    let simTime = 0;
-    let lastTouch = -10;
+    interface DriftWave {
+      x: number;
+      y: number;
+      angle: number;
+      turnRate: number;
+      speed: number;
+      age: number;
+      duration: number;
+      strength: number;
+    }
 
-    const markTouch = () => {
-      lastTouch = simTime;
+    const createDriftWave = (initialProgress = 0): DriftWave => {
+      // Pick a random edge/quadrant so waves NEVER return to one fixed spot
+      const edge = Math.floor(Math.random() * 4);
+      let x = 0.2 + Math.random() * 0.6;
+      let y = 0.2 + Math.random() * 0.6;
+      let angle = Math.random() * Math.PI * 2;
+
+      if (edge === 0) {
+        // From left gliding right
+        x = 0.08 + Math.random() * 0.14;
+        y = 0.18 + Math.random() * 0.64;
+        angle = (Math.random() - 0.5) * 0.9;
+      } else if (edge === 1) {
+        // From right gliding left
+        x = 0.78 + Math.random() * 0.14;
+        y = 0.18 + Math.random() * 0.64;
+        angle = Math.PI + (Math.random() - 0.5) * 0.9;
+      } else if (edge === 2) {
+        // From bottom gliding upward
+        x = 0.18 + Math.random() * 0.64;
+        y = 0.08 + Math.random() * 0.14;
+        angle = Math.PI * 0.5 + (Math.random() - 0.5) * 0.9;
+      } else {
+        // From top gliding downward
+        x = 0.18 + Math.random() * 0.64;
+        y = 0.78 + Math.random() * 0.14;
+        angle = -Math.PI * 0.5 + (Math.random() - 0.5) * 0.9;
+      }
+
+      const duration = 7.5 + Math.random() * 4.0;
+      return {
+        x,
+        y,
+        angle,
+        turnRate: (Math.random() - 0.5) * 0.28,
+        speed: 0.042 + Math.random() * 0.022,
+        age: initialProgress * duration,
+        duration,
+        strength: 0.85 + Math.random() * 0.35,
+      };
     };
-    window.addEventListener("pointermove", markTouch, { passive: true });
-    parentEl?.addEventListener("pointerdown", markTouch, { passive: true });
+
+    // 2 staggered drifting waves: each fades in, glides forward across the screen, fades out, then spawns fresh elsewhere!
+    const waves: DriftWave[] = [createDriftWave(0.15), createDriftWave(0.62)];
+
+    let rafId = 0;
 
     const render = (now: number) => {
       rafId = requestAnimationFrame(render);
       if (!isVisible) return;
 
       if (motionRef.current) {
-        simTime += 1 / 60;
+        const stepDt = 1 / 60;
 
-        // Smooth, continuous autonomous underwater currents (no jumping or fixed-spot refills!)
-        const cx1 = 0.5 + 0.36 * Math.sin(simTime * 0.21);
-        const cy1 = 0.5 + 0.32 * Math.cos(simTime * 0.16);
-        splatVelocity(
-          cx1,
-          cy1,
-          Math.cos(simTime * 0.27) * 9.5,
-          Math.sin(simTime * 0.23) * 9.5,
-          0.036
-        );
+        for (let i = 0; i < waves.length; i++) {
+          const w = waves[i];
+          w.age += stepDt;
 
-        const cx2 = 0.5 + 0.34 * Math.cos(simTime * 0.18 + 2.2);
-        const cy2 = 0.5 + 0.30 * Math.sin(simTime * 0.22 + 1.3);
-        splatVelocity(
-          cx2,
-          cy2,
-          -Math.sin(simTime * 0.24) * 8.5,
-          Math.cos(simTime * 0.19) * 8.5,
-          0.036
-        );
+          if (w.age >= w.duration) {
+            // Previous wave has completely faded out — spawn a brand-new wave fading in from a new direction!
+            waves[i] = createDriftWave(0);
+            continue;
+          }
 
-        // Ultra-soft continuous whisper of ink only while idle so ribbons stay alive without any pop/jump
-        if (simTime - lastTouch > 2.5) {
-          const ex = 0.5 + 0.34 * Math.sin(simTime * 0.14 + 0.7);
-          const ey = 0.5 + 0.28 * Math.cos(simTime * 0.11 + 1.9);
-          splatDye(ex, ey, 0.0085, 0.0045);
+          const p = w.age / w.duration;
+          // Smooth Fade-In (0 -> 0.28), steady glide (0.28 -> 0.68), smooth Fade-Out (0.68 -> 1.0)
+          const fadeIn = Math.min(1, p / 0.28);
+          const fadeOut = p > 0.68 ? Math.max(0, 1 - (p - 0.68) / 0.32) : 1;
+          const env = fadeIn * fadeIn * (3 - 2 * fadeIn) * fadeOut * fadeOut * (3 - 2 * fadeOut);
+
+          // Gentle forward curve (never loops back to a center point)
+          w.angle += w.turnRate * stepDt;
+          const vxNorm = Math.cos(w.angle) * w.speed;
+          const vyNorm = Math.sin(w.angle) * w.speed;
+          w.x += vxNorm * stepDt;
+          w.y += vyNorm * stepDt;
+
+          if (w.x > 0.02 && w.x < 0.98 && w.y > 0.02 && w.y < 0.98 && env > 0.005) {
+            const velForce = 28 * w.strength * (0.4 + 0.6 * env);
+            splatVelocity(
+              w.x,
+              w.y,
+              Math.cos(w.angle) * velForce,
+              Math.sin(w.angle) * velForce,
+              0.016
+            );
+            // Smooth, gradual dye fade-in & fade-out along the drifting ribbon
+            splatDye(w.x, w.y, 0.032 * env * w.strength, 0.0038);
+          }
         }
 
-        // Fixed silky step per frame — zero stutter or catch-up jump
+        // Fixed silky step per frame — zero stutter or jump
         stepFluid(0.0115);
       }
 
@@ -820,9 +877,7 @@ export function InkPoolCanvas({ id, className = "" }: InkPoolCanvasProps) {
       ro.disconnect();
       io.disconnect();
       window.removeEventListener("pointermove", handlePointerMove);
-      window.removeEventListener("pointermove", markTouch);
       parentEl?.removeEventListener("pointerdown", handlePointerDown);
-      parentEl?.removeEventListener("pointerdown", markTouch);
     };
   }, []);
 
