@@ -163,11 +163,11 @@ export const PROJECTS: readonly ProjectItem[] = [
     id: "menumasry",
     title: "MenuMasry",
     subtitle: "Multi-Tenant Restaurant SaaS",
-    roleLabel: "FOUNDING FULL-STACK ARCHITECT",
+    roleLabel: "RESTAURANT ORDERING SAAS",
     blurb: {
       before:
-        "Restaurants launch branded digital menus, ordering storefronts, and analytics ",
-      highlight: "from one multi-tenant SaaS",
+        "Cafes and restaurants launch digital menus and direct online ordering, turning guests into ",
+      highlight: "commission-free orders",
       after: ".",
     },
     category: "Production & Client Platforms",
@@ -197,11 +197,11 @@ export const PROJECTS: readonly ProjectItem[] = [
     id: "el-fakharany-pastry",
     title: "El Fakharany Pastry",
     subtitle: "E-Commerce Suite",
-    roleLabel: "LEAD FULL-STACK & MOBILE",
+    roleLabel: "FOOD DELIVERY & BRANCH SUITE",
     blurb: {
       before:
-        "Web ordering, smart digital menu, Expo mobile app, and live admin suite powering ",
-      highlight: "thousands of monthly orders",
+        "A leading pastry brand takes orders across web, mobile, and call center — running every branch ",
+      highlight: "from one live system",
       after: ".",
     },
     category: "Production & Client Platforms",
@@ -246,11 +246,11 @@ export const PROJECTS: readonly ProjectItem[] = [
     id: "king-tal",
     title: "King Tal",
     subtitle: "Monorepo Web & Admin",
-    roleLabel: "FULL-STACK & MONOREPO",
+    roleLabel: "B2B & RETAIL COMMERCE PLATFORM",
     blurb: {
       before:
-        "Shared TypeScript monorepo uniting B2B wholesale pricing, Expo mobile app, and ",
-      highlight: "real-time inventory analytics",
+        "Aluminum and UPVC workshops order supplies at live wholesale or retail tiers, with stock and sales ",
+      highlight: "tracked in real time",
       after: ".",
     },
     category: "Production & Client Platforms",
@@ -284,11 +284,11 @@ export const PROJECTS: readonly ProjectItem[] = [
     id: "alorouba-foods",
     title: "Alorouba Foods",
     subtitle: "E-Commerce & Admin",
-    roleLabel: "FULL-STACK COMMERCE",
+    roleLabel: "WHOLESALE & RETAIL FOOD STORE",
     blurb: {
       before:
-        "Arabic RTL wholesale and retail storefront with Cloudflare R2 media and ",
-      highlight: "a custom operations dashboard",
+        "Households and local merchants shop staple food products directly from the factory ",
+      highlight: "for faster nationwide delivery",
       after: ".",
     },
     category: "Production & Client Platforms",
@@ -309,11 +309,11 @@ export const PROJECTS: readonly ProjectItem[] = [
     id: "wael-elgendy",
     title: "Wael Elgendy",
     subtitle: "Official MP Portal & CMS",
-    roleLabel: "FULL-STACK & CMS",
+    roleLabel: "PUBLIC CITIZEN PORTAL",
     blurb: {
       before:
-        "Official parliamentary portal and private CMS streamlining citizen requests, live news, and ",
-      highlight: "instant PDF exports",
+        "Constituents follow parliamentary updates, book office appointments, and submit requests ",
+      highlight: "directly to their representative",
       after: ".",
     },
     category: "Production & Client Platforms",
@@ -338,11 +338,11 @@ export const PROJECTS: readonly ProjectItem[] = [
     id: "riaza-egypt",
     title: "Riaza Egypt",
     subtitle: "Agricultural E-Commerce & Admin",
-    roleLabel: "FULL-STACK, ERP & MOBILE",
+    roleLabel: "AGRICULTURAL COMMERCE & ERP",
     blurb: {
       before:
-        "Agricultural e-commerce platform, companion Expo mobile app, and ",
-      highlight: "full-scale ERP dashboard",
+        "Farmers and distributors source fertilizers and crop supplies online, while management runs ",
+      highlight: "inventory, fleets, and sales",
       after: ".",
     },
     category: "Production & Client Platforms",
