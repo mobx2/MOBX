@@ -54,7 +54,7 @@ export const SITE_IDENTITY: SiteIdentity = {
   brand: "MOBX",
   domain: "mobx.site",
   role: "Full-Stack & Mobile Developer",
-  location: "Aga, Dakahlia, Egypt",
+  location: "Egypt",
   email: "ibraheemshaheen54@gmail.com",
   phoneDisplay: "+20 102 965 4794",
   phoneHref: "tel:+201029654794",

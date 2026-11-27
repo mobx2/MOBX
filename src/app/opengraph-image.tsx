@@ -96,7 +96,7 @@ export default function Image() {
             color: "#999185",
           }}
         >
-          <span>Aga, Dakahlia, Egypt</span>
+          <span>Egypt</span>
           <span>github.com/mobx2</span>
         </div>
       </div>

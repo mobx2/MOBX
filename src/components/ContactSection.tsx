@@ -58,16 +58,16 @@ export function ContactSection() {
           </span>
         </h2>
 
-        <div className="relative z-20 ml-auto flex w-full max-w-xl flex-col border-t border-border bg-background/70 backdrop-blur-[3px] lg:mr-24">
+        <div className="relative z-20 ml-auto flex w-full max-w-xl flex-col lg:mr-24">
           {/* Email Row */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border py-4">
-            <div className="flex min-w-0 items-baseline gap-5">
-              <span className="w-20 shrink-0 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-foreground/15 py-4">
+            <div className="flex min-w-0 items-baseline gap-6">
+              <span className="w-20 shrink-0 font-mono text-[11px] tracking-[0.16em] text-muted-foreground uppercase">
                 Email
               </span>
               <a
                 href={`mailto:${SITE_IDENTITY.email}`}
-                className="truncate text-sm font-medium text-foreground hover:opacity-75 sm:text-base"
+                className="truncate text-sm font-normal text-foreground transition-opacity hover:opacity-75 sm:text-[15px]"
               >
                 {SITE_IDENTITY.email}
               </a>
@@ -76,7 +76,7 @@ export function ContactSection() {
               type="button"
               onClick={handleCopyEmail}
               aria-label="Copy email address"
-              className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-foreground/40 px-4 font-mono text-[11px] tracking-[0.14em] text-foreground uppercase transition-colors hover:bg-foreground hover:text-background"
+              className="inline-flex h-8 min-w-[78px] cursor-pointer items-center justify-center gap-1.5 rounded-full border border-foreground/30 px-4 font-mono text-[11px] tracking-[0.14em] text-foreground uppercase transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
             >
               {copied ? (
                 <>
@@ -90,20 +90,25 @@ export function ContactSection() {
           </div>
 
           {/* LinkedIn Row */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border py-4">
-            <div className="flex min-w-0 items-baseline gap-5">
-              <span className="w-20 shrink-0 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-foreground/15 py-4">
+            <div className="flex min-w-0 items-baseline gap-6">
+              <span className="w-20 shrink-0 font-mono text-[11px] tracking-[0.16em] text-muted-foreground uppercase">
                 LinkedIn
               </span>
-              <span className="truncate text-sm text-foreground sm:text-base">
+              <a
+                href={SITE_IDENTITY.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="truncate text-sm font-normal text-foreground transition-opacity hover:opacity-75 sm:text-[15px]"
+              >
                 linkedin.com/in/ibraheemshaheen
-              </span>
+              </a>
             </div>
             <a
               href={SITE_IDENTITY.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-9 items-center gap-1 rounded-full border border-foreground/40 px-4 font-mono text-[11px] tracking-[0.14em] text-foreground uppercase transition-colors hover:bg-foreground hover:text-background"
+              className="inline-flex h-8 min-w-[78px] items-center justify-center gap-1 rounded-full border border-foreground/30 px-4 font-mono text-[11px] tracking-[0.14em] text-foreground uppercase transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
             >
               <RollText text="Open" />
               <ArrowUpRightIcon className="size-3" aria-hidden="true" />
@@ -111,20 +116,25 @@ export function ContactSection() {
           </div>
 
           {/* GitHub Row */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border py-4">
-            <div className="flex min-w-0 items-baseline gap-5">
-              <span className="w-20 shrink-0 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-foreground/15 py-4">
+            <div className="flex min-w-0 items-baseline gap-6">
+              <span className="w-20 shrink-0 font-mono text-[11px] tracking-[0.16em] text-muted-foreground uppercase">
                 GitHub
               </span>
-              <span className="truncate text-sm text-foreground sm:text-base">
+              <a
+                href={SITE_IDENTITY.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="truncate text-sm font-normal text-foreground transition-opacity hover:opacity-75 sm:text-[15px]"
+              >
                 github.com/{SITE_IDENTITY.githubHandle}
-              </span>
+              </a>
             </div>
             <a
               href={SITE_IDENTITY.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-9 items-center gap-1 rounded-full border border-foreground/40 px-4 font-mono text-[11px] tracking-[0.14em] text-foreground uppercase transition-colors hover:bg-foreground hover:text-background"
+              className="inline-flex h-8 min-w-[78px] items-center justify-center gap-1 rounded-full border border-foreground/30 px-4 font-mono text-[11px] tracking-[0.14em] text-foreground uppercase transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
             >
               <RollText text="Open" />
               <ArrowUpRightIcon className="size-3" aria-hidden="true" />
