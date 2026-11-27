@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { DarkroomPortrait } from "@/components/DarkroomPortrait";
 import { useExperience } from "@/components/ExperienceProvider";
-import { CERTIFICATES, EDUCATION, EXPERIENCES } from "@/data/portfolio";
+import { CERTIFICATES, EDUCATION } from "@/data/portfolio";
 
 export function ExperienceSection() {
   const { motionEnabled } = useExperience();
@@ -89,69 +89,33 @@ export function ExperienceSection() {
         <DarkroomPortrait />
       </div>
 
-      {/* Editorial Experience, Education & Certificates Grid */}
+      {/* Editorial Education & Certificates Grid */}
       <div className="mx-auto grid max-w-[1220px] grid-cols-1 gap-14 lg:grid-cols-12 lg:items-start lg:gap-16">
-        {/* Left Column: Experience & Education */}
-        <div className="flex min-w-0 flex-col gap-12 lg:col-span-7">
-          <div className="flex flex-col gap-6 border-t border-border pt-6">
-            <span className="font-mono text-xs font-medium tracking-[0.18em] text-muted-foreground uppercase">
-              01 · Experience
-            </span>
+        {/* Left Column: Education */}
+        <div className="flex min-w-0 flex-col gap-4 border-t border-border pt-6 lg:col-span-6">
+          <span className="font-mono text-xs font-medium tracking-[0.18em] text-muted-foreground uppercase">
+            01 · Education
+          </span>
 
-            {EXPERIENCES.map((exp) => (
-              <article
-                key={`${exp.company}-${exp.role}`}
-                className="flex flex-col gap-4"
-              >
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h4 className="text-2xl font-normal tracking-tight text-foreground">
-                    {exp.role} — {exp.company}
-                  </h4>
-                  <span className="font-mono text-xs tracking-[0.08em] text-muted-foreground tabular-nums">
-                    {exp.period}
-                  </span>
-                </div>
-
-                <ul className="flex flex-col gap-3 text-[15px] leading-[1.7] text-secondary-foreground">
-                  {exp.highlights.map((h) => (
-                    <li key={h} className="flex items-start gap-3">
-                      <span
-                        className="mt-2.5 size-1.5 shrink-0 rounded-full bg-foreground/70"
-                        aria-hidden="true"
-                      />
-                      <span>{h}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-
-          <div className="flex flex-col gap-4 border-t border-border pt-6">
-            <span className="font-mono text-xs font-medium tracking-[0.18em] text-muted-foreground uppercase">
-              02 · Education
-            </span>
-
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <div className="flex flex-col gap-1">
-                <h4 className="text-2xl font-normal tracking-tight text-foreground">
-                  {EDUCATION.institution}
-                </h4>
-                <p className="text-[15px] text-secondary-foreground">
-                  {EDUCATION.degree}
-                </p>
-              </div>
-              <span className="font-mono text-xs tracking-[0.08em] text-muted-foreground tabular-nums">
-                {EDUCATION.period}
-              </span>
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div className="flex flex-col gap-1">
+              <h4 className="text-2xl font-normal tracking-tight text-foreground">
+                {EDUCATION.institution}
+              </h4>
+              <p className="text-[15px] text-secondary-foreground">
+                {EDUCATION.degree}
+              </p>
             </div>
+            <span className="font-mono text-xs tracking-[0.08em] text-muted-foreground tabular-nums">
+              {EDUCATION.period}
+            </span>
           </div>
         </div>
 
         {/* Right Column: Certificates */}
-        <div className="flex min-w-0 flex-col gap-4 border-t border-border pt-6 lg:col-span-5">
+        <div className="flex min-w-0 flex-col gap-4 border-t border-border pt-6 lg:col-span-6">
           <span className="font-mono text-xs font-medium tracking-[0.18em] text-muted-foreground uppercase">
-            03 · Certificates
+            02 · Certificates
           </span>
 
           <div className="flex flex-col divide-y divide-border">
