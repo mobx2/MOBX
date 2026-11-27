@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { DarkroomPortrait } from "@/components/DarkroomPortrait";
 import { useExperience } from "@/components/ExperienceProvider";
-import { CERTIFICATES, EDUCATION } from "@/data/portfolio";
+import { EDUCATION } from "@/data/portfolio";
 
 export function ExperienceSection() {
   const { motionEnabled } = useExperience();
@@ -27,7 +27,6 @@ export function ExperienceSection() {
       const r = stage.getBoundingClientRect();
       const vh = window.innerHeight || 1;
       const center = r.top + r.height * 0.5;
-      // -0.6 (entering from below) -> 0 (centered) -> +0.6 (scrolling past)
       const norm = Math.max(-0.7, Math.min(0.7, (vh * 0.5 - center) / vh));
       hello.style.setProperty("--s", norm.toFixed(4));
     };
@@ -89,50 +88,24 @@ export function ExperienceSection() {
         <DarkroomPortrait />
       </div>
 
-      {/* Editorial Education & Certificates Grid */}
-      <div className="mx-auto grid max-w-[1220px] grid-cols-1 gap-14 lg:grid-cols-12 lg:items-start lg:gap-16">
-        {/* Left Column: Education */}
-        <div className="flex min-w-0 flex-col gap-4 border-t border-border pt-6 lg:col-span-6">
-          <span className="font-mono text-xs font-medium tracking-[0.18em] text-muted-foreground uppercase">
-            01 · Education
-          </span>
+      {/* Clean Minimal Education Row */}
+      <div className="mx-auto max-w-3xl border-t border-border pt-6">
+        <span className="block font-mono text-xs font-medium tracking-[0.18em] text-muted-foreground uppercase">
+          Education
+        </span>
 
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <div className="flex flex-col gap-1">
-              <h4 className="text-2xl font-normal tracking-tight text-foreground">
-                {EDUCATION.institution}
-              </h4>
-              <p className="text-[15px] text-secondary-foreground">
-                {EDUCATION.degree}
-              </p>
-            </div>
-            <span className="font-mono text-xs tracking-[0.08em] text-muted-foreground tabular-nums">
-              {EDUCATION.period}
-            </span>
+        <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2">
+          <div className="flex flex-col gap-1">
+            <h4 className="text-2xl font-normal tracking-tight text-foreground">
+              {EDUCATION.institution}
+            </h4>
+            <p className="text-[15px] text-secondary-foreground">
+              {EDUCATION.degree}
+            </p>
           </div>
-        </div>
-
-        {/* Right Column: Certificates */}
-        <div className="flex min-w-0 flex-col gap-4 border-t border-border pt-6 lg:col-span-6">
-          <span className="font-mono text-xs font-medium tracking-[0.18em] text-muted-foreground uppercase">
-            02 · Certificates
+          <span className="font-mono text-xs tracking-[0.08em] text-muted-foreground tabular-nums">
+            {EDUCATION.period}
           </span>
-
-          <div className="flex flex-col divide-y divide-border">
-            {CERTIFICATES.map((cert) => (
-              <div
-                key={cert.title}
-                className="flex flex-col justify-between gap-1 py-4"
-              >
-                <h4 className="text-[15px] font-medium text-foreground">
-                  {cert.title}
-                </h4>
-                <span className="font-mono text-xs text-muted-foreground">
-                  {cert.issuer}
-                </span>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </section>
