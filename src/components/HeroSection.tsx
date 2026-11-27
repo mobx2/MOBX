@@ -8,10 +8,9 @@ import { Navbar, RollText } from "@/components/Navbar";
 import { SITE_IDENTITY } from "@/data/portfolio";
 
 const HERO_ROLES = [
-  { top: "FRONTEND", bottom: "DEVELOPER" },
-  { top: "DESIGN", bottom: "ENGINEER" },
-  { top: "UI", bottom: "ARCHITECT" },
-  { top: "SAAS", bottom: "BUILDER" },
+  { top: "FULL-STACK", bottom: "DEVELOPER" },
+  { top: "MOBILE", bottom: "DEVELOPER" },
+  { top: "FRONT-END", bottom: "ENGINEER" },
 ] as const;
 
 type TransitionStyle = "matrix" | "slot-up" | "side-sweep" | "tilt-wave";
@@ -128,7 +127,7 @@ function KineticLine({
   return (
     <div
       ref={containerRef}
-      className={`flex flex-nowrap items-baseline ${alignCls} text-[clamp(3.2rem,12vw,11.5rem)] leading-[0.88] font-normal tracking-[-0.025em] uppercase`}
+      className={`flex flex-nowrap items-baseline ${alignCls} text-[clamp(2.7rem,10.5vw,10rem)] leading-[0.88] font-normal tracking-[-0.025em] uppercase`}
     >
       {chars.map((char, idx) => {
         const displayChar = char === " " ? "\u00A0" : char;
