@@ -141,6 +141,27 @@ const COVERS = [
     ],
   },
   {
+    id: "el-fakharany-dashboard",
+    template: "desktop-layered",
+    bgCss: `
+      radial-gradient(62% 62% at 74% 38%, rgba(212, 245, 36, 0.2) 0%, rgba(110, 134, 18, 0.1) 46%, transparent 74%),
+      radial-gradient(54% 58% at 16% 84%, rgba(164, 198, 28, 0.16) 0%, transparent 66%),
+      linear-gradient(135deg, #090a07 0%, #15180d 50%, #070806 100%)
+    `,
+    backDesktop: {
+      src: "public/صور الفخراني/screenshot-2026-11-27-193830.png",
+      chromeTheme: "dark",
+      urlLabel: "admin.elfakharanypastry.com/retention",
+      objectPosition: "top center",
+    },
+    frontDesktop: {
+      src: "public/صور الفخراني/screenshot-2026-11-27-193722.png",
+      chromeTheme: "dark",
+      urlLabel: "admin.elfakharanypastry.com/dashboard",
+      objectPosition: "top center",
+    },
+  },
+  {
     id: "king-tal",
     template: "sofiya-triple",
     chromeTheme: "dark",
@@ -418,10 +439,10 @@ function renderSofiyaTripleHtml(cfg) {
      ========================================================= */
   .desktop-win {
     position: absolute;
-    left: 78px;
-    top: 204px;
-    width: 1356px;
-    height: 788px;
+    left: 72px;
+    top: 228px;
+    width: 1380px;
+    height: 742px;
     border-radius: 22px;
     background: ${isDarkChrome ? "#121110" : "#f5f5f3"};
     border: 1.5px solid ${isDarkChrome ? "rgba(230, 198, 138, 0.22)" : "rgba(255, 255, 255, 0.72)"};
@@ -1048,10 +1069,10 @@ function renderSofiyaDualHtml(cfg) {
 
   .desktop-win {
     position: absolute;
-    left: 96px;
-    top: 184px;
-    width: 1446px;
-    height: 828px;
+    left: 90px;
+    top: 208px;
+    width: 1460px;
+    height: 782px;
     border-radius: 22px;
     background: ${isDarkChrome ? "#121110" : "#f5f5f3"};
     border: 1.5px solid ${isDarkChrome ? "rgba(230, 198, 138, 0.22)" : "rgba(255, 255, 255, 0.72)"};
@@ -1270,7 +1291,11 @@ function renderDesktopLayeredHtml(cfg) {
           <img
             src="${uri}"
             alt=""
-            style="object-position:${winCfg.objectPosition || "top center"};"
+            style="object-position:${winCfg.objectPosition || "top center"};${
+              winCfg.cropRight
+                ? `width:${(100 / (1 - winCfg.cropRight / 100)).toFixed(2)}%;max-width:none;`
+                : ""
+            }"
           />
         </div>
       </div>
@@ -1338,10 +1363,10 @@ function renderDesktopLayeredHtml(cfg) {
   }
 
   .win-back {
-    right: 84px;
-    top: 84px;
-    width: 1230px;
-    height: 706px;
+    right: 76px;
+    top: 86px;
+    width: 1260px;
+    height: 679px;
     z-index: 10;
     box-shadow:
       0 42px 100px -18px rgba(0, 0, 0, 0.64),
@@ -1349,10 +1374,10 @@ function renderDesktopLayeredHtml(cfg) {
   }
 
   .win-front {
-    left: 84px;
-    bottom: 84px;
-    width: 1320px;
-    height: 758px;
+    left: 76px;
+    bottom: 86px;
+    width: 1360px;
+    height: 730px;
     z-index: 20;
     box-shadow:
       24px 36px 96px -12px rgba(0, 0, 0, 0.7),
@@ -1439,7 +1464,12 @@ async function run() {
       deviceScaleFactor: 1,
     });
 
-    for (const cover of COVERS) {
+    const filterIds = process.argv.slice(2);
+    const targets = filterIds.length
+      ? COVERS.filter((c) => filterIds.includes(c.id))
+      : COVERS;
+
+    for (const cover of targets) {
       let html;
       if (cover.template === "pomu-mobile") {
         html = renderPomuMobileHtml(cover);

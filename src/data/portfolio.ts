@@ -202,6 +202,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     coverImages: [
       "/covers/el-fakharany-pastry.webp",
       "/covers/el-fakharany-mobile.webp",
+      "/covers/el-fakharany-dashboard.webp",
     ],
     screenshotFolder:
       "Elfakharany Pastry - laning page - smart menu - Food deleviry web app - profisinal dashboard",
