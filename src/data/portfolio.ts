@@ -237,7 +237,20 @@ export const PROJECTS: readonly ProjectItem[] = [
     ],
     description:
       "Structured a TypeScript monorepo sharing Supabase database types across the Next.js storefront and companion Expo mobile app with WhatsApp OTP verification. Designed the Next.js admin dashboard featuring ApexCharts analytics, FullCalendar scheduling, and interactive drag-and-drop category/media workflows.",
-    screenshots: [],
+    coverImage: "/covers/king-tal.webp",
+    coverImages: ["/covers/king-tal.webp", "/covers/king-tal-mobile.webp"],
+    screenshotFolder: "صور كينج تال",
+    screenshots: [
+      "screenshot-2026-11-27-194113.png",
+      "screenshot-2026-11-27-194135.png",
+      "screenshot-2026-11-27-194159.png",
+      "screenshot-2026-11-27-194214.png",
+      "screenshot-2026-11-27-194237.png",
+      "WhatsApp Image 2026-11-27 at 7.44.23 PM (1).jpeg",
+      "WhatsApp Image 2026-11-27 at 7.44.23 PM.jpeg",
+      "WhatsApp Image 2026-11-27 at 7.44.22 PM (1).jpeg",
+      "WhatsApp Image 2026-11-27 at 7.44.22 PM.jpeg",
+    ],
   },
   {
     id: "alorouba-foods",
@@ -248,7 +261,14 @@ export const PROJECTS: readonly ProjectItem[] = [
     stack: ["Next.js", "React", "Vite", "Tailwind CSS", "Cloudflare R2"],
     description:
       "Developed an Arabic RTL wholesale and retail food storefront with Next.js App Router, JSON-LD SEO, blog system, and Cloudflare R2 media delivery, paired with a React and Vite admin dashboard for managing products, orders, and content.",
-    screenshots: [],
+    coverImage: "/covers/alorouba-foods.webp",
+    screenshotFolder: "صور العروبة فودز",
+    screenshots: [
+      "screenshot-2026-11-27-194508.png",
+      "screenshot-2026-11-27-194528.png",
+      "screenshot-2026-11-27-194546.png",
+      "screenshot-2026-11-27-194607.png",
+    ],
   },
   {
     id: "wael-elgendy",
@@ -260,6 +280,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     description:
       "Delivered the official public portal and custom CMS admin dashboard for an Egyptian Member of Parliament, enabling live content publishing, citizen request management, and client-side PDF export.",
     liveUrl: "https://waelelgendy.com/",
+    coverImage: "/covers/wael-elgendy.webp",
     screenshotFolder:
       "النائب وائل الجندي - موقع خاص بالنائب فيه اخباره ومعلومات عنه وداش بورد احترافيه لكن مش هيتم عرضها حفظاً علي امان بيانات المواطنين",
     screenshots: [
@@ -281,6 +302,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     description:
       "Engineered an agricultural e-commerce platform and dynamic storefront (hero/featured sliders, product catalog, and authorized distributors directory) with Next.js App Router and Cloudflare R2 AVIF media delivery, paired with an admin dashboard and companion mobile app (in development).",
     liveUrl: "https://reyaza.startagency.net/",
+    coverImage: "/covers/riaza-egypt.webp",
     screenshotFolder:
       "شركة رياذا لأسمدة النباتات - موقع تجارة الكترونيه - داش بورد احترافيه جداً لإدارة الطلبات والمخزون والمنادي (يعني نقدر نقول erp)",
     screenshots: [
@@ -304,13 +326,14 @@ export const PROJECTS: readonly ProjectItem[] = [
     stack: ["React", "Tailwind CSS", "REST APIs"],
     description:
       "Shipped a responsive e-commerce storefront optimized for fast catalog browsing and mobile-first checkout flows.",
+    coverImage: "/covers/remontada-store.webp",
     screenshotFolder: "موقع ريمونتادات ستور للتجارة الالكترونيه",
     screenshots: [
-      "Screenshot from 2026-06-12 07-49-19.png",
       "Screenshot from 2026-06-12 07-49-37.png",
       "Screenshot from 2026-06-12 07-49-43.png",
       "Screenshot from 2026-06-12 07-49-46.png",
       "Screenshot from 2026-06-12 07-50-18.png",
+      "Screenshot from 2026-06-12 07-49-19.png",
     ],
   },
   {

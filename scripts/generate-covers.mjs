@@ -140,6 +140,166 @@ const COVERS = [
       },
     ],
   },
+  {
+    id: "king-tal",
+    template: "sofiya-triple",
+    chromeTheme: "dark",
+    bezelStyle: "dark-titanium",
+    urlLabel: "admin.kingtal.com/analytics",
+    bgCss: `
+      radial-gradient(62% 62% at 74% 46%, rgba(37, 99, 235, 0.34) 0%, rgba(18, 44, 110, 0.18) 46%, transparent 76%),
+      radial-gradient(56% 58% at 16% 84%, rgba(56, 130, 246, 0.24) 0%, transparent 66%),
+      linear-gradient(135deg, #070d1b 0%, #0e1c38 50%, #060a14 100%)
+    `,
+    desktop: {
+      src: "public/صور كينج تال/screenshot-2026-11-27-194159.png",
+      objectPosition: "top right",
+    },
+    phoneFront: {
+      src: "public/صور كينج تال/WhatsApp Image 2026-11-27 at 7.44.23 PM (1).jpeg",
+      cropTop: 4.5,
+      statusBar: true,
+      statusBarDark: false,
+      bg: "#ffffff",
+    },
+    phoneBack: {
+      src: "public/صور كينج تال/WhatsApp Image 2026-11-27 at 7.44.22 PM (1).jpeg",
+      cropTop: 4.5,
+      statusBar: true,
+      statusBarDark: false,
+      bg: "#f8fafc",
+    },
+  },
+  {
+    id: "king-tal-mobile",
+    template: "pomu-mobile",
+    bezelStyle: "dark-titanium",
+    bgCss: `
+      radial-gradient(54% 60% at 50% 50%, rgba(37, 99, 235, 0.38) 0%, rgba(16, 46, 120, 0.24) 46%, transparent 78%),
+      radial-gradient(48% 52% at 16% 18%, rgba(96, 165, 250, 0.18) 0%, transparent 65%),
+      linear-gradient(135deg, #060b18 0%, #0d1d3d 48%, #050914 100%)
+    `,
+    centerGlow: "rgba(59, 130, 246, 0.45)",
+    phones: [
+      {
+        src: "public/صور كينج تال/WhatsApp Image 2026-11-27 at 7.44.22 PM.jpeg",
+        cropTop: 4.5,
+        statusBar: true,
+        statusBarDark: false,
+        bg: "#f8fafc",
+      },
+      {
+        src: "public/صور كينج تال/WhatsApp Image 2026-11-27 at 7.44.23 PM (1).jpeg",
+        cropTop: 4.5,
+        statusBar: true,
+        statusBarDark: false,
+        bg: "#ffffff",
+        hero: true,
+      },
+      {
+        src: "public/صور كينج تال/WhatsApp Image 2026-11-27 at 7.44.23 PM.jpeg",
+        cropTop: 4.5,
+        statusBar: true,
+        statusBarDark: false,
+        bg: "#f8fafc",
+      },
+      {
+        src: "public/صور كينج تال/WhatsApp Image 2026-11-27 at 7.44.22 PM (1).jpeg",
+        cropTop: 4.5,
+        statusBar: true,
+        statusBarDark: false,
+        bg: "#f8fafc",
+      },
+    ],
+  },
+  {
+    id: "alorouba-foods",
+    template: "sofiya-dual",
+    chromeTheme: "light",
+    bezelStyle: "dark-titanium",
+    urlLabel: "aloroubafoods.com",
+    bgCss: `
+      radial-gradient(62% 62% at 76% 48%, rgba(212, 162, 76, 0.24) 0%, rgba(154, 20, 24, 0.22) 44%, transparent 76%),
+      radial-gradient(58% 60% at 14% 86%, rgba(164, 22, 26, 0.48) 0%, transparent 68%),
+      linear-gradient(135deg, #2b0608 0%, #631014 48%, #200405 100%)
+    `,
+    desktop: {
+      src: "public/صور العروبة فودز/screenshot-2026-11-27-194508.png",
+      objectPosition: "top center",
+    },
+    phone: {
+      src: "public/صور العروبة فودز/screenshot-2026-11-27-194607.png",
+      cropTop: 0,
+      statusBar: true,
+      statusBarDark: false,
+      bg: "#ffffff",
+    },
+  },
+  {
+    id: "wael-elgendy",
+    template: "sofiya-dual",
+    chromeTheme: "dark",
+    bezelStyle: "gold-titanium",
+    urlLabel: "waelelgendy.com",
+    bgCss: `
+      radial-gradient(64% 64% at 72% 48%, rgba(212, 160, 23, 0.28) 0%, rgba(120, 86, 18, 0.14) 44%, transparent 74%),
+      radial-gradient(54% 58% at 18% 82%, rgba(184, 134, 28, 0.2) 0%, transparent 64%),
+      linear-gradient(135deg, #090806 0%, #17130b 50%, #070605 100%)
+    `,
+    desktop: {
+      src: "public/صور وائل الجندي/screenshot-2026-11-27-194721.png",
+      objectPosition: "top center",
+    },
+    phone: {
+      src: "public/صور وائل الجندي/screenshot-2026-11-27-194750.png",
+      cropTop: 0,
+      statusBar: true,
+      statusBarDark: true,
+      bg: "#09090b",
+    },
+  },
+  {
+    id: "riaza-egypt",
+    template: "desktop-layered",
+    bgCss: `
+      radial-gradient(60% 60% at 76% 32%, rgba(28, 128, 92, 0.26) 0%, rgba(22, 48, 96, 0.22) 48%, transparent 76%),
+      radial-gradient(56% 58% at 18% 84%, rgba(30, 64, 130, 0.36) 0%, transparent 68%),
+      linear-gradient(135deg, #081224 0%, #112444 50%, #07121e 100%)
+    `,
+    backDesktop: {
+      src: "public/شركة رياذا لأسمدة النباتات - موقع تجارة الكترونيه - داش بورد احترافيه جداً لإدارة الطلبات والمخزون والمنادي (يعني نقدر نقول erp)/Screenshot from 2026-06-12 07-52-00.png",
+      chromeTheme: "dark",
+      urlLabel: "erp.riazaegypt.com/catalog",
+      objectPosition: "top right",
+    },
+    frontDesktop: {
+      src: "public/صور رياذا/screenshot-2026-11-27-194850.png",
+      chromeTheme: "light",
+      urlLabel: "riazaegypt.com",
+      objectPosition: "top center",
+    },
+  },
+  {
+    id: "remontada-store",
+    template: "desktop-layered",
+    bgCss: `
+      radial-gradient(62% 62% at 74% 38%, rgba(255, 106, 0, 0.3) 0%, rgba(168, 42, 12, 0.16) 46%, transparent 74%),
+      radial-gradient(54% 58% at 16% 84%, rgba(235, 82, 18, 0.24) 0%, transparent 66%),
+      linear-gradient(135deg, #0b0705 0%, #1e0d07 50%, #080606 100%)
+    `,
+    backDesktop: {
+      src: "public/موقع ريمونتادات ستور للتجارة الالكترونيه/Screenshot from 2026-06-12 07-49-43.png",
+      chromeTheme: "dark",
+      urlLabel: "remontadastore.com/product/valorant",
+      objectPosition: "top center",
+    },
+    frontDesktop: {
+      src: "public/موقع ريمونتادات ستور للتجارة الالكترونيه/Screenshot from 2026-06-12 07-49-37.png",
+      chromeTheme: "dark",
+      urlLabel: "remontadastore.com",
+      objectPosition: "top center",
+    },
+  },
 ];
 
 function renderSofiyaTripleHtml(cfg) {
@@ -528,22 +688,37 @@ function renderPomuMobileHtml(cfg) {
 
   // Identical horizontal spacing inside a single rotated flex row;
   // only vertical offset (y) alternates up/down per phone like a Figma POMU grid!
-  const slots = [
-    { y: 190, z: 12 },
-    { y: -35, z: 18 },
-    { y: 75, z: 30, hero: true },
-    { y: -150, z: 22 },
-    { y: 55, z: 16 },
-  ];
+  const isFour = cfg.phones.length === 4;
+  const slots = isFour
+    ? [
+        { y: 125, z: 14 },
+        { y: -85, z: 30, hero: true },
+        { y: 95, z: 22 },
+        { y: -115, z: 16 },
+      ]
+    : [
+        { y: 190, z: 12 },
+        { y: -35, z: 18 },
+        { y: 75, z: 30, hero: true },
+        { y: -150, z: 22 },
+        { y: 55, z: 16 },
+      ];
+
+  const rowGap = isFour ? 66 : 54;
+  const phoneW = isFour ? 336 : 306;
+  const phoneH = isFour ? 698 : 636;
+  const heroW = isFour ? 356 : 326;
+  const heroH = isFour ? 740 : 678;
 
   const phonesHtml = cfg.phones
-    .slice(0, 5)
+    .slice(0, slots.length)
     .map((ph, i) => {
       const slot = slots[i];
+      const isHero = Boolean(ph.hero ?? slot.hero);
       const uri = toDataUri(ph.src);
       return `
-        <div class="fan-phone ${slot.hero ? "is-hero" : ""}" style="transform:translateY(${slot.y}px);z-index:${slot.z};">
-          ${slot.hero ? `<div class="hero-halo"></div>` : ""}
+        <div class="fan-phone ${isHero ? "is-hero" : ""}" style="transform:translateY(${slot.y}px);z-index:${slot.z};">
+          ${isHero ? `<div class="hero-halo"></div>` : ""}
           <div class="phone-body">
             <div class="phone-inner">
               <div class="phone-screen" style="background:${ph.bg}">
@@ -602,20 +777,20 @@ function renderPomuMobileHtml(cfg) {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 54px;
+    gap: ${rowGap}px;
     transform: rotate(-11deg);
   }
 
   .fan-phone {
     position: relative;
     flex-shrink: 0;
-    width: 306px;
-    height: 636px;
+    width: ${phoneW}px;
+    height: ${phoneH}px;
   }
 
   .fan-phone.is-hero {
-    width: 326px;
-    height: 678px;
+    width: ${heroW}px;
+    height: ${heroH}px;
   }
 
   .hero-halo {
@@ -764,6 +939,442 @@ function renderPomuMobileHtml(cfg) {
 </html>`;
 }
 
+function renderSofiyaDualHtml(cfg) {
+  const desktopUri = toDataUri(cfg.desktop.src);
+  const phoneUri = toDataUri(cfg.phone.src);
+
+  const isDarkChrome = cfg.chromeTheme === "dark";
+  const isGoldBezel = cfg.bezelStyle === "gold-titanium";
+
+  const frameOuterBg = isGoldBezel
+    ? "linear-gradient(145deg, #d7b77e 0%, #7d6238 28%, #262018 52%, #b59259 84%, #574223 100%)"
+    : "linear-gradient(145deg, #4b4e57 0%, #1d1f24 34%, #101114 62%, #3a3d45 100%)";
+
+  const frameSideBtn = isGoldBezel ? "#8d7042" : "#25272d";
+
+  return `<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px;
+    height: 1200px;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .stage {
+    position: relative;
+    width: 1920px;
+    height: 1200px;
+    background: ${cfg.bgCss};
+    overflow: hidden;
+  }
+
+  .stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(90% 85% at 50% 48%, transparent 55%, rgba(0, 0, 0, 0.34) 100%);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .glow-back {
+    position: absolute;
+    left: 6%;
+    top: 10%;
+    width: 72%;
+    height: 78%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, transparent 66%);
+    filter: blur(50px);
+    z-index: 1;
+  }
+
+  .desktop-win {
+    position: absolute;
+    left: 96px;
+    top: 184px;
+    width: 1446px;
+    height: 828px;
+    border-radius: 22px;
+    background: ${isDarkChrome ? "#121110" : "#f5f5f3"};
+    border: 1.5px solid ${isDarkChrome ? "rgba(230, 198, 138, 0.22)" : "rgba(255, 255, 255, 0.72)"};
+    box-shadow:
+      0 52px 120px -20px rgba(0, 0, 0, 0.62),
+      0 18px 42px -12px rgba(0, 0, 0, 0.42),
+      inset 0 1px 0 ${isDarkChrome ? "rgba(255, 232, 185, 0.18)" : "rgba(255, 255, 255, 0.9)"};
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+  }
+
+  .win-bar {
+    height: 44px;
+    flex-shrink: 0;
+    background: ${isDarkChrome ? "#171512" : "#efefec"};
+    border-bottom: 1px solid ${isDarkChrome ? "rgba(255, 255, 255, 0.07)" : "rgba(0, 0, 0, 0.07)"};
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+  }
+
+  .win-dots { display: flex; align-items: center; gap: 8px; }
+  .win-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: ${isDarkChrome ? "rgba(255, 255, 255, 0.16)" : "rgba(0, 0, 0, 0.16)"};
+  }
+  .win-url {
+    height: 24px;
+    min-width: 310px;
+    padding: 0 22px;
+    border-radius: 8px;
+    background: ${isDarkChrome ? "rgba(255, 255, 255, 0.06)" : "rgba(0, 0, 0, 0.06)"};
+    color: ${isDarkChrome ? "rgba(255, 255, 255, 0.45)" : "rgba(0, 0, 0, 0.45)"};
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .win-spacer { width: 52px; }
+
+  .win-screen {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    overflow: hidden;
+    background: ${isDarkChrome ? "#0c0b0a" : "#ffffff"};
+  }
+
+  .win-screen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: ${cfg.desktop.objectPosition || "top center"};
+    display: block;
+  }
+
+  .phone {
+    position: absolute;
+    right: 110px;
+    bottom: 78px;
+    width: 382px;
+    height: 780px;
+    padding: 11px;
+    border-radius: 52px;
+    background: ${frameOuterBg};
+    z-index: 30;
+    box-shadow:
+      -26px 28px 70px rgba(0, 0, 0, 0.62),
+      0 52px 110px -15px rgba(0, 0, 0, 0.74),
+      inset 0 0 0 1.5px rgba(255, 255, 255, 0.25);
+  }
+
+  .phone-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 42px;
+    padding: 5px;
+    background: #0a0a0c;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+
+  .phone-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 38px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ios-bar {
+    height: 40px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 22px 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    z-index: 5;
+  }
+
+  .ios-icons { display: flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 700; }
+  .ios-batt {
+    width: 21px; height: 10px; border-radius: 3px;
+    border: 1.3px solid currentColor; padding: 1.5px; display: inline-flex;
+  }
+  .ios-batt-fill { width: 100%; height: 100%; border-radius: 1.5px; background: currentColor; }
+
+  .phone-img-wrap { position: relative; flex: 1; width: 100%; overflow: hidden; }
+  .phone-img-wrap img {
+    position: absolute; left: 0; width: 100%;
+    object-fit: cover; object-position: top center; display: block;
+  }
+
+  .island {
+    position: absolute; top: 11px; left: 50%; transform: translateX(-50%);
+    width: 98px; height: 24px; border-radius: 999px; background: #09090b;
+    z-index: 10; display: flex; align-items: center; justify-content: flex-end; padding-right: 9px;
+  }
+  .island-lens {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #2b3b55 0%, #0d1119 65%, #050608 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .home-bar {
+    position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+    width: 112px; height: 4px; border-radius: 999px;
+    background: ${cfg.phone.statusBarDark ? "rgba(255, 255, 255, 0.34)" : "rgba(15, 15, 18, 0.34)"};
+    z-index: 10;
+  }
+  .btn-vol-1, .btn-vol-2, .btn-pwr { position: absolute; background: ${frameSideBtn}; border-radius: 3px; }
+  .btn-vol-1 { left: -4px; top: 128px; width: 4px; height: 42px; }
+  .btn-vol-2 { left: -4px; top: 184px; width: 4px; height: 42px; }
+  .btn-pwr   { right: -4px; top: 158px; width: 4px; height: 64px; }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="glow-back"></div>
+
+    <div class="desktop-win">
+      <div class="win-bar">
+        <div class="win-dots">
+          <span class="win-dot"></span>
+          <span class="win-dot"></span>
+          <span class="win-dot"></span>
+        </div>
+        <div class="win-url">${cfg.urlLabel}</div>
+        <div class="win-spacer"></div>
+      </div>
+      <div class="win-screen">
+        <img src="${desktopUri}" alt="" />
+      </div>
+    </div>
+
+    <div class="phone">
+      <span class="btn-vol-1"></span>
+      <span class="btn-vol-2"></span>
+      <span class="btn-pwr"></span>
+      <div class="phone-inner">
+        <div class="phone-screen" style="background:${cfg.phone.bg}">
+          <div class="island"><span class="island-lens"></span></div>
+          ${
+            cfg.phone.statusBar
+              ? `<div class="ios-bar" style="color:${cfg.phone.statusBarDark ? "#f5f2eb" : "#1a1a1a"};background:${cfg.phone.bg}">
+                  <span>9:41</span>
+                  <span class="ios-icons"><span>5G</span><span class="ios-batt"><span class="ios-batt-fill"></span></span></span>
+                </div>`
+              : ""
+          }
+          <div class="phone-img-wrap">
+            <img
+              src="${phoneUri}"
+              alt=""
+              style="top:-${cfg.phone.cropTop || 0}%;height:${100 + (cfg.phone.cropTop || 0)}%;"
+            />
+          </div>
+          <div class="home-bar"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>`;
+}
+
+function renderDesktopLayeredHtml(cfg) {
+  const backUri = toDataUri(cfg.backDesktop.src);
+  const frontUri = toDataUri(cfg.frontDesktop.src);
+
+  const renderWindow = (winCfg, uri, cls) => {
+    const dark = winCfg.chromeTheme === "dark";
+    return `
+      <div class="win ${cls} ${dark ? "is-dark" : "is-light"}">
+        <div class="win-bar">
+          <div class="win-dots">
+            <span class="win-dot"></span>
+            <span class="win-dot"></span>
+            <span class="win-dot"></span>
+          </div>
+          <div class="win-url">${winCfg.urlLabel}</div>
+          <div class="win-spacer"></div>
+        </div>
+        <div class="win-screen">
+          <img
+            src="${uri}"
+            alt=""
+            style="object-position:${winCfg.objectPosition || "top center"};"
+          />
+        </div>
+      </div>
+    `;
+  };
+
+  return `<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px;
+    height: 1200px;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .stage {
+    position: relative;
+    width: 1920px;
+    height: 1200px;
+    background: ${cfg.bgCss};
+    overflow: hidden;
+  }
+
+  .stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(90% 85% at 50% 48%, transparent 55%, rgba(0, 0, 0, 0.36) 100%);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .glow-back {
+    position: absolute;
+    left: 14%;
+    top: 10%;
+    width: 72%;
+    height: 78%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, transparent 68%);
+    filter: blur(55px);
+    z-index: 1;
+  }
+
+  .win {
+    position: absolute;
+    border-radius: 22px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .win.is-dark {
+    background: #121216;
+    border: 1.5px solid rgba(255, 255, 255, 0.14);
+  }
+  .win.is-light {
+    background: #f5f5f3;
+    border: 1.5px solid rgba(255, 255, 255, 0.72);
+  }
+
+  .win-back {
+    right: 84px;
+    top: 84px;
+    width: 1230px;
+    height: 706px;
+    z-index: 10;
+    box-shadow:
+      0 42px 100px -18px rgba(0, 0, 0, 0.64),
+      0 14px 36px -10px rgba(0, 0, 0, 0.42);
+  }
+
+  .win-front {
+    left: 84px;
+    bottom: 84px;
+    width: 1320px;
+    height: 758px;
+    z-index: 20;
+    box-shadow:
+      24px 36px 96px -12px rgba(0, 0, 0, 0.7),
+      0 52px 120px -20px rgba(0, 0, 0, 0.66),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  .win-bar {
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+  }
+  .is-dark .win-bar {
+    background: #16171d;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .is-light .win-bar {
+    background: #efefec;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+  }
+
+  .win-dots { display: flex; align-items: center; gap: 8px; }
+  .win-dot { width: 10.5px; height: 10.5px; border-radius: 50%; }
+  .is-dark .win-dot { background: rgba(255, 255, 255, 0.16); }
+  .is-light .win-dot { background: rgba(0, 0, 0, 0.16); }
+
+  .win-url {
+    height: 23px;
+    min-width: 290px;
+    padding: 0 20px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .is-dark .win-url { background: rgba(255, 255, 255, 0.06); color: rgba(255, 255, 255, 0.45); }
+  .is-light .win-url { background: rgba(0, 0, 0, 0.06); color: rgba(0, 0, 0, 0.45); }
+
+  .win-spacer { width: 48px; }
+
+  .win-screen {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    overflow: hidden;
+  }
+  .is-dark .win-screen { background: #0a0b0f; }
+  .is-light .win-screen { background: #ffffff; }
+
+  .win-screen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="glow-back"></div>
+    ${renderWindow(cfg.backDesktop, backUri, "win-back")}
+    ${renderWindow(cfg.frontDesktop, frontUri, "win-front")}
+  </div>
+</body>
+</html>`;
+}
+
 async function run() {
   const browser = await chromium.launch({
     headless: true,
@@ -778,10 +1389,16 @@ async function run() {
     });
 
     for (const cover of COVERS) {
-      const html =
-        cover.template === "pomu-mobile"
-          ? renderPomuMobileHtml(cover)
-          : renderSofiyaTripleHtml(cover);
+      let html;
+      if (cover.template === "pomu-mobile") {
+        html = renderPomuMobileHtml(cover);
+      } else if (cover.template === "sofiya-dual") {
+        html = renderSofiyaDualHtml(cover);
+      } else if (cover.template === "desktop-layered") {
+        html = renderDesktopLayeredHtml(cover);
+      } else {
+        html = renderSofiyaTripleHtml(cover);
+      }
       await page.setContent(html, { waitUntil: "load" });
       await page.waitForTimeout(150);
 

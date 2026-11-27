@@ -177,13 +177,11 @@ function StaticScreenshotCard({
   alt,
   onClick,
   ariaLabel,
-  badgeText,
 }: {
   src: string;
   alt: string;
   onClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
   ariaLabel: string;
-  badgeText: string;
 }) {
   return (
     <div className="flex w-full flex-col gap-3">
@@ -200,9 +198,6 @@ function StaticScreenshotCard({
           loading="lazy"
           className="size-full object-cover object-top"
         />
-        <span className="pointer-events-none absolute right-3.5 bottom-3.5 rounded-full border border-white/20 bg-black/70 px-3 py-1 font-mono text-[11px] tracking-[0.12em] text-white uppercase backdrop-blur-md">
-          {badgeText}
-        </span>
       </button>
 
       <p className="text-right font-mono text-[10px] tracking-[0.16em] text-muted-foreground uppercase">
@@ -614,9 +609,7 @@ export function ProjectsSection() {
                       }
                       className="inline-flex cursor-pointer items-center gap-2 border-b border-foreground pb-1.5 font-mono text-xs font-medium tracking-[0.14em] text-foreground uppercase transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
                     >
-                      <RollText
-                        text={`VIEW GALLERY (${displayedProject.screenshots.length})`}
-                      />
+                      <RollText text="VIEW GALLERY" />
                       <ArrowRightIcon className="size-3.5" aria-hidden="true" />
                     </button>
                   ) : null}
@@ -665,13 +658,9 @@ export function ProjectsSection() {
                       onPointerLeave={() =>
                         stageRef.current?.handlePointerLeave()
                       }
-                      aria-label={`Open ${displayedProject.title} screenshot gallery (${displayedProject.screenshots.length} screenshots)`}
+                      aria-label={`Open ${displayedProject.title} gallery`}
                       className="group relative block size-full cursor-pointer rounded-[10px] bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
-                    >
-                      <span className="pointer-events-none absolute right-3.5 bottom-3.5 rounded-full border border-white/20 bg-black/70 px-3 py-1 font-mono text-[11px] tracking-[0.12em] text-white uppercase opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
-                        {displayedProject.screenshots.length} Screens
-                      </span>
-                    </button>
+                    />
                   ) : (
                     <div
                       data-testid="architecture-stage-slot"
@@ -805,9 +794,7 @@ export function ProjectsSection() {
                           className="inline-flex cursor-pointer items-center gap-2 border-b border-foreground pb-1 font-mono text-xs tracking-[0.14em] text-foreground uppercase"
                         >
                           <ImagesIcon className="size-3.5" aria-hidden="true" />
-                          <span>
-                            View gallery ({project.screenshots.length})
-                          </span>
+                          <span>View gallery</span>
                         </button>
                       ) : null}
                       {project.liveUrl ? (
@@ -835,8 +822,7 @@ export function ProjectsSection() {
                         onClick={(e) =>
                           handleOpenGallery(project, e.currentTarget)
                         }
-                        ariaLabel={`Open ${project.title} screenshot gallery (${project.screenshots.length})`}
-                        badgeText={`${project.screenshots.length} Screens`}
+                        ariaLabel={`Open ${project.title} gallery`}
                       />
                     ) : (
                       <ArchitectureCard
