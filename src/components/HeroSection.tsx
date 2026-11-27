@@ -10,7 +10,7 @@ import { SITE_IDENTITY } from "@/data/portfolio";
 const HERO_ROLES = [
   { top: "FULL-STACK", bottom: "DEVELOPER" },
   { top: "MOBILE", bottom: "DEVELOPER" },
-  { top: "FRONT-END", bottom: "ENGINEER" },
+  { top: "SOFTWARE", bottom: "ENGINEER" },
 ] as const;
 
 type TransitionStyle = "matrix" | "slot-up" | "side-sweep" | "tilt-wave";
