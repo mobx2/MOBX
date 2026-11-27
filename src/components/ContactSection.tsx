@@ -163,7 +163,7 @@ export function ContactSection() {
       className="relative flex min-h-svh w-full flex-col justify-between overflow-hidden border-t border-border bg-background px-5 py-8 sm:px-10 sm:py-10"
     >
       {/* Closing interactive ink pool */}
-      <InkPoolCanvas id="inkFoot" ambientCount={4} />
+      <InkPoolCanvas id="inkFoot" />
 
       {/* Top row */}
       <div className="ink-blend relative z-20 flex items-start justify-between">

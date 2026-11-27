@@ -6,7 +6,6 @@ import { useExperience } from "@/components/ExperienceProvider";
 interface InkPoolCanvasProps {
   id?: string;
   className?: string;
-  ambientCount?: number;
 }
 
 const BASE_VERT = `
@@ -181,10 +180,10 @@ const DISPLAY_FRAG = `
 precision highp float;
 varying vec2 vUv;
 uniform sampler2D uDye;
+uniform vec2 uDyeTexel;
 uniform float uDark;
 uniform float uTime;
 
-// Subtle hash for champagne star motes in Dark mode
 float hash21(vec2 p) {
   p = fract(p * vec2(123.34, 456.21));
   p += dot(p, p + 45.32);
@@ -192,39 +191,52 @@ float hash21(vec2 p) {
 }
 
 void main () {
-  vec3 d = texture2D(uDye, vUv).rgb;
-  float density = clamp(max(d.r, max(d.g, d.b)), 0.0, 1.8);
+  float d  = texture2D(uDye, vUv).r;
+  float dL = texture2D(uDye, vUv - vec2(uDyeTexel.x, 0.0)).r;
+  float dR = texture2D(uDye, vUv + vec2(uDyeTexel.x, 0.0)).r;
+  float dT = texture2D(uDye, vUv + vec2(0.0, uDyeTexel.y)).r;
+  float dB = texture2D(uDye, vUv - vec2(0.0, uDyeTexel.y)).r;
 
-  // Soft wispy smoke curve with delicate edges + richer core
-  float wisp = smoothstep(0.015, 0.85, density);
-  float core = smoothstep(0.32, 1.35, density);
+  // Gradient edge highlights give marbled ink ribbons silky dimensional depth
+  float grad = length(vec2(dR - dL, dT - dB));
+  float density = clamp(d, 0.0, 2.5);
+
+  // Rich, visible marbled watercolor ribbons even at gentle densities
+  float veil = smoothstep(0.01, 0.32, density) * 0.72;
+  float midBand = smoothstep(0.08, 0.48, density);
+  float vein = smoothstep(0.32, 0.95, density);
+  float edgeSheen = clamp(grad * 3.8, 0.0, 0.55);
 
   if (uDark > 0.5) {
-    // Velvet obsidian canvas with molten champagne gold smoke
     vec3 bg = vec3(0.047, 0.047, 0.055);
-    vec3 mist = vec3(0.45, 0.36, 0.23);
-    vec3 gold = vec3(0.92, 0.81, 0.58);
-    vec3 col = mix(bg, mist, wisp * 0.62);
-    col = mix(col, gold, core * 0.55);
+    vec3 warmMist = vec3(0.34, 0.27, 0.17);
+    vec3 antiqueGold = vec3(0.68, 0.54, 0.34);
+    vec3 champagne = vec3(0.95, 0.85, 0.62);
+    vec3 col = mix(bg, warmMist, veil * 0.85);
+    col = mix(col, antiqueGold, midBand * 0.65);
+    col = mix(col, champagne, clamp(vein * 0.78 + edgeSheen * 0.45, 0.0, 0.95));
 
-    // Subtle twinkling stars
-    vec2 grid = floor(vUv * vec2(52.0, 32.0));
-    vec2 gv = fract(vUv * vec2(52.0, 32.0)) - 0.5;
+    // Fine champagne sparkles
+    vec2 grid = floor(vUv * vec2(56.0, 34.0));
+    vec2 gv = fract(vUv * vec2(56.0, 34.0)) - 0.5;
     float rnd = hash21(grid);
-    if (rnd > 0.965) {
-      float tw = 0.35 + 0.65 * sin(uTime * 1.9 + rnd * 90.0);
-      float star = smoothstep(0.11, 0.0, length(gv));
-      col += vec3(0.96, 0.87, 0.69) * star * tw * 0.72;
+    if (rnd > 0.968) {
+      float tw = 0.3 + 0.7 * sin(uTime * 1.8 + rnd * 90.0);
+      float star = smoothstep(0.10, 0.0, length(gv));
+      col += vec3(0.97, 0.88, 0.70) * star * tw * 0.75;
     }
 
     gl_FragColor = vec4(col, 1.0);
   } else {
-    // Warm archival paper #E9E9E6 with realistic translucent sumi smoke wisps
+    // Archival warm paper #E9E9E6 with bold cool-slate marbled halo & deep sumi ink veins
     vec3 paper = vec3(0.9137, 0.9137, 0.9020);
-    vec3 slateMist = vec3(0.72, 0.73, 0.74);
-    vec3 deepInk = vec3(0.075, 0.08, 0.10);
-    vec3 col = mix(paper, slateMist, wisp * 0.85);
-    col = mix(col, deepInk, core * 0.88);
+    vec3 coolMist = vec3(0.73, 0.745, 0.775);
+    vec3 slateEdge = vec3(0.38, 0.415, 0.485);
+    vec3 sumiInk = vec3(0.055, 0.062, 0.085);
+
+    vec3 col = mix(paper, coolMist, veil);
+    col = mix(col, slateEdge, clamp(edgeSheen * 0.85 + midBand * 0.58, 0.0, 0.84));
+    col = mix(col, sumiInk, vein * 0.94);
     gl_FragColor = vec4(col, 1.0);
   }
 }
@@ -248,10 +260,7 @@ interface DoubleFBO {
   swap: () => void;
 }
 
-export function InkPoolCanvas({
-  id,
-  className = "",
-}: InkPoolCanvasProps) {
+export function InkPoolCanvas({ id, className = "" }: InkPoolCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { theme, motionEnabled } = useExperience();
   const themeRef = useRef(theme);
@@ -309,9 +318,7 @@ export function InkPoolCanvas({
     } else {
       const extHalf = gl.getExtension("OES_texture_half_float");
       linearFiltering = Boolean(gl.getExtension("OES_texture_half_float_linear"));
-      if (extHalf) {
-        halfFloatTexType = extHalf.HALF_FLOAT_OES;
-      }
+      if (extHalf) halfFloatTexType = extHalf.HALF_FLOAT_OES;
     }
 
     const filterMode = linearFiltering ? gl.LINEAR : gl.NEAREST;
@@ -347,7 +354,7 @@ export function InkPoolCanvas({
         const info = gl.getActiveUniform(program, i);
         if (info) uniforms[info.name] = gl.getUniformLocation(program, info.name);
       }
-      return { program, uniforms, vs, fs };
+      return { program, uniforms };
     };
 
     const splatProg = createProgram(SPLAT_FRAG);
@@ -473,14 +480,13 @@ export function InkPoolCanvas({
       };
     };
 
+    // Crisp 512 dye + 128 velocity grid: ultra-fast 60fps on every device with silky marbled curls
     const SIM_RES = 128;
     const DYE_RES = 512;
 
     const getRes = (base: number) => {
       const aspect = Math.max(1, canvas.clientWidth) / Math.max(1, canvas.clientHeight);
-      if (aspect > 1) {
-        return { width: Math.round(base * aspect), height: base };
-      }
+      if (aspect > 1) return { width: Math.round(base * aspect), height: base };
       return { width: base, height: Math.round(base / aspect) };
     };
 
@@ -538,17 +544,14 @@ export function InkPoolCanvas({
       gl.NEAREST
     );
 
-    const splat = (
+    const splatVelocity = (
       x: number,
       y: number,
       dx: number,
       dy: number,
-      dyeAmount: number,
-      radius = 0.0028
+      radius = 0.004
     ) => {
       const aspect = canvas.width / Math.max(1, canvas.height);
-
-      // Velocity splat
       gl.useProgram(splatProg.program);
       gl.uniform1i(splatProg.uniforms.uTarget, velocity.read.attach(0));
       gl.uniform1f(splatProg.uniforms.aspectRatio, aspect);
@@ -557,29 +560,128 @@ export function InkPoolCanvas({
       gl.uniform1f(splatProg.uniforms.radius, radius);
       blit(velocity.write);
       velocity.swap();
+    };
 
-      // Dye splat
+    const splatDye = (x: number, y: number, amount: number, radius = 0.0022) => {
+      const aspect = canvas.width / Math.max(1, canvas.height);
+      gl.useProgram(splatProg.program);
       gl.uniform1i(splatProg.uniforms.uTarget, dye.read.attach(0));
-      gl.uniform3f(splatProg.uniforms.color, dyeAmount, dyeAmount, dyeAmount);
-      gl.uniform1f(splatProg.uniforms.radius, radius * 1.45);
+      gl.uniform1f(splatProg.uniforms.aspectRatio, aspect);
+      gl.uniform2f(splatProg.uniforms.point, x, y);
+      gl.uniform3f(splatProg.uniforms.color, amount, amount, amount);
+      gl.uniform1f(splatProg.uniforms.radius, radius);
       blit(dye.write);
       dye.swap();
     };
 
-    // Seed initial graceful ink-in-water ribbons immediately on mount
-    const seedInitialSwirls = () => {
-      const seeds = [
-        [0.24, 0.78, 340, -240, 0.38, 0.0024],
-        [0.48, 0.62, -390, 210, 0.44, 0.0026],
-        [0.74, 0.46, -280, -320, 0.42, 0.0024],
-        [0.36, 0.34, 310, 260, 0.36, 0.0022],
-        [0.64, 0.74, 240, -340, 0.34, 0.0022],
-      ] as const;
-      for (const [sx, sy, sdx, sdy, amt, rad] of seeds) {
-        splat(sx, sy, sdx, sdy, amt, rad);
+    const splat = (
+      x: number,
+      y: number,
+      dx: number,
+      dy: number,
+      dyeAmount: number,
+      velRadius = 0.0038,
+      dyeRadius = 0.0018
+    ) => {
+      splatVelocity(x, y, dx, dy, velRadius);
+      if (dyeAmount > 0) {
+        splatDye(x, y, dyeAmount, dyeRadius);
       }
     };
-    seedInitialSwirls();
+
+    const stepFluid = (dt: number) => {
+      // 1. Curl
+      gl.useProgram(curlProg.program);
+      gl.uniform2f(curlProg.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
+      gl.uniform1i(curlProg.uniforms.uVelocity, velocity.read.attach(0));
+      blit(curl);
+
+      // 2. Vorticity confinement (calm, silky curls — slow & hypnotic like ink in still water)
+      gl.useProgram(vortProg.program);
+      gl.uniform2f(vortProg.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
+      gl.uniform1i(vortProg.uniforms.uVelocity, velocity.read.attach(0));
+      gl.uniform1i(vortProg.uniforms.uCurl, curl.attach(1));
+      gl.uniform1f(vortProg.uniforms.curl, 22.0);
+      gl.uniform1f(vortProg.uniforms.dt, dt);
+      blit(velocity.write);
+      velocity.swap();
+
+      // 3. Divergence
+      gl.useProgram(divProg.program);
+      gl.uniform2f(divProg.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
+      gl.uniform1i(divProg.uniforms.uVelocity, velocity.read.attach(0));
+      blit(divergence);
+
+      // 4. Clear pressure
+      gl.useProgram(clearProg.program);
+      gl.uniform1i(clearProg.uniforms.uTexture, pressure.read.attach(0));
+      gl.uniform1f(clearProg.uniforms.value, 0.8);
+      blit(pressure.write);
+      pressure.swap();
+
+      // 5. Pressure Jacobi iterations
+      gl.useProgram(pressProg.program);
+      gl.uniform2f(pressProg.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
+      gl.uniform1i(pressProg.uniforms.uDivergence, divergence.attach(0));
+      for (let i = 0; i < 20; i++) {
+        gl.uniform1i(pressProg.uniforms.uPressure, pressure.read.attach(1));
+        blit(pressure.write);
+        pressure.swap();
+      }
+
+      // 6. Gradient subtract
+      gl.useProgram(gradProg.program);
+      gl.uniform2f(gradProg.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
+      gl.uniform1i(gradProg.uniforms.uPressure, pressure.read.attach(0));
+      gl.uniform1i(gradProg.uniforms.uVelocity, velocity.read.attach(1));
+      blit(velocity.write);
+      velocity.swap();
+
+      // 7. Advect velocity (viscous water damping so currents glide slowly & smoothly)
+      gl.useProgram(advectProg.program);
+      gl.uniform2f(advectProg.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
+      gl.uniform1i(advectProg.uniforms.uVelocity, velocity.read.attach(0));
+      gl.uniform1i(advectProg.uniforms.uSource, velocity.read.attach(0));
+      gl.uniform1f(advectProg.uniforms.dt, dt);
+      gl.uniform1f(advectProg.uniforms.dissipation, 0.968);
+      blit(velocity.write);
+      velocity.swap();
+
+      // 8. Advect dye — rich, slow-fading ink suspended in water
+      gl.uniform2f(advectProg.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
+      gl.uniform1i(advectProg.uniforms.uVelocity, velocity.read.attach(0));
+      gl.uniform1i(advectProg.uniforms.uSource, dye.read.attach(1));
+      gl.uniform1f(advectProg.uniforms.dt, dt);
+      gl.uniform1f(advectProg.uniforms.dissipation, 0.9985);
+      blit(dye.write);
+      dye.swap();
+    };
+
+    // Pre-seed rich, bold marbled ink ribbons across the entire screen right from frame 1!
+    const prewarmMarbledInk = () => {
+      const strokes = [
+        { x0: 0.16, y0: 0.10, x1: 0.54, y1: 0.88, amt: 1.05, curve: 0.08 },
+        { x0: 0.82, y0: 0.82, x1: 0.34, y1: 0.14, amt: 0.95, curve: -0.09 },
+        { x0: 0.66, y0: 0.18, x1: 0.28, y1: 0.72, amt: 0.85, curve: 0.07 },
+      ];
+      for (const st of strokes) {
+        const steps = 8;
+        for (let i = 0; i < steps; i++) {
+          const t = i / (steps - 1);
+          const x = st.x0 + (st.x1 - st.x0) * t + Math.sin(t * Math.PI * 2) * st.curve;
+          const y = st.y0 + (st.y1 - st.y0) * t + Math.cos(t * Math.PI * 2) * st.curve * 0.7;
+          const vx = (st.x1 - st.x0) * 65 + Math.cos(t * 5.0) * 42;
+          const vy = (st.y1 - st.y0) * 65 - Math.sin(t * 5.0) * 42;
+          splat(x, y, vx, vy, st.amt * 0.55, 0.009, 0.0045);
+          stepFluid(0.016);
+        }
+      }
+      // Gently fold & curl those bold ribbons into marbled waves without blowing them off-screen
+      for (let i = 0; i < 18; i++) {
+        stepFluid(0.016);
+      }
+    };
+    prewarmMarbledInk();
 
     const ro = new ResizeObserver(resizeCanvas);
     if (canvas.parentElement) ro.observe(canvas.parentElement);
@@ -606,16 +708,18 @@ export function InkPoolCanvas({
         return;
       }
       if (pointer.active) {
-        const dx = (nx - pointer.x) * 4200;
-        const dy = (ny - pointer.y) * 4200;
+        const dx = (nx - pointer.x) * 950;
+        const dy = (ny - pointer.y) * 950;
         const speed = Math.hypot(dx, dy);
-        if (speed > 2) {
+        if (speed > 1.5) {
+          // Smooth, viscous mouse stir that bends & curls the live water waves
           splat(
             nx,
             ny,
-            Math.max(-900, Math.min(900, dx)),
-            Math.max(-900, Math.min(900, dy)),
-            Math.min(0.62, 0.14 + speed * 0.0005),
+            Math.max(-160, Math.min(160, dx)),
+            Math.max(-160, Math.min(160, dy)),
+            Math.min(0.42, 0.07 + speed * 0.0018),
+            0.0055,
             0.0022
           );
         }
@@ -634,16 +738,17 @@ export function InkPoolCanvas({
       const ny = 1.0 - (e.clientY - rect.top) / Math.max(1, rect.height);
       if (nx < 0 || nx > 1 || ny < 0 || ny > 1) return;
 
-      // Swirling ink burst on click (3 tangential jets)
-      for (let i = 0; i < 3; i++) {
-        const a = (Math.PI * 2 * i) / 3 + Math.random() * 0.8;
+      // Slow, silky ink drop burst on click
+      for (let i = 0; i < 4; i++) {
+        const a = (Math.PI * 2 * i) / 4 + Math.random() * 0.6;
         splat(
           nx + Math.cos(a) * 0.015,
           ny + Math.sin(a) * 0.015,
-          Math.cos(a + 0.9) * 380,
-          Math.sin(a + 0.9) * 380,
-          0.62,
-          0.0038
+          Math.cos(a + 1.0) * 95,
+          Math.sin(a + 1.0) * 95,
+          0.72,
+          0.0065,
+          0.0032
         );
       }
     };
@@ -654,80 +759,8 @@ export function InkPoolCanvas({
     let rafId = 0;
     let lastTime = performance.now();
     let elapsedTotal = 0;
-    let prevA = { x: 0.5, y: 0.5 };
-    let prevB = { x: 0.5, y: 0.5 };
-
-    const stepFluid = (dt: number) => {
-      // 1. Curl
-      gl.useProgram(curlProg.program);
-      gl.uniform2f(curlProg.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
-      gl.uniform1i(curlProg.uniforms.uVelocity, velocity.read.attach(0));
-      blit(curl);
-
-      // 2. Vorticity confinement (creates those gorgeous smoke curls & eddies!)
-      gl.useProgram(vortProg.program);
-      gl.uniform2f(vortProg.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
-      gl.uniform1i(vortProg.uniforms.uVelocity, velocity.read.attach(0));
-      gl.uniform1i(vortProg.uniforms.uCurl, curl.attach(1));
-      gl.uniform1f(vortProg.uniforms.curl, 40.0);
-      gl.uniform1f(vortProg.uniforms.dt, dt);
-      blit(velocity.write);
-      velocity.swap();
-
-      // 3. Divergence
-      gl.useProgram(divProg.program);
-      gl.uniform2f(divProg.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
-      gl.uniform1i(divProg.uniforms.uVelocity, velocity.read.attach(0));
-      blit(divergence);
-
-      // 4. Clear pressure
-      gl.useProgram(clearProg.program);
-      gl.uniform1i(clearProg.uniforms.uTexture, pressure.read.attach(0));
-      gl.uniform1f(clearProg.uniforms.value, 0.8);
-      blit(pressure.write);
-      pressure.swap();
-
-      // 5. Pressure Jacobi iterations
-      gl.useProgram(pressProg.program);
-      gl.uniform2f(pressProg.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
-      gl.uniform1i(pressProg.uniforms.uDivergence, divergence.attach(0));
-      for (let i = 0; i < 16; i++) {
-        gl.uniform1i(pressProg.uniforms.uPressure, pressure.read.attach(1));
-        blit(pressure.write);
-        pressure.swap();
-      }
-
-      // 6. Gradient subtract
-      gl.useProgram(gradProg.program);
-      gl.uniform2f(gradProg.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
-      gl.uniform1i(gradProg.uniforms.uPressure, pressure.read.attach(0));
-      gl.uniform1i(gradProg.uniforms.uVelocity, velocity.read.attach(1));
-      blit(velocity.write);
-      velocity.swap();
-
-      // 7. Advect velocity
-      gl.useProgram(advectProg.program);
-      gl.uniform2f(advectProg.uniforms.texelSize, velocity.texelSizeX, velocity.texelSizeY);
-      gl.uniform1i(advectProg.uniforms.uVelocity, velocity.read.attach(0));
-      gl.uniform1i(advectProg.uniforms.uSource, velocity.read.attach(0));
-      gl.uniform1f(advectProg.uniforms.dt, dt);
-      gl.uniform1f(advectProg.uniforms.dissipation, 0.991);
-      blit(velocity.write);
-      velocity.swap();
-
-      // 8. Advect dye (silky fading ink-in-water tendrils)
-      gl.uniform2f(advectProg.uniforms.texelSize, dye.texelSizeX, dye.texelSizeY);
-      gl.uniform1i(advectProg.uniforms.uVelocity, velocity.read.attach(0));
-      gl.uniform1i(advectProg.uniforms.uSource, dye.read.attach(1));
-      gl.uniform1f(advectProg.uniforms.dissipation, 0.992);
-      blit(dye.write);
-      dye.swap();
-    };
-
-    // Pre-warm 42 frames so the initial frame displays silky, stretched ink-in-water tendrils!
-    for (let i = 0; i < 42; i++) {
-      stepFluid(0.016);
-    }
+    let refillTimer = 0;
+    let refillIdx = 0;
 
     const render = (now: number) => {
       rafId = requestAnimationFrame(render);
@@ -738,28 +771,55 @@ export function InkPoolCanvas({
 
       if (motionRef.current) {
         elapsedTotal += dt;
-        // 2 continuous, always-flowing underwater ink currents (Lissajous paths)
-        // Mouse movement bends and redirects these live currents organically
-        const ax = 0.5 + 0.34 * Math.sin(elapsedTotal * 0.42 + 0.4);
-        const ay = 0.52 + 0.24 * Math.cos(elapsedTotal * 0.58);
-        const adx = (ax - prevA.x) * 1850;
-        const ady = (ay - prevA.y) * 1850;
-        prevA = { x: ax, y: ay };
-        splat(ax, ay, adx, ady, 0.036, 0.0022);
 
-        const bx = 0.5 + 0.30 * Math.cos(elapsedTotal * 0.31 + 2.1);
-        const by = 0.48 + 0.28 * Math.sin(elapsedTotal * 0.47 + 1.2);
-        const bdx = (bx - prevB.x) * 1650;
-        const bdy = (by - prevB.y) * 1650;
-        prevB = { x: bx, y: by };
-        splat(bx, by, bdx, bdy, 0.030, 0.0020);
+        // Slow, hypnotic, continuous underwater currents (gentle 8-14 force so ink drifts lazily!)
+        const cx1 = 0.5 + 0.34 * Math.sin(elapsedTotal * 0.22);
+        const cy1 = 0.5 + 0.32 * Math.cos(elapsedTotal * 0.17);
+        splatVelocity(
+          cx1,
+          cy1,
+          Math.cos(elapsedTotal * 0.28) * 11.0,
+          Math.sin(elapsedTotal * 0.24) * 11.0,
+          0.032
+        );
 
-        stepFluid(dt);
+        const cx2 = 0.5 + 0.34 * Math.cos(elapsedTotal * 0.19 + 2.2);
+        const cy2 = 0.5 + 0.30 * Math.sin(elapsedTotal * 0.23 + 1.3);
+        splatVelocity(
+          cx2,
+          cy2,
+          -Math.sin(elapsedTotal * 0.25) * 10.0,
+          Math.cos(elapsedTotal * 0.21) * 10.0,
+          0.032
+        );
+
+        // Gently replenish rich marbled ink every ~3.5s from soft sweeping angles so density stays vivid
+        refillTimer += dt;
+        if (refillTimer > 3.5) {
+          refillTimer = 0;
+          refillIdx++;
+          const rx = 0.20 + ((refillIdx * 0.29) % 0.60);
+          const ry = 0.20 + ((refillIdx * 0.41) % 0.60);
+          const ang = refillIdx * 2.15;
+          splat(
+            rx,
+            ry,
+            Math.cos(ang) * 58,
+            Math.sin(ang) * 58,
+            0.55,
+            0.0085,
+            0.0038
+          );
+        }
+
+        // Smooth, meditative time-step
+        stepFluid(dt * 0.72);
       }
 
-      // Final display pass
+      // Final marbled ink display pass
       gl.useProgram(dispProg.program);
       gl.uniform1i(dispProg.uniforms.uDye, dye.read.attach(0));
+      gl.uniform2f(dispProg.uniforms.uDyeTexel, dye.texelSizeX, dye.texelSizeY);
       gl.uniform1f(dispProg.uniforms.uDark, themeRef.current === "dark" ? 1.0 : 0.0);
       gl.uniform1f(dispProg.uniforms.uTime, now * 0.001);
       blit(null);
