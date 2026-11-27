@@ -23,18 +23,18 @@ export function ContactSection() {
   return (
     <footer
       id="contact"
-      className="relative flex min-h-svh w-full flex-col justify-between overflow-hidden border-t border-border bg-background px-5 py-8 sm:px-10 sm:py-10"
+      className="relative flex min-h-svh w-full flex-col justify-between overflow-x-clip border-t border-border bg-background px-5 pb-8 sm:px-10 sm:pb-10"
     >
       {/* Closing interactive ink pool */}
       <InkPoolCanvas id="inkFoot" />
 
-      {/* Top row */}
-      <div className="ink-blend relative z-20 flex items-start justify-between">
+      {/* Sticky Top Row (stays pinned while scrolling inside footer) */}
+      <div className="ink-blend sticky top-0 z-30 flex items-start justify-between pt-5 sm:pt-8">
         <BrandMark />
 
         <a
           href="#top"
-          className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.14em] uppercase"
+          className="mr-28 inline-flex items-center gap-2 pt-2 text-xs font-medium tracking-[0.14em] uppercase sm:mr-36"
         >
           <RollText text="BACK TO TOP" />
           <ArrowUpIcon className="size-3.5" aria-hidden="true" />

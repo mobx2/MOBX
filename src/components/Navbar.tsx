@@ -8,8 +8,7 @@ import { SITE_IDENTITY } from "@/data/portfolio";
 const NAV_LINKS = [
   { num: "01", label: "Work", href: "#work" },
   { num: "02", label: "About", href: "#about" },
-  { num: "03", label: "Skills", href: "#skills" },
-  { num: "04", label: "Contact", href: "#contact" },
+  { num: "03", label: "Contact", href: "#contact" },
 ] as const;
 
 export function RollText({ text }: { text: string }) {

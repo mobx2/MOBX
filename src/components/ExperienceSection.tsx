@@ -3,7 +3,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { DarkroomPortrait } from "@/components/DarkroomPortrait";
 import { useExperience } from "@/components/ExperienceProvider";
-import { EDUCATION } from "@/data/portfolio";
 
 const HELLO_PHRASES = [
   {
@@ -198,7 +197,7 @@ export function ExperienceSection() {
       {/* Centered Borderless Portrait Stage with Cycling Sliding Headline */}
       <div
         ref={stageRef}
-        className="relative mb-20 flex justify-center sm:mb-28"
+        className="relative flex justify-center"
       >
         <h3
           ref={helloRef}
@@ -225,27 +224,6 @@ export function ExperienceSection() {
         </h3>
 
         <DarkroomPortrait />
-      </div>
-
-      {/* Clean Minimal Education Row */}
-      <div className="mx-auto max-w-3xl border-t border-border pt-6">
-        <span className="block font-mono text-xs font-medium tracking-[0.18em] text-muted-foreground uppercase">
-          Education
-        </span>
-
-        <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2">
-          <div className="flex flex-col gap-1">
-            <h4 className="text-2xl font-normal tracking-tight text-foreground">
-              {EDUCATION.institution}
-            </h4>
-            <p className="text-[15px] text-secondary-foreground">
-              {EDUCATION.degree}
-            </p>
-          </div>
-          <span className="font-mono text-xs tracking-[0.08em] text-muted-foreground tabular-nums">
-            {EDUCATION.period}
-          </span>
-        </div>
       </div>
     </section>
   );
