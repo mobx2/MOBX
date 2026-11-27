@@ -98,10 +98,11 @@ const COVERS = [
     template: "pomu-mobile",
     bezelStyle: "dark-titanium",
     bgCss: `
-      radial-gradient(60% 60% at 50% 48%, rgba(152, 28, 52, 0.16) 0%, rgba(212, 168, 128, 0.12) 45%, transparent 78%),
-      linear-gradient(135deg, #f6eeea 0%, #ede0df 52%, #f4eae4 100%)
+      radial-gradient(52% 58% at 50% 50%, rgba(168, 32, 58, 0.42) 0%, rgba(110, 18, 36, 0.24) 44%, transparent 78%),
+      radial-gradient(48% 52% at 15% 20%, rgba(222, 174, 130, 0.16) 0%, transparent 65%),
+      linear-gradient(135deg, #21070d 0%, #3d0d19 48%, #1a050a 100%)
     `,
-    centerGlow: "rgba(128, 18, 38, 0.32)",
+    centerGlow: "rgba(232, 165, 118, 0.45)",
     phones: [
       {
         src: "public/صور الفخراني/screenshot-2026-11-27-193315.png",
@@ -525,13 +526,14 @@ function renderPomuMobileHtml(cfg) {
     ? "linear-gradient(145deg, #d7b77e 0%, #7d6238 28%, #262018 52%, #b59259 84%, #574223 100%)"
     : "linear-gradient(145deg, #3f424a 0%, #17191e 35%, #0c0d10 65%, #32353d 100%)";
 
-  // 5-phone diagonal fan positions matching the POMU reference screenshot (1920x1200)
+  // Identical horizontal spacing inside a single rotated flex row;
+  // only vertical offset (y) alternates up/down per phone like a Figma POMU grid!
   const slots = [
-    { left: 48, top: 615, z: 12 },
-    { left: 378, top: 320, z: 18 },
-    { left: 752, top: 242, z: 30, hero: true },
-    { left: 1126, top: -82, z: 22 },
-    { left: 1504, top: 134, z: 16 },
+    { y: 190, z: 12 },
+    { y: -35, z: 18 },
+    { y: 75, z: 30, hero: true },
+    { y: -150, z: 22 },
+    { y: 55, z: 16 },
   ];
 
   const phonesHtml = cfg.phones
@@ -540,7 +542,7 @@ function renderPomuMobileHtml(cfg) {
       const slot = slots[i];
       const uri = toDataUri(ph.src);
       return `
-        <div class="fan-phone ${slot.hero ? "is-hero" : ""}" style="left:${slot.left}px;top:${slot.top}px;z-index:${slot.z};">
+        <div class="fan-phone ${slot.hero ? "is-hero" : ""}" style="transform:translateY(${slot.y}px);z-index:${slot.z};">
           ${slot.hero ? `<div class="hero-halo"></div>` : ""}
           <div class="phone-body">
             <div class="phone-inner">
@@ -590,19 +592,30 @@ function renderPomuMobileHtml(cfg) {
     height: 1200px;
     background: ${cfg.bgCss};
     overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Single rotated flex track guarantees 100% identical spacing between every phone */
+  .fan-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 54px;
+    transform: rotate(-11deg);
   }
 
   .fan-phone {
-    position: absolute;
-    width: 342px;
-    height: 702px;
-    transform: rotate(-12deg);
-    transform-origin: center center;
+    position: relative;
+    flex-shrink: 0;
+    width: 306px;
+    height: 636px;
   }
 
   .fan-phone.is-hero {
-    width: 360px;
-    height: 738px;
+    width: 326px;
+    height: 678px;
   }
 
   .hero-halo {
@@ -743,7 +756,9 @@ function renderPomuMobileHtml(cfg) {
 </head>
 <body>
   <div class="stage">
-    ${phonesHtml}
+    <div class="fan-row">
+      ${phonesHtml}
+    </div>
   </div>
 </body>
 </html>`;
