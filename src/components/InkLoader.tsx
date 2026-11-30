@@ -190,8 +190,8 @@ export function InkLoader() {
         ref={nameRef}
         className="relative z-10 m-0 flex flex-col px-5 pt-5 text-[clamp(22px,2.3vw,32px)] leading-[1.1] font-normal tracking-[0.005em] uppercase transition-opacity duration-400 sm:px-10 sm:pt-8"
       >
-        <span>IBRAHEEM</span>
-        <span>SHAHEEN</span>
+        <span>MOBX</span>
+        <span>STUDIO</span>
       </p>
 
       {/* Center merging 7-drop gooey ink / champagne glitter mass */}

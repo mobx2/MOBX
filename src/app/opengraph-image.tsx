@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Ibraheem Shaheen (MOBX) | Full-Stack & Mobile Developer";
+export const alt = "MOBX Studio — We think. We design. We build.";
 export const size = {
   width: 1200,
   height: 630,
@@ -42,7 +42,7 @@ export default function Image() {
               color: "#CFA876",
             }}
           >
-            <span>MOBX</span>
+            <span>MOBX STUDIO</span>
           </div>
           <div style={{ fontSize: 20, color: "#999185" }}>mobx.site</div>
         </div>
@@ -62,7 +62,7 @@ export default function Image() {
               color: "#F3EFE6",
             }}
           >
-            Ibraheem Shaheen
+            MOBX Studio
           </div>
           <div
             style={{
@@ -70,7 +70,7 @@ export default function Image() {
               color: "#CFA876",
             }}
           >
-            Front-End Developer
+            We think. We design. We build. We ship. We scale.
           </div>
           <div
             style={{
@@ -80,8 +80,8 @@ export default function Image() {
               maxWidth: "880px",
             }}
           >
-            React, Next.js, and TypeScript. Multi-tenant SaaS platforms,
-            e-commerce storefronts, and custom admin dashboards.
+            Websites, mobile apps, digital products, and brand systems —
+            shaped by strategy, brought to life through design and technology.
           </div>
         </div>
 

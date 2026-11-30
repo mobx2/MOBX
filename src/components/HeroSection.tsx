@@ -8,8 +8,11 @@ import { Navbar, RollText } from "@/components/Navbar";
 import { SITE_IDENTITY } from "@/data/portfolio";
 
 const HERO_ROLES = [
-  { top: "FULL-STACK", bottom: "DEVELOPER" },
-  { top: "MOBILE", bottom: "DEVELOPER" },
+  { top: "WE THINK", bottom: "BEFORE WE BUILD" },
+  { top: "WE DESIGN", bottom: "FOR PEOPLE" },
+  { top: "WE BUILD", bottom: "WEBSITES + APPS" },
+  { top: "WE SHIP", bottom: "DIGITAL PRODUCTS" },
+  { top: "WE SCALE", bottom: "WITH YOUR BUSINESS" },
 ] as const;
 
 type TransitionStyle = "matrix" | "slot-up" | "side-sweep" | "tilt-wave";
@@ -126,7 +129,7 @@ function KineticLine({
   return (
     <div
       ref={containerRef}
-      className={`flex flex-nowrap items-baseline ${alignCls} text-[clamp(2.7rem,10.5vw,10rem)] leading-[0.88] font-normal tracking-[-0.025em] uppercase`}
+      className={`hero-kinetic-line flex flex-nowrap items-baseline ${alignCls} text-[clamp(1.8rem,9.1vw,9.5rem)] leading-[0.88] font-normal tracking-[-0.025em] uppercase`}
     >
       {chars.map((char, idx) => {
         const displayChar = char === " " ? "\u00A0" : char;
@@ -231,26 +234,46 @@ function KineticLine({
 }
 
 export function HeroSection() {
-  const { motionEnabled, theme } = useExperience();
+  const { motionEnabled } = useExperience();
+  const [systemReducedMotion, setSystemReducedMotion] = useState(false);
   const [roleIndex, setRoleIndex] = useState(0);
-  const [prevRoleIndex, setPrevRoleIndex] = useState(0);
   const [transitionKey, setTransitionKey] = useState(0);
+  const effectiveMotion = motionEnabled && !systemReducedMotion;
 
   useEffect(() => {
-    if (!motionEnabled) return;
-    const id = window.setInterval(() => {
-      setRoleIndex((prev) => {
-        setPrevRoleIndex(prev);
-        return (prev + 1) % HERO_ROLES.length;
-      });
-      setTransitionKey((k) => k + 1);
-    }, 3600);
-    return () => window.clearInterval(id);
-  }, [motionEnabled]);
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncPreference = () => setSystemReducedMotion(preference.matches);
+    syncPreference();
+    preference.addEventListener("change", syncPreference);
+    return () => preference.removeEventListener("change", syncPreference);
+  }, []);
 
-  const activeIndex = motionEnabled ? roleIndex : 0;
+  useEffect(() => {
+    if (!effectiveMotion) return;
+
+    let intervalId: number | undefined;
+    const syncInterval = () => {
+      if (intervalId !== undefined) window.clearInterval(intervalId);
+      intervalId = undefined;
+      if (document.hidden) return;
+
+      intervalId = window.setInterval(() => {
+        setRoleIndex((current) => (current + 1) % HERO_ROLES.length);
+        setTransitionKey((current) => current + 1);
+      }, 3600);
+    };
+
+    syncInterval();
+    document.addEventListener("visibilitychange", syncInterval);
+    return () => {
+      if (intervalId !== undefined) window.clearInterval(intervalId);
+      document.removeEventListener("visibilitychange", syncInterval);
+    };
+  }, [effectiveMotion]);
+
+  const activeIndex = effectiveMotion ? roleIndex : 0;
   const role = HERO_ROLES[activeIndex];
-  const prevRole = HERO_ROLES[prevRoleIndex];
+  const prevRole = HERO_ROLES[(roleIndex + HERO_ROLES.length - 1) % HERO_ROLES.length];
   const transitionStyle =
     TRANSITION_ORDER[(Math.max(0, transitionKey - 1)) % TRANSITION_ORDER.length];
 
@@ -267,11 +290,11 @@ export function HeroSection() {
 
       {/* Accessible semantic h1 */}
       <h1 className="sr-only">
-        {SITE_IDENTITY.name} ({SITE_IDENTITY.brand}), {SITE_IDENTITY.role} in{" "}
-        {SITE_IDENTITY.location}
+        {SITE_IDENTITY.brand} — we think before we build, design for people,
+        and create websites, mobile apps, digital products, and brand systems.
       </h1>
 
-      {/* Center Giant Staggered Multi-Choreography Kinetic Typography */}
+      {/* Kinetic studio message, alternating between matrix, slot, side, and wave transitions */}
       <div
         aria-hidden="true"
         className="ink-blend pointer-events-none relative z-10 my-auto flex w-full flex-col justify-center px-5 py-24 sm:px-10"
@@ -283,7 +306,7 @@ export function HeroSection() {
             transitionStyle={transitionStyle}
             transitionKey={transitionKey}
             align="left"
-            motionEnabled={motionEnabled}
+            motionEnabled={effectiveMotion}
           />
           <KineticLine
             text={role.bottom}
@@ -291,7 +314,7 @@ export function HeroSection() {
             transitionStyle={transitionStyle}
             transitionKey={transitionKey}
             align="right"
-            motionEnabled={motionEnabled}
+            motionEnabled={effectiveMotion}
           />
         </div>
       </div>
@@ -299,18 +322,14 @@ export function HeroSection() {
       {/* Bottom Architectural Metadata Bar */}
       <div className="ink-blend pointer-events-none relative z-20 flex flex-col gap-3 px-5 pb-6 sm:flex-row sm:items-end sm:justify-between sm:px-10 sm:pb-8">
         <div className="flex flex-col text-[11px] leading-[1.45] font-medium tracking-[0.12em] uppercase sm:text-xs">
-          <span>FULL-STACK &amp; REACT NATIVE DEVELOPER</span>
+          <span>WEBSITES · MOBILE APPS · DIGITAL PRODUCTS · BRAND SYSTEMS</span>
           <span className="opacity-75">
             {SITE_IDENTITY.location.toUpperCase()} · {SITE_IDENTITY.domain.toUpperCase()}
           </span>
         </div>
 
         <p className="text-left text-xs tracking-[0.02em] opacity-80 sm:text-center sm:text-[13px]">
-          {motionEnabled
-            ? theme === "dark"
-              ? "Move to stir the gold smoke. Click to swirl more."
-              : "Move to stir the ink smoke. Click to drop more."
-            : "Motion paused. Toggle Motion in the header to stir the ink."}
+          Strategy, design, and engineering in one studio.
         </p>
 
         <a

@@ -452,40 +452,40 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     stageBgDark:
       "linear-gradient(135deg, #210708 0%, #3a0d10 52%, #180506 100%)",
     leadStatement:
-      "A direct-to-consumer and wholesale food storefront connecting Egyptian households and merchants directly with factory-packed staples and nationwide delivery.",
+      "A food commerce platform serving both B2B and B2C buyers, making everyday products like rice and flour easy to discover and order online.",
     meta: {
       role: "MOBX Studio",
-      audience: "Households & Local Merchants",
-      scope: "Storefront, Catalog & Admin",
+      audience: "Individual & Business Buyers",
+      scope: "Food Storefront & Admin Dashboard",
       platforms: "Desktop & Mobile Web",
     },
     heroCaption:
-      "Factory-direct Arabic storefront across desktop and mobile",
+      "One Arabic storefront for individual shoppers and business buyers",
     heroMedia: {
       type: "image",
       src: "/covers/alorouba-foods.webp",
       alt: "Alorouba Foods desktop and mobile storefront",
       caption:
-        "Alorouba Foods flagship storefront paired with mobile category browsing",
+        "Alorouba Foods brings its everyday food catalog to customers online",
       frame: "studio",
     },
     problem: {
       eyebrow: "THE PROBLEM",
       paragraphs: [
-        "Alorouba Foods produces everyday essentials like rice, flour, pasta, and sugar, but customers had no direct online storefront to discover product lines, compare pack sizes, or place factory-direct orders.",
-        "The brand needed a warm, trustworthy digital flagship that felt immediately familiar to everyday shoppers while supporting fast bulk and retail ordering.",
+        "Alorouba Foods needed an online store that could serve two audiences: individuals shopping for their homes and businesses sourcing food products.",
+        "The catalog centers on everyday staples such as rice and flour, so the experience needed to make product discovery and online ordering clear for both types of buyers.",
       ],
     },
     quote: {
-      text: "Shoppers recognize our bags on the shelf right away. Our website needed to carry that exact same clarity and trust.",
-      attribution: "Brand alignment session with Alorouba Foods",
+      text: "One food catalog, designed for both individual shoppers and business buyers.",
+      attribution: "ALOROUBA FOODS · PROJECT FOCUS",
     },
     sections: [
       {
         eyebrow: "VISUAL CATEGORY FLOW",
         paragraphs: [
-          "We structured discovery around crisp, unmistakable product packaging so shoppers can jump directly into rice, flour, pasta, oil, or sugar without digging through text menus.",
-          "Promotional bundles and seasonal savings sit directly below categories to make family restocking effortless.",
+          "We organized the storefront around the food catalog, helping customers find products such as rice and flour without adding friction to the shopping journey.",
+          "The same store serves everyday household shopping and business purchasing, keeping the product experience in one place.",
         ],
         media: {
           type: "image",
@@ -495,7 +495,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
           ),
           alt: "Alorouba Foods interactive product categories shelf",
           caption:
-            "Packaging-first category shelf highlighting staple product lines and active offers",
+            "Alorouba Foods product categories arranged for straightforward browsing",
           frame: "browser",
           chromeTheme: "light",
           urlLabel: "aloroubafoods.com/categories",
@@ -504,7 +504,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
       {
         eyebrow: "FRICTIONLESS ORDERING",
         paragraphs: [
-          "Every product page balances clear pricing, pack weights, customer ratings, and dual ordering paths: standard cart checkout or instant one-tap WhatsApp ordering for buyers who prefer direct confirmation.",
+          "Product pages give shoppers a direct path from browsing the food catalog to placing an order, across desktop and mobile layouts.",
         ],
         media: {
           type: "image",
@@ -514,7 +514,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
           ),
           alt: "Alorouba Foods product detail page",
           caption:
-            "Focused product view with cart controls and direct WhatsApp ordering",
+            "Alorouba Foods product detail page",
           frame: "browser",
           chromeTheme: "light",
           urlLabel: "aloroubafoods.com/product",
@@ -524,12 +524,12 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     impact: {
       eyebrow: "THE IMPACT",
       paragraphs: [
-        "Alorouba Foods gained a fast, search-friendly online flagship backed by a dedicated operations dashboard for updating prices, promotions, blog stories, and incoming orders without touching code.",
+        "Alorouba Foods now has a dedicated online storefront for B2B and B2C food sales, supported by an admin dashboard for managing the commerce experience.",
       ],
       stats: [
-        { value: "Direct", label: "Factory-to-home & merchant ordering" },
-        { value: "2 Paths", label: "Online basket & instant WhatsApp checkout" },
-        { value: "Full CMS", label: "Self-managed catalog, offers & articles" },
+        { value: "B2B + B2C", label: "One store for business and individual buyers" },
+        { value: "Food", label: "Everyday products like rice and flour" },
+        { value: "Admin", label: "A dedicated dashboard for the storefront" },
       ],
     },
   },
@@ -543,39 +543,39 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     stageBgDark:
       "linear-gradient(135deg, #110f0a 0%, #1d180e 52%, #0b0a08 100%)",
     leadStatement:
-      "An official public portal and private case-management system enabling citizens to follow parliamentary work, book appointments, and submit formal requests directly.",
+      "The official website of MP Wael Elgendy brings news, citizen requests, and interview appointments together in one place.",
     meta: {
       role: "MOBX Studio",
       audience: "Constituents & Office Staff",
-      scope: "Public Portal & Private CMS",
-      platforms: "Desktop & Mobile Web",
+      scope: "News, Requests & Appointments",
+      platforms: "Official Website",
     },
     heroCaption:
-      "Official parliamentary portal designed for clarity and dignity across desktop and mobile",
+      "An official online destination for news and citizen services",
     heroMedia: {
       type: "image",
       src: "/covers/wael-elgendy.webp",
       alt: "Wael Elgendy official portal across desktop and mobile",
       caption:
-        "Executive dark-and-gold public portal with immediate citizen service shortcuts",
+      "The official Wael Elgendy website, bringing updates and citizen services together",
       frame: "studio",
     },
     problem: {
       eyebrow: "THE PROBLEM",
       paragraphs: [
-        "Citizen requests, appointment bookings, and community updates were scattered across social media comments and paper files, making it hard for residents to track progress or reach the office reliably.",
-        "The office needed an official, dignified home where citizens could submit structured requests securely while staff reviewed and exported cases privately.",
+        "News, citizen messages, and appointment requests could arrive through different channels, making it harder for people to know where to find updates or send a request.",
+        "The official website gives the public a clear place to follow news, submit requests, and arrange interview appointments.",
       ],
     },
     quote: {
-      text: "Every citizen request deserves a clear record, a real follow-up, and complete privacy for personal documents.",
-      attribution: "Media and constituent affairs team",
+      text: "News, requests, and interview appointments in one official place.",
+      attribution: "WAEL ELGENDY · OFFICIAL WEBSITE",
     },
     sections: [
       {
-        eyebrow: "PUBLIC RECORD & NEWS",
+        eyebrow: "NEWS & UPDATES",
         paragraphs: [
-          "Residents can browse verified parliamentary updates, health and infrastructure initiatives, and official milestones through a clean editorial feed managed directly by the media office.",
+          "The website provides an official channel for publishing news and updates, so constituents can follow new information from one reliable source.",
         ],
         media: {
           type: "image",
@@ -583,19 +583,18 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
             "النائب وائل الجندي - موقع خاص بالنائب فيه اخباره ومعلومات عنه وداش بورد احترافيه لكن مش هيتم عرضها حفظاً علي امان بيانات المواطنين",
             "Screenshot from 2026-06-12 07-53-33.png",
           ),
-          alt: "Wael Elgendy official news and initiatives hub",
-          caption:
-            "Verified news and community initiatives grid published from the private CMS",
+          alt: "Wael Elgendy official news and updates page",
+          caption: "News and updates published on the official website",
           frame: "browser",
           chromeTheme: "dark",
           urlLabel: "waelelgendy.com/news",
         },
       },
       {
-        eyebrow: "BIOGRAPHY & TRANSPARENCY",
+        eyebrow: "CITIZEN SERVICES",
         paragraphs: [
-          "A structured timeline introduces the representative's background, public service journey, and constituency focus while keeping appointment booking and formal request submission one click away on every page.",
-          "To protect citizen privacy, the internal staff dashboard is kept confidential and never exposed publicly.",
+          "Citizens can send requests and arrange interview appointments through the website instead of relying on scattered message channels.",
+          "The site brings these services alongside official updates, making it easier for visitors to find the right way to contact the office.",
         ],
         media: {
           type: "image",
@@ -603,9 +602,8 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
             "النائب وائل الجندي - موقع خاص بالنائب فيه اخباره ومعلومات عنه وداش بورد احترافيه لكن مش هيتم عرضها حفظاً علي امان بيانات المواطنين",
             "Screenshot from 2026-06-12 07-53-18.png",
           ),
-          alt: "Wael Elgendy biography and service timeline",
-          caption:
-            "Structured public biography and milestone timeline",
+          alt: "Wael Elgendy citizen service information",
+          caption: "Citizen service information on the official website",
           frame: "browser",
           chromeTheme: "dark",
           urlLabel: "waelelgendy.com/about",
@@ -615,12 +613,12 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     impact: {
       eyebrow: "THE IMPACT",
       paragraphs: [
-        "The portal turned informal inbox messages into organized, trackable citizen cases with instant printable PDF dossiers for official follow-ups, while giving the media team full publishing autonomy.",
+        "The official website gives constituents one central place to read updates, submit requests, and arrange interview appointments, reducing fragmentation across separate message channels.",
       ],
       stats: [
-        { value: "24/7", label: "Online appointment & request intake" },
-        { value: "1-Click", label: "Printable PDF case dossiers for staff" },
-        { value: "Private", label: "Protected citizen data & internal CMS" },
+        { value: "News", label: "Official updates in one place" },
+        { value: "Requests", label: "A direct citizen contact channel" },
+        { value: "Appointments", label: "Interview scheduling online" },
       ],
     },
   },
@@ -634,53 +632,54 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     stageBgDark:
       "linear-gradient(135deg, #071420 0%, #0d253a 52%, #06121b 100%)",
     leadStatement:
-      "An agricultural commerce platform, mobile app, and full operations ERP helping farmers source authentic crop supplies while management runs inventory, sales, and delivery fleets.",
+      "An agricultural commerce platform for B2B and B2C buyers, bringing plant-care and farming products together in one online store.",
     meta: {
       role: "MOBX Studio",
-      audience: "Farmers, Distributors & Fleet Ops",
-      scope: "Storefront, Mobile App & ERP",
-      platforms: "Web, iOS, Android & ERP",
+      audience: "Business & Individual Buyers",
+      scope: "Storefront, Admin & Mobile App",
+      platforms: "Web & Mobile",
     },
     heroCaption:
-      "Agricultural web storefront paired with the companion Riaza mobile app",
+      "An agricultural storefront designed for business and individual buyers",
     heroMedia: {
       type: "image",
       src: "/covers/riaza-egypt.webp",
       alt: "Riaza Egypt web storefront and mobile app",
       caption:
-        "Riaza Egypt storefront alongside the mobile ordering experience for farmers",
+        "Riaza Egypt's agricultural product storefront and mobile experience",
       frame: "studio",
     },
     problem: {
       eyebrow: "THE PROBLEM",
       paragraphs: [
-        "Farmers and agricultural dealers across governorates struggled to verify authentic fertilizers and crop protection products, locate authorized distributors, and place timely seasonal orders.",
-        "Internally, tracking warehouse inventory, multi-stop delivery representatives, and partial payment orders required juggling separate ledgers.",
+        "Riaza needed to serve both businesses and individual buyers looking for agricultural products through a single online destination.",
+        "The experience brings the product catalog and ordering journey together with an admin dashboard for managing the commerce operation.",
       ],
     },
     quote: {
-      text: "Farmers need to trust that every bottle is 100% genuine and arrives on time before the crop window closes.",
-      attribution: "Operations planning with Riaza Egypt",
+      text: "One agricultural store for business and individual buyers.",
+      attribution: "RIAZA EGYPT · PROJECT FOCUS",
     },
     sections: [
       {
-        eyebrow: "FARMER MOBILE APP",
+        eyebrow: "B2B & B2C AGRICULTURAL STORE",
         paragraphs: [
-          "We designed the companion mobile app so growers can browse specialized fertilizers, fungicides, and nutrients directly from the field, filter by category, ask an agricultural engineer over WhatsApp, and find the nearest authorized distributor.",
+          "The online catalog makes agricultural products available to both business customers and individual buyers through the same storefront.",
+          "Riaza uses a shared product price rather than King Tal's quantity-based wholesale and retail pricing tiers.",
         ],
         media: {
           type: "image",
           src: "/covers/riaza-egypt-mobile.webp",
-          alt: "Riaza Egypt mobile app screens showcase",
+          alt: "Riaza Egypt mobile storefront screens",
           caption:
-            "Field-ready mobile app covering home categories, specialized catalogs, product details, and customer accounts",
+            "Mobile shopping experience for browsing agricultural products",
           frame: "studio",
         },
       },
       {
-        eyebrow: "FULL OPERATIONS ERP",
+        eyebrow: "STORE MANAGEMENT",
         paragraphs: [
-          "Behind the storefront runs a comprehensive ERP workspace handling catalog management, warehouse stock alerts, POS billing, delivery representative tracking, and treasury reports from one unified console.",
+          "A dedicated admin dashboard supports the storefront and its product catalog, bringing online sales operations into one place.",
         ],
         media: {
           type: "image",
@@ -688,9 +687,8 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
             "شركة رياذا لأسمدة النباتات - موقع تجارة الكترونيه - داش بورد احترافيه جداً لإدارة الطلبات والمخزون والمنادي (يعني نقدر نقول erp)",
             "Screenshot from 2026-06-12 07-52-00.png",
           ),
-          alt: "Riaza Egypt ERP catalog and operations dashboard",
-          caption:
-            "Unified ERP workspace managing categories, stock levels, POS, and delivery fleets",
+          alt: "Riaza Egypt admin dashboard",
+          caption: "Admin tools supporting the Riaza online store",
           frame: "browser",
           chromeTheme: "dark",
           urlLabel: "erp.riazaegypt.com/catalog",
@@ -700,12 +698,12 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     impact: {
       eyebrow: "THE IMPACT",
       paragraphs: [
-        "Riaza Egypt bridged field buyers and back-office operations under one roof, giving farmers verified crop supplies across Egypt and giving leadership live command over stock, orders, and field reps.",
+        "Riaza Egypt brings agricultural products to both business and individual customers through one online store, supported by a dedicated admin dashboard and a mobile app in development.",
       ],
       stats: [
-        { value: "100%", label: "Verified original agricultural catalog" },
-        { value: "End-to-End", label: "Storefront, mobile app, POS & fleet ERP" },
-        { value: "Nationwide", label: "Distributor directory & governorate delivery" },
+        { value: "B2B + B2C", label: "Business and individual buyers" },
+        { value: "One Store", label: "Agricultural products in one catalog" },
+        { value: "Admin", label: "A dashboard for store operations" },
       ],
     },
   },

@@ -2,12 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { ArrowUpRightIcon } from "lucide-react";
+import { BrandGlyph } from "@/components/BrandGlyph";
 import { useExperience } from "@/components/ExperienceProvider";
 import { SITE_IDENTITY } from "@/data/portfolio";
 
 const NAV_LINKS = [
   { num: "01", label: "Work", href: "#work" },
-  { num: "02", label: "About", href: "#about" },
+  { num: "02", label: "Studio", href: "#about" },
   { num: "03", label: "Contact", href: "#contact" },
 ] as const;
 
@@ -22,66 +23,17 @@ export function RollText({ text }: { text: string }) {
 }
 
 export function BrandMark({ href = "#top" }: { href?: string } = {}) {
-  const { motionEnabled } = useExperience();
-  const [showMobx, setShowMobx] = useState(false);
-
-  useEffect(() => {
-    if (!motionEnabled) return;
-
-    let timer = 0;
-    let active = false;
-
-    const schedule = () => {
-      // Hold "IBRAHEEM SHAHEEN" for 4.2s, then morph to "MOBX" for 2.8s, and repeat
-      const delay = active ? 2800 : 4200;
-      timer = window.setTimeout(() => {
-        active = !active;
-        setShowMobx(active);
-        schedule();
-      }, delay);
-    };
-
-    schedule();
-    return () => window.clearTimeout(timer);
-  }, [motionEnabled]);
-
-  const isMobx = motionEnabled && showMobx;
-
   return (
     <a
       href={href}
-      aria-label="Ibraheem Shaheen (MOBX)"
-      className="pointer-events-auto relative grid grid-cols-1 grid-rows-1 items-center text-[clamp(22px,2.3vw,32px)] leading-[1.1] font-normal tracking-[0.005em] uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current focus-visible:ring-offset-4"
+      aria-label="MOBX Studio — home"
+      className="pointer-events-auto flex items-center gap-3 text-[clamp(20px,2.1vw,29px)] leading-[1.05] font-normal tracking-[0.005em] uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current focus-visible:ring-offset-4"
     >
-      {/* State 1: IBRAHEEM / SHAHEEN */}
-      <span
-        aria-hidden={isMobx}
-        className="col-start-1 row-start-1 flex flex-col transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[transform,opacity,filter]"
-        style={{
-          opacity: isMobx ? 0 : 1,
-          transform: isMobx
-            ? "translateY(-10px) scale(0.95)"
-            : "translateY(0) scale(1)",
-          filter: isMobx ? "blur(10px)" : "blur(0px)",
-        }}
-      >
-        <RollText text="IBRAHEEM" />
-        <RollText text="SHAHEEN" />
-      </span>
-
-      {/* State 2: MOBX */}
-      <span
-        aria-hidden={!isMobx}
-        className="col-start-1 row-start-1 flex items-center text-[1.42em] leading-none font-medium tracking-[0.06em] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[transform,opacity,filter]"
-        style={{
-          opacity: isMobx ? 1 : 0,
-          transform: isMobx
-            ? "translateY(0) scale(1)"
-            : "translateY(10px) scale(0.95)",
-          filter: isMobx ? "blur(0px)" : "blur(10px)",
-        }}
-      >
+      <BrandGlyph className="h-[1.2em] w-[1.2em] shrink-0" />
+      <span aria-hidden="true" className="text-[0.8em] font-light opacity-65">|</span>
+      <span className="flex flex-col">
         <RollText text="MOBX" />
+        <RollText text="STUDIO" />
       </span>
     </a>
   );
@@ -234,10 +186,14 @@ export function Navbar() {
           <a
             href="#top"
             onClick={() => setMenuOpen(false)}
-            className="flex flex-col text-[clamp(22px,2.3vw,32px)] leading-[1.1] font-normal tracking-[0.005em] text-foreground uppercase"
+            className="flex items-center gap-3 text-[clamp(20px,2.1vw,29px)] leading-[1.05] font-normal tracking-[0.005em] text-foreground uppercase"
           >
-            <span>IBRAHEEM</span>
-            <span>SHAHEEN</span>
+            <BrandGlyph className="h-[1.2em] w-[1.2em] shrink-0" />
+            <span aria-hidden="true" className="text-[0.8em] font-light opacity-65">|</span>
+            <span className="flex flex-col">
+              <span>MOBX</span>
+              <span>STUDIO</span>
+            </span>
           </a>
         </div>
 
@@ -307,14 +263,6 @@ export function Navbar() {
               className="hover:text-foreground"
             >
               GITHUB ↗
-            </a>
-            <a
-              href={SITE_IDENTITY.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-foreground"
-            >
-              LINKEDIN ↗
             </a>
             <a
               href={`mailto:${SITE_IDENTITY.email}`}

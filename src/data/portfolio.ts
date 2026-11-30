@@ -255,21 +255,11 @@ export const PROJECTS: readonly ProjectItem[] = [
     description:
       "MOBX Studio designed and built El Fakharany Pastry's complete digital ecosystem: a brand landing page, online store, digital menu, mobile app, full admin dashboard, and a dedicated POS for call-center order intake. The dashboard gives the team centralized control over the ecosystem's products, menus, orders, customers, store operations, marketing, and settings.",
     liveUrl: "http://elfakharanypastry.com/",
-    coverImage: getScreenshotUrl(
-      "صور الفخراني",
-      "screenshot-2026-11-27-193103.png",
-    ),
+    coverImage: "/covers/el-fakharany-pastry.webp",
     coverImages: [
-      getScreenshotUrl("صور الفخراني", "screenshot-2026-11-27-193103.png"),
-      getScreenshotUrl(
-        "صور الفخراني",
-        "Screenshot from 2026-11-27 19-32-17.png",
-      ),
-      getScreenshotUrl(
-        "صور الفخراني",
-        "WhatsApp Image 2026-11-27 at 7.35.41 PM.jpeg",
-      ),
-      getScreenshotUrl("صور الفخراني", "screenshot-2026-11-27-193722.png"),
+      "/covers/el-fakharany-pastry.webp",
+      "/covers/el-fakharany-mobile.webp",
+      "/covers/el-fakharany-dashboard.webp",
     ],
     screenshotFolder: "صور الفخراني",
     screenshots: [
@@ -304,21 +294,10 @@ export const PROJECTS: readonly ProjectItem[] = [
     ],
     description:
       "MOBX Studio designed and built King Tal as a B2B and B2C commerce platform. Every product can have its own quantity thresholds, moving buyers into wholesale and further-discounted price tiers as order quantities increase. The admin dashboard brings together the catalog, inventory, orders, customer accounts and balances, delivery operations, treasury, expenses, employee permissions, and system activity. King Tal surpassed 200,000 in sales in less than a month.",
-    coverImage: getScreenshotUrl(
-      "صور كينج تال",
-      "screenshot-2026-11-27-194113.png",
-    ),
+    coverImage: "/covers/king-tal.webp",
     coverImages: [
-      getScreenshotUrl("صور كينج تال", "screenshot-2026-11-27-194113.png"),
-      getScreenshotUrl("صور كينج تال", "screenshot-2026-11-27-194135.png"),
-      getScreenshotUrl(
-        "صور كينج تال",
-        "WhatsApp Image 2026-11-27 at 7.44.23 PM (1).jpeg",
-      ),
-      getScreenshotUrl(
-        "صور كينج تال",
-        "screenshot-2026-11-27-194159-financial-blur.png",
-      ),
+      "/covers/king-tal.webp",
+      "/covers/king-tal-mobile.webp",
     ],
     screenshotFolder: "صور كينج تال",
     screenshots: [
@@ -336,19 +315,19 @@ export const PROJECTS: readonly ProjectItem[] = [
   {
     id: "alorouba-foods",
     title: "Alorouba Foods",
-    subtitle: "E-Commerce & Admin",
-    roleLabel: "WHOLESALE & RETAIL FOOD STORE",
+    subtitle: "B2B & B2C Food Commerce",
+    roleLabel: "FOOD E-COMMERCE · B2B & B2C",
     blurb: {
       before:
-        "Households and local merchants shop staple food products directly from the factory ",
-      highlight: "for faster nationwide delivery",
+        "A single online store for individual shoppers and business buyers to discover everyday food staples ",
+      highlight: "from rice and flour to more",
       after: ".",
     },
     category: "Production & Client Platforms",
     badge: "Arabic RTL",
     stack: ["Next.js", "React", "Vite", "Tailwind CSS", "Cloudflare R2"],
     description:
-      "Developed an Arabic RTL wholesale and retail food storefront with Next.js App Router, JSON-LD SEO, blog system, and Cloudflare R2 media delivery, paired with a React and Vite admin dashboard for managing products, orders, and content.",
+      "Designed and built an Arabic RTL food e-commerce experience for both B2B and B2C customers, bringing everyday products such as rice and flour into one clear online catalog, supported by a dedicated admin dashboard.",
     coverImage: "/covers/alorouba-foods.webp",
     screenshotFolder: "صور العروبة فودز",
     screenshots: [
@@ -361,19 +340,19 @@ export const PROJECTS: readonly ProjectItem[] = [
   {
     id: "wael-elgendy",
     title: "Wael Elgendy",
-    subtitle: "Official MP Portal & CMS",
-    roleLabel: "PUBLIC CITIZEN PORTAL",
+    subtitle: "Official Website & Citizen Services",
+    roleLabel: "NEWS · CITIZEN REQUESTS · APPOINTMENTS",
     blurb: {
       before:
-        "Constituents follow parliamentary updates, book office appointments, and submit requests ",
-      highlight: "directly to their representative",
+        "A single official website brings together news, citizen requests, and interview appointments ",
+      highlight: "in one clear place",
       after: ".",
     },
     category: "Production & Client Platforms",
     badge: "Public Portal & CMS",
     stack: ["React", "TypeScript", "Vite", "Supabase", "shadcn/ui"],
     description:
-      "Delivered the official public portal and custom CMS admin dashboard for an Egyptian Member of Parliament, enabling live content publishing, citizen request management, and client-side PDF export.",
+      "Designed and built the official website for MP Wael Elgendy to publish news and updates, receive citizen requests, and organize interview appointments through one central channel instead of scattered messages.",
     liveUrl: "https://waelelgendy.com/",
     coverImage: "/covers/wael-elgendy.webp",
     screenshotFolder:
@@ -390,19 +369,19 @@ export const PROJECTS: readonly ProjectItem[] = [
   {
     id: "riaza-egypt",
     title: "Riaza Egypt",
-    subtitle: "Agricultural E-Commerce & Admin",
-    roleLabel: "AGRICULTURAL COMMERCE & ERP",
+    subtitle: "B2B & B2C Agricultural Commerce",
+    roleLabel: "AGRICULTURAL E-COMMERCE · B2B & B2C",
     blurb: {
       before:
-        "Farmers and distributors source fertilizers and crop supplies online, while management runs ",
-      highlight: "inventory, fleets, and sales",
+        "Farmers, businesses, and individual buyers can shop agricultural products online, with ",
+      highlight: "one clear route from catalog to order",
       after: ".",
     },
     category: "Production & Client Platforms",
     badge: "E-Commerce & ERP",
     stack: ["Next.js", "React", "Tailwind CSS", "Cloudflare R2"],
     description:
-      "Engineered an agricultural e-commerce platform and dynamic storefront (hero/featured sliders, product catalog, and authorized distributors directory) with Next.js App Router and Cloudflare R2 AVIF media delivery, paired with an admin dashboard and companion mobile app (in development).",
+      "Designed and built an agricultural e-commerce platform for both B2B and B2C buyers, with a product storefront, admin dashboard, and a companion mobile app in development. Unlike King Tal, Riaza does not use separate wholesale and retail quantity-based pricing tiers.",
     liveUrl: "https://reyaza.startagency.net/",
     coverImage: "/covers/riaza-egypt.webp",
     coverImages: [

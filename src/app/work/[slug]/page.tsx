@@ -18,15 +18,15 @@ export async function generateMetadata({
   const data = getCaseStudyBySlug(slug);
   if (!data) {
     return {
-      title: "Project Not Found | Ibraheem Shaheen (MOBX)",
+      title: "Project Not Found | MOBX Studio",
     };
   }
 
   return {
-    title: `${data.project.title} | Case Study | Ibraheem Shaheen (MOBX)`,
+    title: `${data.project.title} | Case Study | MOBX Studio`,
     description: data.study.leadStatement,
     openGraph: {
-      title: `${data.project.title} | Ibraheem Shaheen (MOBX)`,
+      title: `${data.project.title} | MOBX Studio`,
       description: data.study.leadStatement,
       images: data.project.coverImage ? [data.project.coverImage] : undefined,
     },

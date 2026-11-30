@@ -1,229 +1,37 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { DarkroomPortrait } from "@/components/DarkroomPortrait";
+import { BrandGlyph } from "@/components/BrandGlyph";
 import { useExperience } from "@/components/ExperienceProvider";
-
-const HELLO_PHRASES = [
-  {
-    line1: "HI, I'M",
-    line2: "IBRAHEEM.",
-    holdMs: 3600,
-    sizeClass: "text-[clamp(3.2rem,10.8vw,12.5rem)]",
-  },
-  {
-    line1: "YOU CAN",
-    line2: "CALL ME MOBX.",
-    holdMs: 3400,
-    sizeClass: "text-[clamp(2.35rem,8vw,9.4rem)]",
-  },
-] as const;
-
-function rnd(a: number, b: number): number {
-  return a + Math.random() * (b - a);
-}
-
-function splitChars(text: string) {
-  return text.split(" ").map((word, wi, arr) => (
-    <span key={`${word}-${wi}`} className="inline-block whitespace-nowrap">
-      {word.split("").map((ch, ci) => (
-        <span
-          key={ci}
-          className="ab-ch inline-block will-change-[transform,opacity,filter]"
-        >
-          {ch}
-        </span>
-      ))}
-      {wi < arr.length - 1 ? <span>&nbsp;</span> : null}
-    </span>
-  ));
-}
+import { StudioPlasmaCanvas } from "@/components/StudioPlasmaCanvas";
 
 export function ExperienceSection() {
-  const { motionEnabled } = useExperience();
-  const stageRef = useRef<HTMLDivElement>(null);
-  const helloRef = useRef<HTMLHeadingElement>(null);
-
-  const [phraseIdx, setPhraseIdx] = useState(0);
-  const [animKey, setAnimKey] = useState(0);
-  const [stageVisible, setStageVisible] = useState(false);
-
-  // Track visibility so the animation begins gracefully once the portrait enters view
-  useEffect(() => {
-    const stage = stageRef.current;
-    if (!stage) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        setStageVisible(Boolean(entries[0]?.isIntersecting));
-      },
-      { threshold: 0.15 }
-    );
-    io.observe(stage);
-    return () => io.disconnect();
-  }, []);
-
-  // Cycle between "HI, I'M / IBRAHEEM." and "YOU CAN / CALL ME MOBX." with ink-soak dissolve
-  useEffect(() => {
-    if (!motionEnabled || !stageVisible) return;
-
-    const helloEl = helloRef.current;
-    let holdTimer = 0;
-    let swapTimer = 0;
-    let current = phraseIdx;
-    let cancelled = false;
-
-    const triggerNext = () => {
-      holdTimer = window.setTimeout(() => {
-        if (cancelled) return;
-        if (helloEl) {
-          helloEl.querySelectorAll<HTMLElement>(".ab-ch").forEach((ch) => {
-            ch.getAnimations().forEach((a) => a.cancel());
-            ch.animate(
-              [
-                { filter: "blur(0px)", opacity: 1, transform: "none" },
-                {
-                  filter: "blur(18px)",
-                  opacity: 0,
-                  transform: `translateY(${rnd(-16, 16).toFixed(1)}px) scale(1.22)`,
-                },
-              ],
-              {
-                duration: 520,
-                delay: rnd(0, 160),
-                easing: "cubic-bezier(.4,0,.2,1)",
-                fill: "forwards",
-              }
-            );
-          });
-        }
-
-        swapTimer = window.setTimeout(() => {
-          if (cancelled) return;
-          current = (current + 1) % HELLO_PHRASES.length;
-          setPhraseIdx(current);
-          setAnimKey((k) => k + 1);
-          triggerNext();
-        }, 560);
-      }, HELLO_PHRASES[current].holdMs);
-    };
-
-    triggerNext();
-    return () => {
-      cancelled = true;
-      window.clearTimeout(holdTimer);
-      window.clearTimeout(swapTimer);
-      helloEl
-        ?.querySelectorAll<HTMLElement>(".ab-ch")
-        .forEach((ch) => ch.getAnimations().forEach((a) => a.cancel()));
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [motionEnabled, stageVisible]);
-
-  // Animate newly mounted phrase letters coalescing out of the ink
-  useLayoutEffect(() => {
-    if (animKey === 0 || !motionEnabled) return;
-    const helloEl = helloRef.current;
-    if (!helloEl) return;
-
-    helloEl.querySelectorAll<HTMLElement>(".ab-ch").forEach((ch) => {
-      ch.getAnimations().forEach((a) => a.cancel());
-      ch.animate(
-        [
-          { filter: "blur(18px)", opacity: 0, transform: "scale(1.22)" },
-          { filter: "blur(0px)", opacity: 1, transform: "none" },
-        ],
-        {
-          duration: 880,
-          delay: rnd(0, 280),
-          easing: "cubic-bezier(.2,.7,.2,1)",
-          fill: "backwards",
-        }
-      );
-    });
-  }, [animKey, motionEnabled]);
-
-  // Scroll-driven horizontal slide over the portrait
-  useEffect(() => {
-    const stage = stageRef.current;
-    const hello = helloRef.current;
-    if (!stage || !hello) return;
-
-    if (!motionEnabled) {
-      hello.style.setProperty("--s", "0");
-      return;
-    }
-
-    let rafId = 0;
-    const update = () => {
-      rafId = 0;
-      const r = stage.getBoundingClientRect();
-      const vh = window.innerHeight || 1;
-      const center = r.top + r.height * 0.5;
-      const norm = Math.max(-0.7, Math.min(0.7, (vh * 0.5 - center) / vh));
-      hello.style.setProperty("--s", norm.toFixed(4));
-    };
-
-    const schedule = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule, { passive: true });
-    return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-    };
-  }, [motionEnabled]);
-
-  const activePhrase = motionEnabled
-    ? HELLO_PHRASES[phraseIdx]
-    : HELLO_PHRASES[0];
+  const { motionEnabled, theme } = useExperience();
 
   return (
     <section
       id="about"
-      className="mx-auto max-w-[1440px] overflow-x-clip px-5 py-20 sm:px-10 md:py-28"
+      className="studio-section relative left-1/2 w-screen max-w-none -translate-x-1/2 overflow-hidden border-y border-border"
     >
-      {/* Section Eyebrow */}
-      <div className="mb-10 flex items-center gap-4 sm:mb-16">
+      <div className="absolute inset-x-0 top-[7.5%] z-10 mx-auto flex w-full max-w-[1440px] items-center gap-4 px-5 sm:px-10">
         <span className="h-px w-8 bg-foreground/60" aria-hidden="true" />
         <h2 className="font-mono text-xs font-medium tracking-[0.18em] text-foreground uppercase">
-          About
+          The studio
         </h2>
       </div>
 
-      {/* Centered Borderless Portrait Stage with Cycling Sliding Headline */}
-      <div
-        ref={stageRef}
-        className="relative flex justify-center"
-      >
-        <h3
-          ref={helloRef}
-          aria-label="Hi, I'm Ibraheem. You can call me MOBX."
-          className={`pointer-events-none absolute inset-0 z-20 m-0 leading-[0.86] font-normal tracking-[-0.02em] whitespace-nowrap text-white uppercase mix-blend-difference select-none ${activePhrase.sizeClass}`}
-          style={{ ["--s" as string]: "0" }}
-        >
-          <span
-            key={`l1-${phraseIdx}-${animKey}`}
-            aria-hidden="true"
-            className="absolute top-[10%] left-0 block will-change-transform"
-            style={{ transform: "translateX(calc(var(--s, 0) * -14vw))" }}
-          >
-            {splitChars(activePhrase.line1)}
-          </span>
-          <span
-            key={`l2-${phraseIdx}-${animKey}`}
-            aria-hidden="true"
-            className="absolute top-[52%] right-0 block will-change-transform"
-            style={{ transform: "translateX(calc(var(--s, 0) * 14vw))" }}
-          >
-            {splitChars(activePhrase.line2)}
-          </span>
-        </h3>
-
-        <DarkroomPortrait />
+      <div className="studio-plasma-stage relative isolate flex h-[min(92svh,56rem)] min-h-[24rem] w-full items-center overflow-hidden">
+        <StudioPlasmaCanvas theme={theme} motionEnabled={motionEnabled} />
+        <div className="studio-plasma-lockup relative z-10 ml-[clamp(2rem,10.2vw,12rem)] flex items-center gap-[clamp(0.5rem,1vw,0.9rem)] text-[#111111] dark:text-[#e8e8e8]">
+          <BrandGlyph className="h-[clamp(2.35rem,4.2vw,4rem)] w-[clamp(2.35rem,4.2vw,4rem)] shrink-0" />
+          <div className="flex items-baseline gap-2 whitespace-nowrap">
+            <span className="font-sans text-[clamp(1.8rem,3.5vw,3.4rem)] leading-none font-semibold tracking-[-0.04em]">
+              MOBX
+            </span>
+            <span className="font-serif text-[clamp(1.65rem,3.2vw,3.1rem)] leading-none font-normal tracking-[-0.04em] italic">
+              studio
+            </span>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -22,23 +22,23 @@ const geistMono = Geist_Mono({
 });
 
 const siteDescription =
-  "Ibraheem Shaheen (MOBX) | Full-Stack & Mobile Developer specializing in React, Next.js, React Native, and TypeScript to build fast, scalable web applications, mobile apps, multi-tenant SaaS platforms, ecommerce storefronts, and custom admin dashboards.";
+  "MOBX Studio thinks, designs, builds, ships, and scales digital experiences for ambitious teams. We create websites, mobile applications, digital products, and brand systems from strategy through launch.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://mobx.site"),
-  title: "Ibraheem Shaheen (MOBX) | Full-Stack & Mobile Developer",
+  title: "MOBX Studio — We Think. We Design. We Build.",
   description: siteDescription,
   openGraph: {
-    title: "Ibraheem Shaheen (MOBX) | Full-Stack & Mobile Developer",
+    title: "MOBX Studio — We Think. We Design. We Build.",
     description: siteDescription,
     url: "https://mobx.site",
-    siteName: "MOBX",
+    siteName: "MOBX Studio",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ibraheem Shaheen (MOBX) | Full-Stack & Mobile Developer",
+    title: "MOBX Studio — We Think. We Design. We Build.",
     description: siteDescription,
   },
 };

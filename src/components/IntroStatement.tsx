@@ -4,7 +4,14 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useExperience } from "@/components/ExperienceProvider";
 
 const INTRO_STATEMENT =
-  "I build fast web and mobile products with React, Next.js, React Native, and TypeScript, and I use AI tools to ship faster without letting the quality slip. Right now I’m building scalable SaaS, e-commerce, and mobile apps end to end.";
+  "We think beyond the brief, design with purpose, build with care, ship with confidence, and scale alongside ambitious teams. From the first idea to the finished experience, we create digital products that move businesses forward.";
+
+const SERVICE_TAGS = [
+  "Websites",
+  "Mobile Apps",
+  "Digital Products",
+  "Brand Systems",
+] as const;
 
 export function IntroStatement() {
   const { motionEnabled } = useExperience();
@@ -78,6 +85,23 @@ export function IntroStatement() {
             );
           })}
         </p>
+
+        <ul className="mt-10 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 sm:mt-12 sm:gap-x-5">
+          {SERVICE_TAGS.map((service, index) => (
+            <li
+              key={service}
+              className="flex items-center gap-3 font-mono text-[10px] tracking-[0.18em] text-muted-foreground uppercase sm:gap-5 sm:text-[11px]"
+            >
+              {index > 0 ? (
+                <span
+                  aria-hidden="true"
+                  className="size-1 rounded-full bg-foreground/40"
+                />
+              ) : null}
+              {service}
+            </li>
+          ))}
+        </ul>
 
         {/* Subtle ink-line progress bar */}
         <div

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <title>MOBX Studio</title>
+  <rect x="4" y="4" width="112" height="112" rx="26" fill="#121212" />
+  <g transform="translate(60 60) scale(0.76) translate(-60 -60)" fill="#ECEBE7">
+    <path d="M25 14H36.5L56.25 45.1L50.5 54.1L34.5 29V75H25V14Z" />
+    <path d="M83.5 14H95V75H85.5V29L36.5 106H25L83.5 14Z" />
+    <path d="M69.5 65.9L95 106H83.5L63.75 74.9L69.5 65.9Z" />
+  </g>
+</svg>

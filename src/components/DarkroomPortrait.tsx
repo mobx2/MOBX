@@ -859,7 +859,7 @@ export function DarkroomPortrait() {
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={fallbackUrl}
-            alt="Portrait of Ibraheem Shaheen (MOBX)"
+            alt="Portrait of the MOBX Studio founder"
             draggable={false}
             className="absolute inset-0 size-full object-cover grayscale contrast-110"
           />
@@ -867,7 +867,7 @@ export function DarkroomPortrait() {
 
         <canvas
           ref={canvasRef}
-          aria-label="Interactive developing portrait of Ibraheem Shaheen"
+          aria-label="Interactive developing portrait of the MOBX Studio founder"
           data-testid="darkroom-portrait-canvas"
           className="absolute inset-0 block size-full"
           style={{ opacity: glActive ? 1 : 0 }}

@@ -41,14 +41,14 @@ export function ContactSection() {
         </a>
       </div>
 
-      {/* Giant LET'S CONNECT! + Email / LinkedIn / GitHub */}
+      {/* Studio enquiries and company contact details */}
       <div className="mx-auto my-auto flex w-full max-w-[1440px] flex-col gap-12 py-12 pb-20 sm:pb-16">
         <h2 className="ink-blend pointer-events-none relative z-10 flex flex-col gap-1">
           <span className="block text-left text-[clamp(3.2rem,11.6vw,10.5rem)] leading-[0.88] font-light tracking-[-0.035em] uppercase">
-            LET&apos;S
+            LET&apos;S BUILD
           </span>
           <span className="block text-right text-[clamp(3.2rem,11.6vw,10.5rem)] leading-[0.88] font-light tracking-[-0.035em] uppercase">
-            CONNECT!
+            WHAT&apos;S NEXT.
           </span>
         </h2>
 
@@ -83,32 +83,6 @@ export function ContactSection() {
             </button>
           </div>
 
-          {/* LinkedIn Row */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-foreground/15 py-4">
-            <div className="flex min-w-0 items-baseline gap-6">
-              <span className="w-20 shrink-0 font-mono text-[11px] tracking-[0.16em] text-muted-foreground uppercase">
-                LinkedIn
-              </span>
-              <a
-                href={SITE_IDENTITY.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="truncate text-sm font-normal text-foreground transition-opacity hover:opacity-75 sm:text-[15px]"
-              >
-                linkedin.com/in/ibraheemshaheen
-              </a>
-            </div>
-            <a
-              href={SITE_IDENTITY.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-8 min-w-[78px] items-center justify-center gap-1 rounded-full border border-foreground/30 px-4 font-mono text-[11px] tracking-[0.14em] text-foreground uppercase transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
-            >
-              <RollText text="Open" />
-              <ArrowUpRightIcon className="size-3" aria-hidden="true" />
-            </a>
-          </div>
-
           {/* GitHub Row */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-foreground/15 py-4">
             <div className="flex min-w-0 items-baseline gap-6">
@@ -141,7 +115,7 @@ export function ContactSection() {
       <div className="ink-blend relative z-20 flex flex-col gap-2 pt-6 text-[11px] tracking-[0.12em] uppercase sm:flex-row sm:items-center sm:justify-between">
         <span>{SITE_IDENTITY.location}</span>
         <span className="normal-case tracking-normal opacity-80">
-          One more stir before you go?
+          A digital studio for ambitious teams.
         </span>
         <span>© 2026 {SITE_IDENTITY.brand}</span>
       </div>
