@@ -220,42 +220,6 @@ export function CaseStudyView({
           </p>
         </div>
 
-        {/* 4-Column Metadata Strip */}
-        <dl className="mt-12 grid grid-cols-2 gap-6 border-y border-border py-6 sm:grid-cols-4 sm:gap-8">
-          <div className="flex flex-col gap-1.5">
-            <dt className="font-mono text-[10px] tracking-[0.18em] text-muted-foreground uppercase">
-              Role
-            </dt>
-            <dd className="text-[13px] leading-snug text-foreground">
-              {study.meta.role}
-            </dd>
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <dt className="font-mono text-[10px] tracking-[0.18em] text-muted-foreground uppercase">
-              Audience
-            </dt>
-            <dd className="text-[13px] leading-snug text-foreground">
-              {study.meta.audience}
-            </dd>
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <dt className="font-mono text-[10px] tracking-[0.18em] text-muted-foreground uppercase">
-              Scope
-            </dt>
-            <dd className="text-[13px] leading-snug text-foreground">
-              {study.meta.scope}
-            </dd>
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <dt className="font-mono text-[10px] tracking-[0.18em] text-muted-foreground uppercase">
-              Platforms
-            </dt>
-            <dd className="text-[13px] leading-snug text-foreground">
-              {study.meta.platforms}
-            </dd>
-          </div>
-        </dl>
-
         {/* Hero Caption Row + Optional Live Link */}
         <div className="mt-5 mb-4 flex flex-wrap items-center justify-between gap-3">
           <p className="font-mono text-[11px] tracking-[0.04em] text-muted-foreground">

@@ -69,40 +69,40 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     stageBgDark:
       "linear-gradient(135deg, #17140f 0%, #241c11 52%, #12100d 100%)",
     leadStatement:
-      "A restaurant ordering platform that lets cafes and eateries launch digital menus and accept direct orders without paying aggregator commissions.",
+      "A self-serve menu and ordering platform for restaurants and local shops: publish a digital menu as soon as you sign up, keep every item up to date, and follow how customers discover it.",
     meta: {
-      role: "Founder & Product Engineer",
-      audience: "Restaurants & Cafes",
-      scope: "Product, Storefronts & Admin",
+      role: "MOBX Studio",
+      audience: "Restaurants & Local Shops",
+      scope: "Digital Menus, Orders & Analytics",
       platforms: "Web SaaS & Mobile Web",
     },
     heroCaption:
-      "Multi-tenant restaurant control center paired with live customer ordering menus",
+      "A live digital menu, simple item management, and channel-level menu insights",
     heroMedia: {
       type: "image",
       src: "/covers/menumasry.webp",
       alt: "MenuMasry owner dashboard and live restaurant mobile menus",
       caption:
-        "Owner dashboard alongside live branded customer menus built on MenuMasry",
+        "MenuMasry brings menu publishing, customer ordering, and discovery insights together",
       frame: "studio",
     },
     problem: {
       eyebrow: "THE PROBLEM",
       paragraphs: [
-        "Most local restaurants and cafes rely on printed menus that go outdated every time prices shift, or third-party delivery apps that take up to 25% of every order while owning the customer relationship.",
-        "Smaller venues wanted their own fast, branded digital menu and direct ordering flow, without hiring an agency or managing technical hosting.",
+        "Restaurants and shops can spend thousands printing menus, then face the same cost and hassle whenever prices or items change. Building a custom system or paying for an expensive platform can put a digital menu out of reach.",
+        "Orders through delivery apps can also carry commissions of up to 30%. Businesses need a simpler way to publish their own menu, take orders, and understand which channels are bringing customers in.",
       ],
     },
     quote: {
-      text: "We lose a huge slice of every order to delivery apps, yet printing new menus every month is just as frustrating.",
-      attribution: "Restaurant owner interview during product discovery",
+      text: "One menu that stays current, with a clearer view of where customers find it.",
+      attribution: "MENUMASRY PRODUCT PRINCIPLE",
     },
     sections: [
       {
         eyebrow: "THE APPROACH",
         paragraphs: [
-          "We designed MenuMasry around one core promise: a restaurant owner should be able to sign up, upload their items, and share a live ordering link or QR code in minutes.",
-          "Instead of overwhelming owners with enterprise clutter, every route was separated cleanly into a public marketing portal, instant guest storefronts, a daily owner workspace, and a central platform console.",
+          "We made the first step direct: once a business creates an account, its menu can be published immediately. Owners can add and manage an unlimited number of items, then share the live menu with customers.",
+          "The platform brings menu management, order reception, and channel tracking into one place, giving restaurants and local shops a practical path to digital ordering without the cost of a custom build.",
         ],
         media: {
           type: "image",
@@ -112,7 +112,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
           ),
           alt: "MenuMasry marketing storefront explaining commission-free ordering",
           caption:
-            "Public onboarding experience introducing QR menus and direct ordering",
+            "The public site introduces MenuMasry's fast setup and digital menu service",
           frame: "browser",
           chromeTheme: "dark",
           urlLabel: "menumasry.com",
@@ -121,8 +121,8 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
       {
         eyebrow: "GUEST ORDERING",
         paragraphs: [
-          "Diners scanning a table QR code or opening a social link land directly on a fast, mobile-first menu tailored to that restaurant's identity, with instant WhatsApp, call, or direct basket checkout.",
-          "Categories, best-sellers, and add-ons load smoothly even on crowded mobile networks so guests can place an order in seconds.",
+          "Customers open the business's live menu from a QR code or a shared link, browse the available items, and place orders through the business's ordering flow.",
+          "A single current menu replaces repeated print runs and makes price or item updates available to customers without waiting for new copies to be made.",
         ],
         media: {
           type: "image",
@@ -132,15 +132,15 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
           ),
           alt: "MenuMasry mobile customer storefront",
           caption:
-            "Guest mobile ordering experience with instant category filters and direct checkout",
+            "Customers can browse the latest menu from a QR code or shared link",
           frame: "phone",
         },
       },
       {
         eyebrow: "OWNER WORKSPACE",
         paragraphs: [
-          "Behind every storefront sits a calm, focused dashboard where restaurant owners track daily revenue, menu visits, order volume, and peak hours at a glance.",
-          "Updating a price, pausing a sold-out dish, or adding a seasonal offer reflects on the live menu immediately.",
+          "Owners manage their menu items and receive orders from the same workspace, keeping day-to-day updates straightforward as prices and availability change.",
+          "MenuMasry also tracks visits by discovery channel, including QR codes placed on food packaging, cards, and tables, as well as links opened from Facebook, TikTok, and other social platforms. This helps owners see which channels deserve more attention.",
         ],
         media: {
           type: "image",
@@ -150,7 +150,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
           ),
           alt: "MenuMasry restaurant owner analytics dashboard",
           caption:
-            "Real-time owner dashboard monitoring menu visits, orders, and subscription status",
+            "Menu visits and QR or social link sources help owners understand customer discovery",
           frame: "browser",
           chromeTheme: "dark",
           urlLabel: "app.menumasry.com/dashboard",
@@ -160,13 +160,13 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     impact: {
       eyebrow: "THE IMPACT",
       paragraphs: [
-        "MenuMasry turned what used to be a custom weeks-long project into a repeatable self-serve platform. Venues keep 100% of their direct order margin while managing every branch from one place.",
-        "Every storefront inherits fast performance, Arabic-first usability, and live analytics out of the box.",
+        "MenuMasry gives restaurants and local shops a quicker, more affordable way to put a menu online and keep it current, without commissioning a custom build or repeatedly paying to print new menus.",
+        "With ordering and channel insights in one system, businesses can reduce their reliance on delivery apps and focus on the QR placements and social links that bring customers to their menu.",
       ],
       stats: [
-        { value: "0%", label: "Commission on direct orders" },
-        { value: "5 min", label: "From signup to live QR menu" },
-        { value: "4 in 1", label: "Marketing, storefronts, owner & admin portals" },
+        { value: "Instant", label: "Menu publication after signup" },
+        { value: "Unlimited", label: "Menu items managed by the business" },
+        { value: "QR + Social", label: "Customer discovery channels tracked" },
       ],
     },
   },
@@ -180,76 +180,131 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     stageBgDark:
       "linear-gradient(135deg, #20090e 0%, #361019 52%, #18060a 100%)",
     leadStatement:
-      "A complete ordering and branch management ecosystem connecting web storefronts, mobile apps, call-center staff, and live operations for a high-volume pastry brand.",
+      "A complete digital ecosystem for El Fakharany Pastry, bringing the brand site, online store, menu, mobile app, admin dashboard, and call-center POS together.",
     meta: {
-      role: "Lead Product & Mobile Engineer",
-      audience: "Diners, Cashiers & Management",
-      scope: "Web, Mobile App & Operations",
-      platforms: "Web, iOS, Android & Admin",
+      role: "MOBX Studio",
+      audience: "Customers, Call-Center Team & Management",
+      scope: "Customer Experience & Business Operations",
+      platforms: "Web, Mobile App, Admin & POS",
     },
     heroCaption:
-      "Unified storefront and mobile ordering built around the El Fakharany brand",
+      "One connected system for customer ordering and day-to-day operations",
     heroMedia: {
       type: "image",
-      src: "/covers/el-fakharany-pastry.webp",
-      alt: "El Fakharany Pastry web storefront and mobile app",
+      src: getScreenshotUrl(
+        "صور الفخراني",
+        "screenshot-2026-11-27-193722.png",
+      ),
+      alt: "El Fakharany Pastry integrated admin dashboard overview",
       caption:
-        "Customer web storefront paired with mobile ordering screens",
-      frame: "studio",
+        "The current dashboard at the center of El Fakharany's digital ecosystem",
+      frame: "browser",
+      chromeTheme: "dark",
+      urlLabel: "admin.elfakharanypastry.com",
     },
     problem: {
       eyebrow: "THE PROBLEM",
       paragraphs: [
-        "El Fakharany Pastry handles heavy daily traffic across dine-in, takeaway, delivery, and phone orders, especially during weekends and holidays. Managing orders across disconnected channels created bottlenecks between customers, call-center agents, and kitchen teams.",
-        "Management needed one reliable ecosystem where customers could browse rich pastry and restaurant menus effortlessly while staff tracked every incoming order in real time.",
+        "El Fakharany Pastry needed more than a single ordering app. The brand needed a joined-up digital experience for customers alongside the tools its team uses to manage the business and receive orders.",
+        "The goal was to bring the landing page, online store, menu, mobile app, administration, and call-center ordering into one coherent ecosystem.",
       ],
     },
     quote: {
-      text: "During rush hours, every second counts. We needed customers, call-center agents, and management looking at the exact same live numbers.",
-      attribution: "Operations review with El Fakharany branch leadership",
+      text: "One connected experience for customers, with one control room for the team.",
+      attribution: "EL FAKHARANY DIGITAL ECOSYSTEM",
     },
     sections: [
       {
-        eyebrow: "MOBILE EXPERIENCE",
+        eyebrow: "BRAND LANDING PAGE",
         paragraphs: [
-          "We built a dedicated Arabic-first mobile app allowing regular customers to switch seamlessly between the pastry and restaurant menus, customize meals, verify their accounts via instant WhatsApp or SMS codes, and track order progress.",
-          "Reordering favorite boxes, saving delivery addresses, and claiming seasonal offers happen in just a few taps.",
+          "MOBX Studio designed and built the brand's landing page to introduce El Fakharany online and lead customers into its ordering experience.",
+          "The site brings the pastry and restaurant offer together under one recognizable identity, with clear paths into the available menus and products.",
         ],
         media: {
           type: "image",
-          src: "/covers/el-fakharany-mobile.webp",
-          alt: "El Fakharany Pastry mobile app screens showcase",
-          caption:
-            "End-to-end mobile ordering flow from menu discovery to checkout and loyalty",
-          frame: "studio",
+          src: getScreenshotUrl(
+            "صور الفخراني",
+            "screenshot-2026-11-27-193103.png",
+          ),
+          alt: "El Fakharany Pastry landing page introducing the brand and its products",
+          caption: "The brand's landing page and route into online ordering",
+          frame: "browser",
+          chromeTheme: "light",
+          urlLabel: "elfakharanypastry.com",
         },
       },
       {
-        eyebrow: "LIVE OPERATIONS",
+        eyebrow: "WEB STORE & DIGITAL MENU",
         paragraphs: [
-          "To power the business behind the scenes, we built a dedicated operations dashboard covering live order dispatch, call-center order entry, menu availability, customer reviews, peak-hour demand, and repeat-customer retention.",
-          "Sensitive business figures shown below are lightly blurred to respect client privacy while highlighting the full analytical clarity of the workspace.",
+          "The online store and digital menu let customers browse the pastry and restaurant offerings from the same branded experience.",
+          "The menu is organized around product categories and visual product cards, making it easy to explore what El Fakharany offers and continue to an order.",
         ],
         media: {
           type: "image",
-          src: "/covers/el-fakharany-dashboard.webp",
-          alt: "El Fakharany Pastry operations and retention analytics dashboard",
-          caption:
-            "Executive analytics covering order efficiency, peak-hour load, and customer retention",
-          frame: "studio",
+          src: getScreenshotUrl(
+            "صور الفخراني",
+            "Screenshot from 2026-11-27 19-32-17.png",
+          ),
+          alt: "El Fakharany Pastry online menu with pastry and restaurant categories",
+          caption: "The online menu brings product categories and ordering together",
+          frame: "browser",
+          chromeTheme: "light",
         },
+      },
+      {
+        eyebrow: "MOBILE APP",
+        paragraphs: [
+          "A companion mobile app extends the El Fakharany ordering experience to customers on the go, as part of the same broader digital ecosystem.",
+        ],
+        media: {
+          type: "image",
+          src: getScreenshotUrl(
+            "صور الفخراني",
+            "WhatsApp Image 2026-11-27 at 7.35.41 PM.jpeg",
+          ),
+          alt: "El Fakharany Pastry mobile app screens",
+          caption: "Mobile ordering is connected to the wider El Fakharany system",
+          frame: "phone",
+        },
+      },
+      {
+        eyebrow: "CENTRAL ADMIN DASHBOARD",
+        paragraphs: [
+          "A full administration dashboard gives the team control over the ecosystem. It brings together sales and order overviews, menu and product management, customers and reviews, store operations, marketing, and system settings.",
+          "The central overview gives the team a quick read on business performance, while the dashboard navigation opens the tools for managing each part of the operation.",
+        ],
+        media: {
+          type: "image",
+          src: getScreenshotUrl(
+            "صور الفخراني",
+            "screenshot-2026-11-27-193830.png",
+          ),
+          alt: "El Fakharany Pastry central dashboard with sales and operations navigation",
+          caption:
+            "A single dashboard for monitoring and managing the wider business system",
+          frame: "browser",
+          chromeTheme: "dark",
+          urlLabel: "admin.elfakharanypastry.com",
+        },
+      },
+      {
+        eyebrow: "CALL-CENTER POS",
+        paragraphs: [
+          "For orders placed by phone, the call-center team uses a dedicated POS to receive orders. This gives phone ordering a purpose-built place within the same ecosystem as the public website, menu, mobile app, and admin dashboard.",
+          "Together, these tools cover both sides of the service: how customers discover and order from El Fakharany, and how the team manages the business behind it.",
+        ],
       },
     ],
     impact: {
       eyebrow: "THE IMPACT",
       paragraphs: [
-        "Unifying web ordering, mobile apps, and call-center dispatch eliminated manual handoffs and gave leadership clear visibility into peak hours, order completion rates, and repeat buyers.",
-        "The platform now serves thousands of active customers every month across web and mobile.",
+        "MOBX Studio delivered a complete system rather than a standalone app: the customer-facing web and mobile experience, a full admin dashboard, and a dedicated call-center POS.",
+        "El Fakharany's team can manage the ecosystem from one central dashboard while customers reach the brand through the channel that suits them.",
       ],
       stats: [
-        { value: "3 Channels", label: "Web, mobile app & call center unified" },
-        { value: "97%+", label: "Order completion reliability" },
-        { value: "Live Sync", label: "Instant updates across menu & branches" },
+        { value: "4", label: "Customer touchpoints: landing page, store, menu & app" },
+        { value: "1", label: "Full admin dashboard for the ecosystem" },
+        { value: "POS", label: "Dedicated call-center order intake" },
       ],
     },
   },
@@ -263,40 +318,45 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     stageBgDark:
       "linear-gradient(135deg, #091224 0%, #112244 52%, #070d1b 100%)",
     leadStatement:
-      "A unified B2B and retail commerce platform helping aluminum and UPVC workshops order supplies at live tiered pricing while management tracks stock and sales in real time.",
+      "A B2B and B2C commerce platform where every product has its own quantity-based pricing tiers, giving each buyer the right price as their order grows.",
     meta: {
-      role: "Lead Full-Stack & Mobile Engineer",
-      audience: "Workshops, Contractors & Retailers",
-      scope: "Storefront, Mobile App & Admin",
-      platforms: "Web, iOS, Android & POS",
+      role: "MOBX Studio",
+      audience: "B2B & B2C Buyers",
+      scope: "Commerce, Pricing & Operations",
+      platforms: "Web, Mobile & Admin",
     },
     heroCaption:
-      "Live executive dashboard paired with King Tal mobile ordering screens",
+      "Product-specific volume pricing connected to a complete commerce operation",
     heroMedia: {
       type: "image",
-      src: "/covers/king-tal.webp",
-      alt: "King Tal analytics dashboard and mobile app screens",
+      src: getScreenshotUrl(
+        "صور كينج تال",
+        "screenshot-2026-11-27-194159-financial-blur.png",
+      ),
+      alt: "King Tal business dashboard with sales and performance analytics",
       caption:
-        "Executive sales workspace alongside the companion King Tal mobile app",
-      frame: "studio",
+        "The operations dashboard tracks sales, stock, and business performance",
+      frame: "browser",
+      chromeTheme: "dark",
+      urlLabel: "admin.kingtal.com",
     },
     problem: {
       eyebrow: "THE PROBLEM",
       paragraphs: [
-        "Hardware and aluminum accessory suppliers deal with hundreds of SKUs and complex pricing tiers that change based on order quantity, separating retail buyers from wholesale workshop accounts.",
-        "Taking bulk orders over phone messages led to pricing mistakes, slow quotes, and zero live visibility into remaining warehouse stock.",
+        "King Tal serves both individual buyers and businesses that purchase in larger quantities. A single fixed price cannot reflect how the right price changes with the quantity of each product.",
+        "The buying experience needed to make quantity-based pricing clear for customers while giving the team one place to manage sales, inventory, customers, and delivery operations.",
       ],
     },
     quote: {
-      text: "A contractor ordering 100 pieces expects an instant wholesale price without waiting for someone to check a spreadsheet.",
-      attribution: "Discovery session with King Tal management",
+      text: "The quantity sets the price tier, product by product.",
+      attribution: "KING TAL PRICING MODEL",
     },
     sections: [
       {
-        eyebrow: "TIERED STOREFRONT",
+        eyebrow: "PRODUCT-SPECIFIC VOLUME PRICING",
         paragraphs: [
-          "The web storefront gives contractors and retail buyers a clean, searchable catalog where every product clearly displays retail, wholesale, and bulk-tier pricing as quantities change.",
-          "Buyers see exact stock availability and total cost immediately before submitting an order.",
+          "King Tal supports both B2B and B2C buyers. Customers can choose the quantity they need, and the price tier is determined by the quantity of that specific product.",
+          "Each product can have its own quantity breaks: a larger order can move from retail to wholesale pricing, with further discounts at higher quantities. This keeps bulk pricing flexible instead of forcing one set of tiers across the whole catalog.",
         ],
         media: {
           type: "image",
@@ -304,33 +364,37 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
             "صور كينج تال",
             "screenshot-2026-11-27-194135.png",
           ),
-          alt: "King Tal product page showing live tiered wholesale and retail pricing",
+          alt: "King Tal product page with quantity selection and product pricing",
           caption:
-            "Automated retail, wholesale, and bulk tier pricing directly on each product page",
+            "Customers choose a quantity and see that product's price tier",
           frame: "browser",
           chromeTheme: "light",
           urlLabel: "kingtal.com/product",
         },
       },
       {
-        eyebrow: "MOBILE ORDERING",
+        eyebrow: "WEB & MOBILE SHOPPING",
         paragraphs: [
-          "Workshops rarely order from a desk. We delivered a fast companion mobile app so technicians and buyers can reorder hinges, locks, and accessories straight from the job site.",
-          "Accounts, saved addresses, order history, and tiered pricing stay synchronized automatically with the web storefront.",
+          "The storefront and companion mobile app let buyers browse the catalog and place orders through the channel that works for them.",
+          "The same product-based quantity pricing supports smaller individual purchases and larger business orders across the shopping experience.",
         ],
         media: {
           type: "image",
-          src: "/covers/king-tal-mobile.webp",
+          src: getScreenshotUrl(
+            "صور كينج تال",
+            "WhatsApp Image 2026-11-27 at 7.44.23 PM (1).jpeg",
+          ),
           alt: "King Tal mobile app screens showcase",
           caption:
-            "Mobile workflow covering home discovery, category browsing, tiered product pricing, and account history",
-          frame: "studio",
+            "The King Tal mobile storefront brings the catalog to buyers on the go",
+          frame: "phone",
         },
       },
       {
-        eyebrow: "INVENTORY & TREASURY",
+        eyebrow: "ONE OPERATIONS DASHBOARD",
         paragraphs: [
-          "On the operations side, staff manage 400+ industrial SKUs, monitor low-stock alerts, process POS invoices, and review cash-flow summaries from one dark-mode workspace.",
+          "The admin dashboard brings catalog and inventory tools together with order preparation, stock alerts, sales, coupons, customer accounts and balances, delivery zones and representatives, treasury, and expenses.",
+          "The wider workspace also includes employee management, permissions, activity logs, notifications, goals, and system settings, giving the team a central place to run day-to-day operations.",
         ],
         media: {
           type: "image",
@@ -338,24 +402,43 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
             "صور كينج تال",
             "screenshot-2026-11-27-194214.png",
           ),
-          alt: "King Tal warehouse inventory control center",
+          alt: "King Tal dashboard for inventory and business operations",
           caption:
-            "Central inventory console tracking SKU availability, pricing tiers, and stock movement",
+            "The admin workspace connects inventory and operational tools",
           frame: "browser",
           chromeTheme: "dark",
-          urlLabel: "admin.kingtal.com/inventory",
+          urlLabel: "admin.kingtal.com",
+        },
+      },
+      {
+        eyebrow: "SALES MOMENTUM",
+        paragraphs: [
+          "With the commerce experience and quantity-based pricing in place, King Tal surpassed 200,000 in sales in less than a month.",
+        ],
+        media: {
+          type: "image",
+          src: getScreenshotUrl(
+            "صور كينج تال",
+            "screenshot-2026-11-27-194237-financial-blur.png",
+          ),
+          alt: "King Tal sales and financial dashboard",
+          caption: "Sales and financial activity in the King Tal admin dashboard",
+          frame: "browser",
+          chromeTheme: "dark",
+          urlLabel: "admin.kingtal.com/sales",
         },
       },
     ],
     impact: {
       eyebrow: "THE IMPACT",
       paragraphs: [
-        "King Tal replaced manual quote sheets with transparent, instant tiered ordering across web and mobile. Warehouse staff and sales reps now work from one shared source of truth.",
+        "King Tal gives B2B and B2C buyers the freedom to order the quantity they need, with pricing tiers configured separately for each product.",
+        "The platform surpassed 200,000 in sales in less than a month, with the catalog, sales, customer, inventory, delivery, and finance tools managed through one operations dashboard.",
       ],
       stats: [
-        { value: "400+", label: "Industrial SKUs managed live" },
-        { value: "3 Tiers", label: "Automated retail, wholesale & bulk pricing" },
-        { value: "Web + App", label: "Synchronized buyer & admin ecosystem" },
+        { value: "B2B + B2C", label: "One platform for business and retail buyers" },
+        { value: "Per Product", label: "Flexible quantity-based price tiers" },
+        { value: "200K+", label: "Sales in less than one month" },
       ],
     },
   },
@@ -371,7 +454,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     leadStatement:
       "A direct-to-consumer and wholesale food storefront connecting Egyptian households and merchants directly with factory-packed staples and nationwide delivery.",
     meta: {
-      role: "Full-Stack Commerce Engineer",
+      role: "MOBX Studio",
       audience: "Households & Local Merchants",
       scope: "Storefront, Catalog & Admin",
       platforms: "Desktop & Mobile Web",
@@ -462,7 +545,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     leadStatement:
       "An official public portal and private case-management system enabling citizens to follow parliamentary work, book appointments, and submit formal requests directly.",
     meta: {
-      role: "Full-Stack Product Engineer",
+      role: "MOBX Studio",
       audience: "Constituents & Office Staff",
       scope: "Public Portal & Private CMS",
       platforms: "Desktop & Mobile Web",
@@ -553,7 +636,7 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     leadStatement:
       "An agricultural commerce platform, mobile app, and full operations ERP helping farmers source authentic crop supplies while management runs inventory, sales, and delivery fleets.",
     meta: {
-      role: "Lead Full-Stack & Mobile Engineer",
+      role: "MOBX Studio",
       audience: "Farmers, Distributors & Fleet Ops",
       scope: "Storefront, Mobile App & ERP",
       platforms: "Web, iOS, Android & ERP",

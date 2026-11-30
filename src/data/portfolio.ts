@@ -5,11 +5,8 @@ export interface SiteIdentity {
   role: string;
   location: string;
   email: string;
-  phoneDisplay: string;
-  phoneHref: string;
   githubUrl: string;
   githubHandle: string;
-  linkedinUrl: string;
   summary: string;
 }
 
@@ -36,6 +33,14 @@ export interface CertificateItem {
   issuer: string;
 }
 
+export interface ServiceItem {
+  id: "websites" | "mobile" | "digital-products" | "brand-systems";
+  index: string;
+  title: string;
+  description: string;
+  deliverables: readonly string[];
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
@@ -58,20 +63,52 @@ export interface ProjectItem {
 }
 
 export const SITE_IDENTITY: SiteIdentity = {
-  name: "Ibraheem Shaheen",
-  brand: "MOBX",
+  name: "MOBX Studio",
+  brand: "MOBX Studio",
   domain: "mobx.site",
-  role: "Full-Stack & Mobile Developer",
+  role: "Digital Product Studio",
   location: "Egypt",
-  email: "ibraheemshaheen54@gmail.com",
-  phoneDisplay: "+20 102 965 4794",
-  phoneHref: "tel:+201029654794",
+  email: "hello@mobx.site",
   githubUrl: "https://github.com/mobx2",
   githubHandle: "mobx2",
-  linkedinUrl: "https://www.linkedin.com/in/ibraheemshaheen/",
   summary:
-    "Full-Stack & Mobile Developer specializing in React, Next.js, React Native, and TypeScript to build fast, scalable web applications, mobile apps, multi-tenant SaaS platforms, ecommerce storefronts, and custom admin dashboards.",
+    "MOBX Studio is a digital product studio building websites, mobile apps, digital products, and brand systems — with React, Next.js, React Native, and TypeScript, from strategy to launch.",
 };
+
+export const SERVICES: readonly ServiceItem[] = [
+  {
+    id: "websites",
+    index: "01",
+    title: "Websites & E-commerce",
+    description:
+      "Marketing sites, storefronts, and content platforms engineered for speed, SEO, and conversion.",
+    deliverables: ["Next.js", "Storefronts", "Headless CMS"],
+  },
+  {
+    id: "mobile",
+    index: "02",
+    title: "Mobile Apps",
+    description:
+      "iOS and Android products with React Native and Expo — from the first build to store release.",
+    deliverables: ["React Native", "Expo", "Arabic RTL"],
+  },
+  {
+    id: "digital-products",
+    index: "03",
+    title: "Digital Products",
+    description:
+      "Multi-tenant SaaS, dashboards, and internal tools designed to scale with the business.",
+    deliverables: ["SaaS", "Dashboards", "APIs"],
+  },
+  {
+    id: "brand-systems",
+    index: "04",
+    title: "Brand Systems",
+    description:
+      "Identity, motion, and design systems that keep every touchpoint consistent and recognizable.",
+    deliverables: ["Identity", "Motion", "Design Systems"],
+  },
+];
 
 export const SKILL_GROUPS: readonly SkillGroup[] = [
   {
@@ -163,11 +200,11 @@ export const PROJECTS: readonly ProjectItem[] = [
     id: "menumasry",
     title: "MenuMasry",
     subtitle: "Multi-Tenant Restaurant SaaS",
-    roleLabel: "RESTAURANT ORDERING SAAS",
+    roleLabel: "DIGITAL MENU & ORDERING SAAS",
     blurb: {
       before:
-        "Cafes and restaurants launch digital menus and direct online ordering, turning guests into ",
-      highlight: "commission-free orders",
+        "Restaurants and local shops publish a menu as soon as they sign up, manage unlimited items, receive orders, and track ",
+      highlight: "where customers discover them",
       after: ".",
     },
     category: "Production & Client Platforms",
@@ -182,7 +219,7 @@ export const PROJECTS: readonly ProjectItem[] = [
       "Zod",
     ],
     description:
-      "Architected a multi-tenant restaurant menu and ordering SaaS with isolated route groups for marketing/SEO, customer storefronts, restaurant owner dashboards, and a super-admin portal. Implemented Server Actions, Recharts analytics dashboards, guided onboarding flows, and schema-validated forms using React Hook Form and Zod.",
+      "Built a self-serve menu and ordering SaaS for restaurants and local shops. Businesses can publish a digital menu immediately after signup, manage unlimited menu items, receive orders, and track visits from QR codes on packaging, cards, and tables, as well as links shared across Facebook, TikTok, and other social platforms. The platform helps businesses avoid repeated menu printing and reduce reliance on delivery apps whose commissions can reach 30%.",
     coverImage: "/covers/menumasry.webp",
     screenshotFolder: "صور منيو مصري",
     screenshots: [
@@ -196,16 +233,16 @@ export const PROJECTS: readonly ProjectItem[] = [
   {
     id: "el-fakharany-pastry",
     title: "El Fakharany Pastry",
-    subtitle: "E-Commerce Suite",
-    roleLabel: "FOOD DELIVERY & BRANCH SUITE",
+    subtitle: "Digital Ordering Ecosystem",
+    roleLabel: "WEB · MOBILE · ADMIN · POS",
     blurb: {
       before:
-        "A leading pastry brand takes orders across web, mobile, and call center, running every branch ",
-      highlight: "from one live system",
+        "A complete customer and operations ecosystem brings the brand's digital channels and call-center ordering ",
+      highlight: "into one system",
       after: ".",
     },
     category: "Production & Client Platforms",
-    badge: "Web, Admin & Mobile",
+    badge: "Digital Ecosystem",
     stack: [
       "Next.js",
       "React",
@@ -216,45 +253,47 @@ export const PROJECTS: readonly ProjectItem[] = [
       "TanStack Query",
     ],
     description:
-      "Engineered the production web ecosystem comprising an online ordering storefront, interactive digital menu, brand landing page, and Next.js admin dashboard with Radix UI and TanStack Query. Delivered the companion Expo mobile app (Arabic RTL) and Supabase Edge Functions for WhatsApp/SMS OTP authentication and live order-status notifications.",
+      "MOBX Studio designed and built El Fakharany Pastry's complete digital ecosystem: a brand landing page, online store, digital menu, mobile app, full admin dashboard, and a dedicated POS for call-center order intake. The dashboard gives the team centralized control over the ecosystem's products, menus, orders, customers, store operations, marketing, and settings.",
     liveUrl: "http://elfakharanypastry.com/",
-    coverImage: "/covers/el-fakharany-pastry.webp",
+    coverImage: getScreenshotUrl(
+      "صور الفخراني",
+      "screenshot-2026-11-27-193103.png",
+    ),
     coverImages: [
-      "/covers/el-fakharany-pastry.webp",
-      "/covers/el-fakharany-mobile.webp",
-      "/covers/el-fakharany-dashboard.webp",
+      getScreenshotUrl("صور الفخراني", "screenshot-2026-11-27-193103.png"),
+      getScreenshotUrl(
+        "صور الفخراني",
+        "Screenshot from 2026-11-27 19-32-17.png",
+      ),
+      getScreenshotUrl(
+        "صور الفخراني",
+        "WhatsApp Image 2026-11-27 at 7.35.41 PM.jpeg",
+      ),
+      getScreenshotUrl("صور الفخراني", "screenshot-2026-11-27-193722.png"),
     ],
-    screenshotFolder:
-      "Elfakharany Pastry - laning page - smart menu - Food deleviry web app - profisinal dashboard",
+    screenshotFolder: "صور الفخراني",
     screenshots: [
-      "Screenshot from 2026-06-12 07-52-25.png",
-      "Screenshot from 2026-06-12 07-52-29.png",
-      "Screenshot from 2026-06-12 07-52-45.png",
-      "Screenshot from 2026-06-12 07-52-50.png",
-      "Screenshot from 2026-06-12 07-53-02.png",
-      "Screenshot from 2026-06-12 07-53-05.png",
-      "Screenshot from 2026-06-12 07-53-10.png",
-      "Screenshot from 2026-06-12 07-53-12.png",
-      "WhatsApp Image 2026-06-12 at 8.04.06 AM.jpeg",
-      "WhatsApp Image 2026-06-12 at 8.04.06 AM (1).jpeg",
-      "WhatsApp Image 2026-06-12 at 8.04.06 AM (2).jpeg",
-      "WhatsApp Image 2026-06-12 at 8.04.06 AM (3).jpeg",
-      "WhatsApp Image 2026-06-12 at 8.04.06 AM (4).jpeg",
+      "screenshot-2026-11-27-193103.png",
+      "Screenshot from 2026-11-27 19-32-17.png",
+      "screenshot-2026-11-27-193315.png",
+      "WhatsApp Image 2026-11-27 at 7.35.41 PM.jpeg",
+      "screenshot-2026-11-27-193722.png",
+      "screenshot-2026-11-27-193830.png",
     ],
   },
   {
     id: "king-tal",
     title: "King Tal",
-    subtitle: "Monorepo Web & Admin",
-    roleLabel: "B2B & RETAIL COMMERCE PLATFORM",
+    subtitle: "B2B & B2C Commerce Ecosystem",
+    roleLabel: "PRODUCT-SPECIFIC VOLUME PRICING",
     blurb: {
       before:
-        "Aluminum and UPVC workshops order supplies at live wholesale or retail tiers, with stock and sales ",
-      highlight: "tracked in real time",
+        "Business and retail buyers get pricing based on the quantity of each product, with ",
+      highlight: "200K+ in sales in under a month",
       after: ".",
     },
     category: "Production & Client Platforms",
-    badge: "Freelance",
+    badge: "Commerce Platform",
     stack: [
       "Next.js",
       "TypeScript",
@@ -264,16 +303,30 @@ export const PROJECTS: readonly ProjectItem[] = [
       "Expo",
     ],
     description:
-      "Structured a TypeScript monorepo sharing Supabase database types across the Next.js storefront and companion Expo mobile app with WhatsApp OTP verification. Designed the Next.js admin dashboard featuring ApexCharts analytics, FullCalendar scheduling, and interactive drag-and-drop category/media workflows.",
-    coverImage: "/covers/king-tal.webp",
-    coverImages: ["/covers/king-tal.webp", "/covers/king-tal-mobile.webp"],
+      "MOBX Studio designed and built King Tal as a B2B and B2C commerce platform. Every product can have its own quantity thresholds, moving buyers into wholesale and further-discounted price tiers as order quantities increase. The admin dashboard brings together the catalog, inventory, orders, customer accounts and balances, delivery operations, treasury, expenses, employee permissions, and system activity. King Tal surpassed 200,000 in sales in less than a month.",
+    coverImage: getScreenshotUrl(
+      "صور كينج تال",
+      "screenshot-2026-11-27-194113.png",
+    ),
+    coverImages: [
+      getScreenshotUrl("صور كينج تال", "screenshot-2026-11-27-194113.png"),
+      getScreenshotUrl("صور كينج تال", "screenshot-2026-11-27-194135.png"),
+      getScreenshotUrl(
+        "صور كينج تال",
+        "WhatsApp Image 2026-11-27 at 7.44.23 PM (1).jpeg",
+      ),
+      getScreenshotUrl(
+        "صور كينج تال",
+        "screenshot-2026-11-27-194159-financial-blur.png",
+      ),
+    ],
     screenshotFolder: "صور كينج تال",
     screenshots: [
       "screenshot-2026-11-27-194113.png",
       "screenshot-2026-11-27-194135.png",
-      "screenshot-2026-11-27-194159.png",
+      "screenshot-2026-11-27-194159-financial-blur.png",
       "screenshot-2026-11-27-194214.png",
-      "screenshot-2026-11-27-194237.png",
+      "screenshot-2026-11-27-194237-financial-blur.png",
       "WhatsApp Image 2026-11-27 at 7.44.23 PM (1).jpeg",
       "WhatsApp Image 2026-11-27 at 7.44.23 PM.jpeg",
       "WhatsApp Image 2026-11-27 at 7.44.22 PM (1).jpeg",
